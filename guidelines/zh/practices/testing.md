@@ -1,10 +1,10 @@
 ---
 id: practices/testing
 lang: zh
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: decd4793
+digest: 5d0b07a5
 ---
 
 # 测试策略
@@ -39,25 +39,7 @@ E2E 测试应重点覆盖：
 
 控制 E2E 测试的运行时间。不要让测试套件不断膨胀，拖慢[质量门禁](../toolchain/quality-gates.md)，却无法更充分地验证关键行为。
 
-使用 Playwright 的项目，应通过 `jsPlugins` 数组将 `eslint-plugin-playwright` 加载到 oxlint 中。该插件已通过 oxlint 的官方一致性测试；oxlint 的 JS 插件支持目前处于 alpha 阶段。
-
-应通过一个 `overrides` 条目将这些规则限定在 Playwright 测试文件中，避免它们作用于应用代码。
-
-```jsonc
-// .oxlintrc.json
-{
-  "jsPlugins": ["eslint-plugin-playwright"],
-  "overrides": [
-    {
-      "files": ["e2e/**/*.ts"],
-      "rules": {
-        "playwright/no-networkidle": "error",
-        "playwright/no-wait-for-timeout": "warn",
-      },
-    },
-  ],
-}
-```
+使用 Playwright 的项目，应通过 Lint 检查 E2E 文件中不可靠的等待方式，配置见 [TypeScript 检查](../toolchain/typescript-checks.md)。
 
 ## 前端单元测试
 

@@ -23,7 +23,7 @@ const DEFAULT_BASE = "https://fang2hou.github.io/ai-coding-guidelines";
 
 let assetVersion = "";
 
-const INSTALL_COMMAND = "pnpm dlx skills add fang2hou/ai-coding-guidelines@apply-guidelines";
+const INSTALL_COMMAND = "bunx skills add fang2hou/ai-coding-guidelines@apply-guidelines";
 
 const LANG_NAMES: Record<Lang, string> = { en: "English", zh: "中文", ja: "日本語" };
 const OG_LOCALE: Record<Lang, string> = { en: "en_US", zh: "zh_CN", ja: "ja_JP" };
@@ -89,6 +89,7 @@ const RECIPE_CHAINS = [
     ids: [
       "toolchain/mise",
       "toolchain/typescript",
+      "toolchain/typescript-checks",
       "libraries/frontend-framework",
       "practices/coding-standards",
       "toolchain/quality-gates",
@@ -99,6 +100,7 @@ const RECIPE_CHAINS = [
     ids: [
       "toolchain/mise",
       "toolchain/typescript",
+      "toolchain/typescript-checks",
       "libraries/typescript-backend",
       "practices/coding-standards",
       "toolchain/quality-gates",

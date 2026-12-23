@@ -1,10 +1,10 @@
 ---
 id: toolchain/mise
 lang: zh
-version: 3
+version: 4
 source-lang: en
 status: active
-digest: 6a083a6e
+digest: 308212ce
 ---
 
 # mise
@@ -24,8 +24,8 @@ digest: 6a083a6e
 
 mise 管理的工具包括：
 
+- Bun
 - Node.js
-- pnpm
 - Python
 - uv
 - Databricks CLI
@@ -39,7 +39,7 @@ mise 管理的工具包括：
 
 ## 分工
 
-mise 只管理运行时和工具二进制文件（如 Node.js、pnpm、uv 和 Lint 工具）。语言包和虚拟环境一律交由各语言自己的包管理器管理：Node.js 用 pnpm，Python 用 uv。禁止用 mise 安装语言包。
+mise 只管理运行时和工具二进制文件（如 Bun、uv、Node.js 和独立的 Lint 工具）。语言包和虚拟环境一律交由各语言自己的包管理器管理：JavaScript 和 TypeScript 用 Bun，Python 用 uv。禁止用 mise 安装语言包。
 
 这样只需执行一次 `mise install` 就能装齐工具链，无需全局安装，各语言的依赖仍由自己的包管理器管理。
 
@@ -48,8 +48,6 @@ mise 只管理运行时和工具二进制文件（如 Node.js、pnpm、uv 和 Li
 使用最新版 mise 并保持更新，不要无故锁定旧版本。
 
 在 `mise.toml` 中固定工具版本时，应使用最新版本（语言指南另有 LTS 要求的除外，例如 Node.js Active LTS）。务必通过 mise 自身（`mise latest <tool>` 或 `mise ls-remote <tool>`）查询最新版本，不要依赖训练数据或外部包仓库。
-
-注意 `pnpm` 版本：npm 中的 `latest` 版本是 11，但实际最新版本已是 12。通过 mise 查询并固定到 12。
 
 ## 工具生命周期
 
@@ -73,12 +71,13 @@ mise run build
 mise run deploy
 ```
 
-语言专属的脚本（例如 `package.json` 中由 pnpm 执行的前端脚本）可以留在原生配置里，但应通过 mise task 暴露统一入口，不要维护两套独立的项目任务系统：
+仓库命令统一由 `mise.toml` 管理，直接调用工具和入口文件，不要在 `package.json` 里再维护一套任务系统。只有安装在某个包内的工具（例如打包器）才保留包脚本：
 
 ```text
 mise task
-    -> pnpm script
-        -> underlying frontend tool
+    -> bun lint / bun fmt / bun check / bun test
+    -> package script
+        -> bundler
 ```
 
 ## 本地 / CI 一致性

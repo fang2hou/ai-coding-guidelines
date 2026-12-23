@@ -1,10 +1,10 @@
 ---
 id: libraries/frontend-framework
 lang: zh
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: 7bc470e1
+digest: 15befc86
 ---
 
 # 前端框架：Vite 与 Next.js
@@ -88,4 +88,4 @@ digest: 7bc470e1
 
 ## 联动
 
-- [TypeScript 工具链](../toolchain/typescript.md)——搭配：无论项目使用哪种框架，pnpm、oxlint 和 oxfmt 工具链均适用。
+- [TypeScript 工具链](../toolchain/typescript.md)——搭配：无论项目使用哪种框架，Bun 工具链均适用；打包器保留，通过 `bun --bun` 运行。

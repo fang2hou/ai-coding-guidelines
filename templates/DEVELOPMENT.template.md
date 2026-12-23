@@ -11,11 +11,9 @@ All tools are managed by mise.
 mise install
 ```
 
-| Tool       | Purpose         | Managed via |
-| ---------- | --------------- | ----------- |
-| {{node}}   | Runtime         | `mise.toml` |
-| {{pnpm}}   | Package manager | `mise.toml` |
-| {{oxlint}} | Linter          | `mise.toml` |
+| Tool    | Purpose                                            | Managed via |
+| ------- | -------------------------------------------------- | ----------- |
+| {{bun}} | Runtime, package manager, lint, format, type check | `mise.toml` |
 
 Do not substitute tools without explicit approval (see the guidelines repository's toolchain standards).
 
@@ -47,6 +45,14 @@ mise run test -- {{filter}} # run a single test file or case
 Follow the guidelines repository's coding standards. Project-specific rules:
 
 - {{project-specific rule}}
+
+### Configuration overrides
+
+Every setting that differs from a tool's default or from the shared standard is listed here. Remove the override when its condition is met.
+
+| Setting              | Reason           | Remove when   |
+| -------------------- | ---------------- | ------------- |
+| {{setting and file}} | {{one sentence}} | {{condition}} |
 
 ## Testing
 

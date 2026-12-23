@@ -1,10 +1,10 @@
 ---
 id: libraries/tailwindcss
 lang: en
-version: 4
+version: 5
 source-lang: en
 status: active
-digest: c7e264c2
+digest: 494bca13
 ---
 
 # Tailwind CSS
@@ -47,32 +47,9 @@ Situational — Tailwind CSS is used when the project already runs Tailwind or i
 
 ### Class linting and sort interop
 
-- Install `oxlint-tailwindcss` as a dev dependency and load it through the `jsPlugins` array in `.oxlintrc.json`.
-- Set `settings.tailwindcss.entryPoint` to the project's Tailwind v4 CSS entry — the file that imports `tailwindcss` and declares `@theme` design tokens. Set this path explicitly; the plugin does not search the filesystem for the entry point.
-- Enable `oxlint-tailwindcss/enforce-sort-order`, which produces the official Tailwind class sort order.
-- Keep the linter and oxfmt on the same design system: point oxfmt's `sortTailwindcss.stylesheet` in `.oxfmtrc.json` at the same CSS file. Otherwise oxfmt reads the `theme.css` bundled inside the `tailwindcss` package and disagrees with the linter on custom `@theme` tokens.
-
-```jsonc
-// .oxlintrc.json
-{
-  "jsPlugins": ["oxlint-tailwindcss"],
-  "rules": {
-    "tailwindcss/enforce-sort-order": "warn"
-  },
-  "settings": {
-    "tailwindcss": {
-      "entryPoint": "src/styles.css"
-    }
-  }
-}
-
-// .oxfmtrc.json
-{
-  "sortTailwindcss": {
-    "stylesheet": "./src/styles.css"
-  }
-}
-```
+- `bun fmt` sorts classes in the official Tailwind order. Turn it on and point it at the CSS file that declares `@theme`, as shown in [TypeScript Checks](../toolchain/typescript-checks.md).
+- Do not add a lint plugin that checks the same order.
+- A project that has not moved to Bun keeps its current class sorting setup.
 
 ## Works with
 

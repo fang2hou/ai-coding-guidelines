@@ -20,7 +20,7 @@ pnpm install --frozen-lockfile
 | cocogitto | Commit validation | `mise.toml` |
 | gitleaks  | Secret scanning   | `mise.toml` |
 
-This repository follows the toolchain standard it publishes. Get explicit approval before substituting tools.
+This repository follows the toolchain standard it publishes, except that it still runs on Node.js, pnpm, oxlint, and oxfmt as an existing project; see [ADR-0005](./docs/adr/0005-bun-default-toolchain.md). Get explicit approval before substituting tools.
 
 ## Commands
 

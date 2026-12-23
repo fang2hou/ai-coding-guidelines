@@ -1,10 +1,10 @@
 ---
 id: toolchain/mise
 lang: ja
-version: 3
+version: 4
 source-lang: en
 status: active
-digest: 8d64e7ed
+digest: 98426efa
 ---
 
 # mise
@@ -24,8 +24,8 @@ mise は、次の項目について、プロジェクトレベルで信頼でき
 
 mise で管理するツールの例は、次のとおりである。
 
+- Bun
 - Node.js
-- pnpm
 - Python
 - uv
 - Databricks CLI
@@ -39,7 +39,7 @@ mise で要件を満たせる場合は、別の汎用ツールマネージャー
 
 ## 役割分担
 
-mise が管理するのは、Node.js、pnpm、uv、リンターなどのランタイムとツールバイナリだけである。各言語のパッケージや仮想環境は、それぞれのパッケージマネージャー（Node.js は pnpm、Python は uv）で管理する。mise で言語パッケージをインストールしてはならない。
+mise が管理するのは、Bun、uv、Node.js、単体のリンターなどのランタイムとツールバイナリだけである。各言語のパッケージや仮想環境は、それぞれのパッケージマネージャー（JavaScript と TypeScript は Bun、Python は uv）で管理する。mise で言語パッケージをインストールしてはならない。
 
 この役割分担により、1 回の `mise install` でグローバルインストールなしにツールチェーン全体を揃えつつ、各言語の標準パッケージマネージャーをそのまま使える。
 
@@ -48,8 +48,6 @@ mise が管理するのは、Node.js、pnpm、uv、リンターなどのラン�
 mise は最新版を使い、理由なく古いバージョンに固定しない。
 
 `mise.toml` でツールのバージョンを固定する際は、最新バージョンを使う（Node.js の Active LTS など、言語別のガイドラインで LTS ラインが指定されている場合を除く）。最新バージョンは学習データや外部レジストリに頼らず、必ず mise 自体（`mise latest <tool>` または `mise ls-remote <tool>`）で確認する。
-
-`pnpm` に関する注意：npm 上の `latest` は 11 になっているが、実際の最新バージョンは 12 である。mise で確認して 12 を指定すること。
 
 ## ツールのライフサイクル
 
@@ -73,12 +71,13 @@ mise run build
 mise run deploy
 ```
 
-言語固有のスクリプト（`package.json` に書いて pnpm で実行するフロントエンドスクリプトなど）は各エコシステムに残してよいが、主要なワークフローは mise タスクとして公開し、別のタスク管理の仕組みを作らない。
+リポジトリのコマンドは `mise.toml` に集約し、ツールやエントリーファイルを直接呼び出す。`package.json` に別のタスク管理の仕組みを作らない。パッケージのスクリプトを残すのは、バンドラーなど、そのパッケージにインストールしたツールの場合だけとする。
 
 ```text
 mise task
-    -> pnpm script
-        -> underlying frontend tool
+    -> bun lint / bun fmt / bun check / bun test
+    -> package script
+        -> bundler
 ```
 
 ## ローカルと CI の一致

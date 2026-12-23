@@ -1,10 +1,10 @@
 ---
 id: toolchain/github-actions
 lang: ja
-version: 5
+version: 6
 source-lang: en
 status: active
-digest: 2066dd18
+digest: 5ae92065
 ---
 
 # GitHub Actions
@@ -35,7 +35,7 @@ CI でも、可能な限りローカル開発で使う標準のプロジェク�
 GitHub Actions
     -> mise
         -> project task
-            -> pnpm / uv / prek / cocogitto / test tooling
+            -> bun / uv / prek / cocogitto / test tooling
 ```
 
 プロジェクトのロジックをワークフロー YAML に直接重複して記述するのではなく、この構造を使う。
@@ -63,7 +63,7 @@ GitHub Actions 固有の規則は次のとおりである。
 
 - ワークフローには、目的を示す `name` を設定する（`CI`、`Release` など）。ファイル名に頼らず、ジョブ名をワークフロー名としてそのまま使わない。
 - すべてのジョブにわかりやすい `name` を設定する。ジョブ名はブランチ保護のステータスチェックとして表示されるため、失敗したチェックからツールの呼び出しではなく責務（`Validate`、`Validate PR title`）を特定できるようにする。
-- すべてのステップには、何をするか、何を検証するかを示す短い命令形のフレーズで名前を付ける（`Install dependencies (pnpm)`、`Check commit history (cog)` など）。`name` のない `run:` ステップは生のコマンドとして表示されるが、コマンドはドキュメントではない。
+- すべてのステップには、何をするか、何を検証するかを示す短い命令形のフレーズで名前を付ける（`Install dependencies (bun)`、`Check commit history (cog)` など）。`name` のない `run:` ステップは生のコマンドとして表示されるが、コマンドはドキュメントではない。
 - 1 つのワークフローファイルには 1 つの関心事だけを持たせる。トリガーや対象者が分かれる場合は分割し、肥大化した 1 つのファイルより複数の小さなワークフローを優先する。
 
 ## ハードニングの既定設定

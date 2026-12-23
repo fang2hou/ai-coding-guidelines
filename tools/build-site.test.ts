@@ -113,7 +113,7 @@ void test("builds a trilingual site with rewritten links, TOC, backlinks, and gl
 
     // Visitors can adopt the guidelines from every language homepage without JavaScript.
     const readme = readFileSync(join(import.meta.dirname, "..", "README.md"), "utf8");
-    const installCommand = "pnpm dlx skills add fang2hou/ai-coding-guidelines@apply-guidelines";
+    const installCommand = "bunx skills add fang2hou/ai-coding-guidelines@apply-guidelines";
     assert.ok(readme.includes(installCommand), "README installation command diverged");
     for (const lang of ["en", "zh", "ja"]) {
       const home = readFileSync(join(root, "dist", lang, "index.html"), "utf8");

@@ -1,10 +1,10 @@
 ---
 id: practices/project-documentation
 lang: en
-version: 8
+version: 9
 source-lang: en
 status: active
-digest: eaf5a503
+digest: 5b192320
 ---
 
 # Required Project Documentation
@@ -107,6 +107,7 @@ It should describe:
 - Development workflow
 - Toolchain
 - Common mise tasks
+- Configuration overrides, each with its reason and removal condition
 - Coding standards
 - Testing workflow
 - Local setup

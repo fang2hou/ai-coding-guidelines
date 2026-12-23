@@ -1,10 +1,10 @@
 ---
 id: practices/dependencies
 lang: en
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: 5e8a2c96
+digest: 6e6138ac
 ---
 
 # Dependency Discipline
@@ -25,7 +25,7 @@ Worked example — candidate `zod` for runtime validation in a TypeScript projec
 2. Platform: TypeScript types are compile-time only; request bodies and environment variables are untyped at runtime.
 3. Requirement: external input crosses the runtime boundary and must be validated before use.
 4. Maintenance: single-purpose library with a small API — only one dependency to track.
-5. Toolchain: a pure runtime library; installed with pnpm, no conflict with oxlint or oxfmt.
+5. Toolchain: a pure runtime library; installed with Bun, no conflict with its lint, format, or type checks.
 
 Decision: add `zod`.
 
@@ -39,7 +39,7 @@ Do not replace a standardized tool with another dependency without explicit user
 
 Evaluate compatibility against the mandatory toolchain:
 
-- [TypeScript toolchain](../toolchain/typescript.md) — pnpm, oxlint, oxfmt
+- [TypeScript toolchain](../toolchain/typescript.md) — Bun
 - [Python toolchain](../toolchain/python.md) — uv, ruff
 - [Quality gates](../toolchain/quality-gates.md) — prek
 - [Git workflow](../toolchain/git.md) — Cocogitto for Conventional Commits

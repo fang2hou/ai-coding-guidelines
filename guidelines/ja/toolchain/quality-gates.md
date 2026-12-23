@@ -1,10 +1,10 @@
 ---
 id: toolchain/quality-gates
 lang: ja
-version: 6
+version: 7
 source-lang: en
 status: active
-digest: 6e3a8a44
+digest: 6f52a847
 ---
 
 # 品質ゲート
@@ -47,12 +47,12 @@ hooks = [
 このツールチェーンでの対応は、具体的には次のとおりである。
 
 ```text
-lint         -> oxlint / ruff check
-format check -> oxfmt --check / ruff format --check
-typecheck    -> typeCheck を有効にした oxlint（tsgolint）/ tsc --noEmit
+lint         -> bun lint / ruff check
+format check -> bun fmt --check / ruff format --check
+typecheck    -> bun check
 ```
 
-oxlint の `options.typeCheck`（`oxlint-tsgolint` 経由）は TypeScript の診断を報告し、非ゼロの終了コードで失敗を示す。そのため、この 1 コマンドで typecheck も実行できる。型を考慮したリントを設定していない場合は、単体の `tsc --noEmit` を使う。
+これらは新規プロジェクトのデフォルトである。TypeScript のチェックとその設定は [TypeScript のチェック](../toolchain/typescript-checks.md)に定める。Bun に移行していない既存プロジェクトでは、同じタスクを独自のツールに対応させる。
 
 ## チェックを高速に保つ
 
@@ -103,5 +103,5 @@ depends = ["lint", "format", "typecheck"]
 
 [tasks.test]
 depends = ["check"] # test never runs on unvalidated code
-run = "pnpm test"
+run = "bun test"
 ```

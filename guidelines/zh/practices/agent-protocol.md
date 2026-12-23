@@ -1,10 +1,10 @@
 ---
 id: practices/agent-protocol
 lang: zh
-version: 6
+version: 7
 source-lang: en
 status: active
-digest: 001dea60
+digest: 64de44eb
 ---
 
 # Agent 操作协议
@@ -56,9 +56,9 @@ digest: 001dea60
 以下行为一律禁止。每条都链接到定义该规则的文档；规则变化时，保持本列表与对应文档同步。
 
 1. 未经用户明确批准，替换强制使用的标准工具。([core-principles](../principles/core-principles.md))
-2. 使用 npm 或 yarn 而非 pnpm。([typescript](../toolchain/typescript.md))
-3. 使用 ESLint 而非 oxlint 作为项目常规 Lint 工具。([typescript](../toolchain/typescript.md))
-4. 使用 Prettier 而非 oxfmt。([typescript](../toolchain/typescript.md))
+2. 在新的 JavaScript 或 TypeScript 项目中使用 npm、yarn 或 pnpm 而非 Bun。([typescript](../toolchain/typescript.md))
+3. 在新项目中使用 ESLint 或 oxlint 而非 `bun lint`。([typescript-checks](../toolchain/typescript-checks.md))
+4. 在新项目中使用 Prettier 或 oxfmt 而非 `bun fmt`。([typescript-checks](../toolchain/typescript-checks.md))
 5. 使用 Pipenv 或 Poetry 而非 uv。([python](../toolchain/python.md))
 6. 使用 flake8 或 black 而非 ruff。([python](../toolchain/python.md))
 7. 使用 pre-commit 或 Lefthook 而非 prek。([quality-gates](../toolchain/quality-gates.md))
@@ -80,3 +80,5 @@ digest: 001dea60
 23. 把 CI 通过当成实现正确的证明。([change-discipline](../practices/change-discipline.md))
 24. 在没有明确供应链策略的情况下，将 GitHub Actions 固定到 commit SHA，而不是当前主版本 tag。([github-actions](../toolchain/github-actions.md))
 25. 用解释性注释掩盖混乱的流程、临时补丁或不清晰的代码，而非修正逻辑、命名或函数拆分。([coding-standards](../practices/coding-standards.md))
+26. 未经用户确认，就把现有 pnpm 项目迁移到 Bun。([bun-migration](../toolchain/bun-migration.md))
+27. 添加或保留没有记录理由的配置 override。([typescript-checks](../toolchain/typescript-checks.md))

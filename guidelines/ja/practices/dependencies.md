@@ -1,10 +1,10 @@
 ---
 id: practices/dependencies
 lang: ja
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: 59119c1e
+digest: 10e4a9e9
 ---
 
 # 依存関係の管理方針
@@ -25,7 +25,7 @@ digest: 59119c1e
 2. プラットフォーム：TypeScript の型はコンパイル時にしか存在せず、リクエストボディや環境変数は実行時には型付けされていない。
 3. 要件：外部入力は実行時の境界を越えるため、使用前に検証が必要である。
 4. 保守：単一用途のライブラリで API の規模が小さく、追跡すべき依存関係は 1 つである。
-5. ツールチェーン：ランタイム専用のライブラリであり、pnpm でインストールし、oxlint や oxfmt と競合しない。
+5. ツールチェーン：ランタイム専用のライブラリであり、Bun でインストールし、そのリント、フォーマット、型チェックと競合しない。
 
 判断：`zod` を追加する。
 
@@ -39,7 +39,7 @@ digest: 59119c1e
 
 互換性は、必須ツールチェーンを基準に評価すること。
 
-- [TypeScript ツールチェーン](../toolchain/typescript.md) — pnpm、oxlint、oxfmt
+- [TypeScript ツールチェーン](../toolchain/typescript.md) — Bun
 - [Python ツールチェーン](../toolchain/python.md) — uv、ruff
 - [品質ゲート](../toolchain/quality-gates.md) — prek
 - [Git ワークフロー](../toolchain/git.md) — Cocogitto による Conventional Commits の検証

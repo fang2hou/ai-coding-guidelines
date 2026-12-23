@@ -1,17 +1,17 @@
 ---
 id: libraries/typescript-backend
 lang: en
-version: 3
+version: 4
 source-lang: en
 status: active
-digest: 1f04a67b
+digest: 578078cb
 ---
 
 # TypeScript Backend
 
 ## Verdict
 
-Preferred — Use Hono for TypeScript backend services. The default runtime is Node.js on the Active LTS line; Web-standard APIs keep services portable to Cloudflare Workers and other runtimes. Models generate code from training data, so mainstream, proven stacks break less in AI-assisted development — that bias shapes this choice.
+Preferred — Use Hono for TypeScript backend services. The default runtime is Bun; Web-standard APIs keep services portable to Cloudflare Workers, Node.js, and other runtimes.
 
 ## Use when
 
@@ -24,7 +24,7 @@ Preferred — Use Hono for TypeScript backend services. The default runtime is N
 
 ## Strengths
 
-- Hono: multi-runtime — the same code runs on Node.js, Cloudflare Workers, and Deno. This is the decisive strength: one framework covers the Node LTS default and edge deployment with the same codebase.
+- Hono: multi-runtime — the same code runs on Bun, Node.js, Cloudflare Workers, and Deno. This is the decisive strength: one framework covers the Bun default and edge deployment with the same codebase.
 - Hono: built on Web-standard `Request`/`Response`; tiny core with a good middleware set.
 - Hono: typed RPC client (`hono/client`) keeps route contracts typed end to end.
 
@@ -36,7 +36,7 @@ Preferred — Use Hono for TypeScript backend services. The default runtime is N
 ## Version policy
 
 - Use the latest stable major of Hono; do not hold services on old majors without a concrete compatibility reason.
-- Pin the runtime to the Node.js Active LTS line through mise — Node.js 24 as of 2026-08 (EOL 2028-04). Never run services on the Current line.
+- Pin Bun through mise and use the latest stable version.
 
 ## Usage rules
 
@@ -52,7 +52,7 @@ Preferred — Use Hono for TypeScript backend services. The default runtime is N
 
 ### Web-standard APIs
 
-- Prefer Web-standard APIs (`Request`/`Response`, `fetch`, `URL`, streams) over runtime-specific equivalents; they keep the core portable across Node.js and Workers.
+- Prefer Web-standard APIs (`Request`/`Response`, `fetch`, `URL`, streams) over runtime-specific equivalents; they keep the core portable across Bun, Node.js, and Workers.
 
 ### Typed routes end to end
 
@@ -64,20 +64,20 @@ Preferred — Use Hono for TypeScript backend services. The default runtime is N
 
 ### Deployment defaults
 
-- Personal projects target Cloudflare Workers: Hono has first-class Workers support, and a core kept on Web-standard APIs runs the same service locally on Node.js.
-- Work projects target Databricks Apps; follow [Databricks](../toolchain/databricks.md). Verified as of 2026-08: Databricks Apps hosts apps built with Python, Node.js, or both; Node dependencies install from `package.json` (a `pnpm-lock.yaml` triggers `pnpm install --frozen-lockfile`), and the command declared in `app.yaml` runs the app. The managed Node runtime is platform-pinned — Node 22 as of mid-2026, older than the current Active LTS line — and the platform-documented Node frameworks are React, Angular, Svelte, and Express.
-- On Databricks the platform, not the project, decides the Node version: keep the service compatible with the platform's runtime instead of assuming the local LTS. Hono deploys there as an ordinary Node.js app via `@hono/node-server`, and the Express rejection stands even though the platform documents it.
-- Data- and AI-heavy Databricks workloads remain Python territory per [Python API Stack](../libraries/python-api-stack.md); add a Node service there only when it clearly earns its place.
+- Personal projects target Cloudflare Workers: Hono has first-class Workers support, and a core kept on Web-standard APIs runs the same service locally on Bun.
+- Work projects target Databricks Apps and run on Bun there too; follow [Databricks](../toolchain/databricks.md).
+- The Express rejection stands on Databricks even though the platform documents Express.
+- Data- and AI-heavy Databricks workloads remain Python territory per [Python API Stack](../libraries/python-api-stack.md); add a TypeScript service there only when it clearly earns its place.
 
 ## Works with
 
 ### Internal interplay
 
-- Hono + Node.js LTS — the default pairing for TypeScript services; the same Hono code also deploys to Cloudflare Workers for personal projects.
+- Hono + Bun — the default pairing for TypeScript services; the same Hono code also deploys to Cloudflare Workers for personal projects.
 
 ### Related guidelines
 
-- [TypeScript Toolchain](../toolchain/typescript.md) — pairs-with: pnpm, oxlint, oxfmt, and the strict tsconfig baseline apply to backend services unchanged.
+- [TypeScript Toolchain](../toolchain/typescript.md) — pairs-with: the Bun setup, checks, and tsconfig baseline apply to backend services unchanged.
 - [Databricks](../toolchain/databricks.md) — deployment target for work projects: Apps vs Jobs, the working window, and deployment files.
 - [Testing Strategy](../practices/testing.md) — the framework-agnostic core gets plain unit tests; HTTP concerns get thin-adapter coverage.
 - [Quality Gates](../toolchain/quality-gates.md) — same checks: prek and CI run the same lint and format configuration.

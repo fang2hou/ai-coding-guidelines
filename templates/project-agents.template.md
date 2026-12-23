@@ -18,7 +18,7 @@ mise run codegen             # regenerate generated files — delete when not ap
 mise run check               # full validation — run before every commit
 ```
 
-{{Non-obvious tooling, e.g. use pnpm, never npm; use uv run, never bare python.}}
+{{Non-obvious tooling, e.g. use Bun, never npm, yarn, or pnpm; use uv run, never bare python.}}
 
 ## Engineering Standards
 

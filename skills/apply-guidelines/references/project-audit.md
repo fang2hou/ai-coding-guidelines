@@ -13,8 +13,8 @@ Two phases, strictly ordered: **audit** (Steps 1–4, read-only, report) and
 Collect, without modifying anything:
 
 1. Runtimes and tools: `mise.toml` / `.mise.toml` (or absence), `.tool-versions`.
-2. Package managers: `pnpm-lock.yaml`, `uv.lock`, `package-lock.json`, `yarn.lock`, `requirements.txt`, `Pipfile`, `poetry.lock`.
-3. Lint/format configs: `.oxlintrc.json`, oxfmt config, `pyproject.toml` `[tool.ruff]`, `.golangci.yml`, `rustfmt.toml`, and any banned-tool configs (`.eslintrc*`, `biome.json`, `.prettierrc*`).
+2. Package managers: `bun.lock`, `pnpm-lock.yaml`, `uv.lock`, `package-lock.json`, `yarn.lock`, `requirements.txt`, `Pipfile`, `poetry.lock`.
+3. Lint/format configs: `bunfig.toml` (`[lint]`, `[fmt]`), every override in it and its recorded reason, `.oxlintrc.json`, oxfmt config, `pyproject.toml` `[tool.ruff]`, `.golangci.yml`, `rustfmt.toml`, and any banned-tool configs (`.eslintrc*`, `biome.json`, `.prettierrc*`).
 4. Stack markers: framework dependencies in `package.json` / `pyproject.toml`, `components/ui` presence, `app.yaml` (Databricks), `wrangler.toml` (Workers).
 5. Gates: `prek.toml` or `.pre-commit-config.yaml`, CI jobs, mise tasks.
 6. CI/CD: every workflow file under `.github/workflows/` (or the project's CI config): triggers, action pins (`uses:` lines), workflow/job/step names, `permissions`, `timeout-minutes`, `concurrency`, and any `${{ }}` interpolation of untrusted input into `run:` scripts.
@@ -27,22 +27,23 @@ Every inventory area maps to governing documents. Read every mapped document
 before classifying that area; an area classified without its documents read is
 an unrun audit.
 
-| Inventory area                                    | Governing documents                                                                  |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Runtimes and tools                                | toolchain/mise + the toolchain document per language                                 |
-| Package managers                                  | toolchain/typescript, toolchain/python                                               |
-| Lint/format configs                               | toolchain document per language, toolchain/quality-gates                             |
-| Gates (hooks, CI jobs, mise tasks)                | toolchain/quality-gates                                                              |
-| CI/CD                                             | practices/pipeline, toolchain/github-actions, toolchain/quality-gates, toolchain/git |
-| Stack markers                                     | the libraries/ document for each detected stack                                      |
-| Frontend structure                                | libraries/tailwindcss (when present)                                                 |
-| Code quality sample                               | practices/coding-standards, practices/language-policy                                |
-| Project docs (README, CONTRIBUTING, ARCHITECTURE) | practices/project-documentation                                                      |
+| Inventory area                                    | Governing documents                                                                      |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Runtimes and tools                                | toolchain/mise + the toolchain document per language                                     |
+| Package managers                                  | toolchain/typescript, toolchain/bun-migration (existing pnpm projects), toolchain/python |
+| Lint/format configs                               | toolchain document per language, toolchain/typescript-checks, toolchain/quality-gates    |
+| Gates (hooks, CI jobs, mise tasks)                | toolchain/quality-gates                                                                  |
+| CI/CD                                             | practices/pipeline, toolchain/github-actions, toolchain/quality-gates, toolchain/git     |
+| Stack markers                                     | the libraries/ document for each detected stack                                          |
+| Frontend structure                                | libraries/tailwindcss (when present)                                                     |
+| Code quality sample                               | practices/coding-standards, practices/language-policy                                    |
+| Project docs (README, CONTRIBUTING, ARCHITECTURE) | practices/project-documentation                                                          |
 
 For each mapped document, decide per finding:
 
 - **compliant** — matches the fetched standard;
 - **justified divergence** — differs AND a project ADR (or explicit user decision) records why;
+- **accepted existing choice** — differs, but the governing document explicitly lets existing projects keep it;
 - **violation** — differs with no recorded reason.
 
 A CI/CD comparison must exercise every rule in the mapped documents: workflow
@@ -68,7 +69,7 @@ Return exactly this structure:
 
 ```
 ## Compliance summary
-<one line: X compliant, Y justified, Z violations — guideline @ <commit SHA>>
+<one line: X compliant, Y justified, A accepted existing choices, Z violations — guideline @ <commit SHA>>
 
 ## Violations
 - <area>: <found> → <expected per <document>> (risk: <1-5>)
@@ -76,6 +77,9 @@ Return exactly this structure:
 
 ## Justified divergences
 - <area>: <found> (ADR: <path or "missing — record one">)
+
+## Accepted existing choices
+- <area>: <found> (allowed by <document>)
 
 ## Optimization directions
 1. <highest risk-reduction action first, with the command or edit that starts it>
@@ -86,6 +90,7 @@ Rules for the report:
 - Every violation names the governing document and the concrete fix, not a principle.
 - Order optimization directions by risk reduction; never propose rewrites of working code just for style consistency.
 - Prefer turning recurring violations into automated checks (a lint rule, `actionlint`, or a `prek` hook) so they do not rely on human review.
+- Never list an accepted existing choice as a violation. Mention an available migration at most once, as an option the user must confirm.
 - Do not apply fixes during the audit phase; the report is that phase's deliverable.
 
 ## Step 5: Remediation (on request)
@@ -100,5 +105,7 @@ After the user approves the fix list:
    `name:` fields, hardening defaults, and step names in the same pass.
 4. After each fix, re-run the Step 2 comparison for that area; after all
    fixes, run the project's gates.
-5. Report the result with the Step 4 structure: fixed items (each citing its
+5. A tool migration needs its own confirmation from the user; approval of the
+   fix list does not cover it unless the list names the migration.
+6. Report the result with the Step 4 structure: fixed items (each citing its
    document), remaining open items, and gate output.

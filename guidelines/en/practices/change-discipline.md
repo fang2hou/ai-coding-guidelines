@@ -1,10 +1,10 @@
 ---
 id: practices/change-discipline
 lang: en
-version: 3
+version: 4
 source-lang: en
 status: active
-digest: e8ea0c35
+digest: b09624ba
 ---
 
 # Change Discipline
@@ -47,18 +47,18 @@ Run the static checks:
 
 ```text
 $ mise run check
-oxfmt   ok
-oxlint  ERROR tests/e2e/login.spec.ts:4:3  no-unused-vars  `expect` is never used
-tsc     not reached
+bun fmt    ok
+bun lint   FAIL tests/e2e/login.spec.ts:4:3  no-unused-vars  'expect' is defined but never used
+bun check  not reached
 ```
 
 Remove the leftover import and re-run. Passing looks like this:
 
 ```text
 $ mise run check
-oxfmt   ok
-oxlint  ok
-tsc     ok
+bun fmt    ok
+bun lint   ok
+bun check  ok
 ```
 
 Review the diff:

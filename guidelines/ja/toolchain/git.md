@@ -1,10 +1,10 @@
 ---
 id: toolchain/git
 lang: ja
-version: 4
+version: 5
 source-lang: en
 status: active
-digest: 984d81cf
+digest: 1b12bb7c
 ---
 
 # Git ワークフロー
@@ -76,7 +76,7 @@ GitHub でホストするプロジェクトでは `.gitattributes` をコミッ�
 src/** linguist-detectable
 *.json -linguist-detectable
 *.yaml -linguist-detectable
-pnpm-lock.yaml linguist-generated
+bun.lock linguist-generated
 ```
 
 Markdown などの文書向け言語はデフォルトでは統計に含まれないため、明示的な `linguist-detectable` ルールを指定する必要がある。後から追加したファイルは、明示的に有効化するまで統計対象外のままである。

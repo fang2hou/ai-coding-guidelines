@@ -1,10 +1,10 @@
 ---
 id: practices/testing
 lang: ja
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: 4b082ac8
+digest: c2c2cab1
 ---
 
 # テスト戦略
@@ -39,25 +39,7 @@ E2E テストの対象は次のとおりである。
 
 E2E テストの実行時間は短く保つこと。テストを追加する際は、得られる検証の効果が[品質ゲート](../toolchain/quality-gates.md)の実行時間の増加に見合うか確認する。
 
-Playwright を使うプロジェクトでは、`jsPlugins` 配列を介して `eslint-plugin-playwright` を oxlint に読み込むこと。このプラグインは oxlint との適合性テストを公式に受けている。oxlint の JS プラグインサポートは現在アルファ版である。
-
-`overrides` エントリでルールの適用範囲を Playwright のテストファイルに限定し、アプリケーションコードに適用されないようにすること。
-
-```jsonc
-// .oxlintrc.json
-{
-  "jsPlugins": ["eslint-plugin-playwright"],
-  "overrides": [
-    {
-      "files": ["e2e/**/*.ts"],
-      "rules": {
-        "playwright/no-networkidle": "error",
-        "playwright/no-wait-for-timeout": "warn",
-      },
-    },
-  ],
-}
-```
+Playwright を使うプロジェクトでは、E2E のファイルにある不安定な待機処理をリントで検出すること。設定は [TypeScript のチェック](../toolchain/typescript-checks.md)を参照。
 
 ## フロントエンドのユニットテスト
 

@@ -1,10 +1,10 @@
 ---
 id: practices/agent-protocol
 lang: ja
-version: 6
+version: 7
 source-lang: en
 status: active
-digest: feb87046
+digest: cc41d632
 ---
 
 # エージェント運用プロトコル
@@ -56,9 +56,9 @@ digest: feb87046
 次の行為は禁止である。各項目には、規則を定義するドキュメントへのリンクを付けている。規則を変更したときは、このリストも必ず更新すること。
 
 1. ユーザーの明示的な承諾なしに、必須の標準ツールを置き換える（[エンジニアリング基本原則](../principles/core-principles.md)）。
-2. pnpm の代わりに npm や yarn を使用する（[TypeScript ツールチェーン](../toolchain/typescript.md)）。
-3. 標準のプロジェクトリンターとして、oxlint の代わりに ESLint を使用する（[TypeScript ツールチェーン](../toolchain/typescript.md)）。
-4. oxfmt の代わりに Prettier を使用する（[TypeScript ツールチェーン](../toolchain/typescript.md)）。
+2. 新規の JavaScript / TypeScript プロジェクトで、Bun の代わりに npm、yarn、pnpm を使用する（[TypeScript ツールチェーン](../toolchain/typescript.md)）。
+3. 新規プロジェクトで、`bun lint` の代わりに ESLint や oxlint を使用する（[TypeScript のチェック](../toolchain/typescript-checks.md)）。
+4. 新規プロジェクトで、`bun fmt` の代わりに Prettier や oxfmt を使用する（[TypeScript のチェック](../toolchain/typescript-checks.md)）。
 5. uv の代わりに Pipenv や Poetry を使用する（[Python ツールチェーン](../toolchain/python.md)）。
 6. ruff の代わりに flake8 や black を使用する（[Python ツールチェーン](../toolchain/python.md)）。
 7. prek の代わりに pre-commit や Lefthook を使用する（[品質ゲート](../toolchain/quality-gates.md)）。
@@ -80,3 +80,5 @@ digest: feb87046
 23. CI が緑だからといって、実装の正しさの確認を怠る（[変更の規律](../practices/change-discipline.md)）。
 24. 明示的なサプライチェーンポリシーがないのに、GitHub Actions を現在のメジャーバージョンタグではなくコミット SHA に固定する（[GitHub Actions](../toolchain/github-actions.md)）。
 25. ロジック、命名、関数の分割を直さずに、説明コメントで複雑な制御フローや場当たり的なパッチを覆い隠す（[コーディング規約](../practices/coding-standards.md)）。
+26. ユーザーの確認を得ずに、既存の pnpm プロジェクトを Bun へ移行する（[Bun への移行](../toolchain/bun-migration.md)）。
+27. 理由が記録されていない設定のオーバーライドを追加する、または残す（[TypeScript のチェック](../toolchain/typescript-checks.md)）。

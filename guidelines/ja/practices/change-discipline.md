@@ -1,10 +1,10 @@
 ---
 id: practices/change-discipline
 lang: ja
-version: 3
+version: 4
 source-lang: en
 status: active
-digest: e7fb37bc
+digest: b55fe74c
 ---
 
 # 変更の規律
@@ -47,18 +47,18 @@ mise run test e2e/login.spec.ts   # 20 consecutive runs, 20/20 green
 
 ```text
 $ mise run check
-oxfmt   ok
-oxlint  ERROR tests/e2e/login.spec.ts:4:3  no-unused-vars  `expect` is never used
-tsc     not reached
+bun fmt    ok
+bun lint   FAIL tests/e2e/login.spec.ts:4:3  no-unused-vars  'expect' is defined but never used
+bun check  not reached
 ```
 
 残った import を削除して再実行する。成功時の出力は次のとおりである。
 
 ```text
 $ mise run check
-oxfmt   ok
-oxlint  ok
-tsc     ok
+bun fmt    ok
+bun lint   ok
+bun check  ok
 ```
 
 次に diff を確認する。

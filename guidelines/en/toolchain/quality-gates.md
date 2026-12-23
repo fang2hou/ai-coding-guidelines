@@ -1,10 +1,10 @@
 ---
 id: toolchain/quality-gates
 lang: en
-version: 6
+version: 7
 source-lang: en
 status: active
-digest: c649159a
+digest: 070a1407
 ---
 
 # Quality Gates
@@ -47,15 +47,12 @@ Include the project's fast checks in `prek.toml`:
 Concretely, with this toolchain that maps to:
 
 ```text
-lint         -> oxlint / ruff check
-format check -> oxfmt --check / ruff format --check
-typecheck    -> oxlint with typeCheck enabled (tsgolint) / tsc --noEmit
+lint         -> bun lint / ruff check
+format check -> bun fmt --check / ruff format --check
+typecheck    -> bun check
 ```
 
-oxlint's `options.typeCheck` (via `oxlint-tsgolint`) reports TypeScript
-diagnostics and fails the run, so it can perform the type check on its own;
-use `tsc --noEmit` as the stand-alone form when type-aware linting is not
-configured.
+These are the defaults for new projects; the TypeScript checks and their configuration are defined in [TypeScript Checks](../toolchain/typescript-checks.md). An existing project that has not moved to Bun maps the same tasks to its own tools.
 
 ## Keep Checks Fast
 
@@ -106,5 +103,5 @@ depends = ["lint", "format", "typecheck"]
 
 [tasks.test]
 depends = ["check"] # test never runs on unvalidated code
-run = "pnpm test"
+run = "bun test"
 ```
