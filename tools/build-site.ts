@@ -83,9 +83,20 @@ const CLOSE_SVG = icon("x", "icon", 18);
 const EXTERNAL_SVG = icon("arrow-up-right", "icon", 12);
 const ARROW_SVG = icon("arrow-right", "icon arrow-step", 12);
 
+interface RecipeChain {
+  key: string;
+  portalTasks: readonly string[];
+  portalOmit?: readonly string[];
+  ids: readonly string[];
+}
+
+const START_HERE_IDS = ["principles/core-principles", "practices/agent-protocol"] as const;
+
 const RECIPE_CHAINS = [
   {
     key: "frontend",
+    portalTasks: ["Start a TypeScript / frontend project"],
+    portalOmit: ["practices/language-policy", "practices/project-documentation", "toolchain/git"],
     ids: [
       "toolchain/mise",
       "toolchain/typescript",
@@ -96,7 +107,21 @@ const RECIPE_CHAINS = [
     ],
   },
   {
+    key: "svelte",
+    portalTasks: ["Personal Svelte / SvelteKit project"],
+    portalOmit: ["toolchain/git"],
+    ids: [
+      "toolchain/typescript",
+      "toolchain/typescript-checks",
+      "libraries/svelte",
+      "practices/coding-standards",
+      "toolchain/quality-gates",
+    ],
+  },
+  {
     key: "tsBackend",
+    portalTasks: ["Build a TypeScript backend service"],
+    portalOmit: ["practices/project-documentation", "toolchain/git"],
     ids: [
       "toolchain/mise",
       "toolchain/typescript",
@@ -107,7 +132,20 @@ const RECIPE_CHAINS = [
     ],
   },
   {
+    key: "bunMigration",
+    portalTasks: ["Move a pnpm project to Bun"],
+    ids: [
+      "toolchain/bun-migration",
+      "toolchain/typescript",
+      "toolchain/typescript-checks",
+      "toolchain/mise",
+      "toolchain/quality-gates",
+    ],
+  },
+  {
     key: "pythonApi",
+    portalTasks: ["Start or join a Python service"],
+    portalOmit: ["practices/project-documentation", "toolchain/git"],
     ids: [
       "toolchain/mise",
       "toolchain/python",
@@ -117,7 +155,13 @@ const RECIPE_CHAINS = [
     ],
   },
   {
+    key: "databricks",
+    portalTasks: ["Databricks work"],
+    ids: ["toolchain/databricks", "toolchain/databricks-apps"],
+  },
+  {
     key: "uiStyling",
+    portalTasks: ["UI implementation work"],
     ids: [
       "practices/corner-radius",
       "practices/coding-standards",
@@ -127,6 +171,8 @@ const RECIPE_CHAINS = [
   },
   {
     key: "liquidGlass",
+    portalTasks: ["Build an iOS 27 or macOS 27 app"],
+    portalOmit: ["practices/coding-standards"],
     ids: [
       "platforms/liquid-glass-design",
       "platforms/liquid-glass-patterns",
@@ -135,6 +181,8 @@ const RECIPE_CHAINS = [
   },
   {
     key: "testingCi",
+    portalTasks: ["Write tests", "Commit / open a PR", "CI/CD work"],
+    portalOmit: ["practices/coding-standards", "toolchain/quality-gates"],
     ids: [
       "practices/testing",
       "toolchain/git",
@@ -143,6 +191,18 @@ const RECIPE_CHAINS = [
       "toolchain/github-actions",
     ],
   },
+] as const satisfies readonly RecipeChain[];
+
+const PORTAL_NON_CARD_TASKS = [
+  "Choose an implementation language",
+  "Start a Go or Rust service",
+  "Add a dependency",
+  "Frontend iteration with human feedback",
+  "Build an AI / LLM feature",
+  "Write or update AGENTS.md",
+  "Architecture change",
+  "Security-sensitive change",
+  "Maintain this repository",
 ] as const;
 
 type RecipeKey = (typeof RECIPE_CHAINS)[number]["key"];
@@ -243,8 +303,11 @@ const UI: Record<Lang, Ui> = {
     recipesSub: "Pick your task and read the linked guidelines in order.",
     recipeTitles: {
       frontend: "TypeScript / frontend project",
+      svelte: "Personal Svelte / SvelteKit project",
       tsBackend: "TypeScript backend service",
+      bunMigration: "Migrate a pnpm project to Bun",
       pythonApi: "Python API service",
+      databricks: "Databricks workloads & Apps",
       uiStyling: "UI styling & components",
       liquidGlass: "iOS 27 / macOS 27 Liquid Glass app",
       testingCi: "Testing, Git & CI/CD",
@@ -334,8 +397,11 @@ const UI: Record<Lang, Ui> = {
     recipesSub: "根据手头的任务，按顺序阅读对应的指南链。",
     recipeTitles: {
       frontend: "新建 TypeScript / 前端项目",
+      svelte: "个人 Svelte / SvelteKit 项目",
       tsBackend: "构建 TypeScript 后端服务",
+      bunMigration: "将 pnpm 项目迁移到 Bun",
       pythonApi: "开发 Python API 服务",
+      databricks: "Databricks 工作负载与应用",
       uiStyling: "UI 样式与圆角细节",
       liquidGlass: "iOS 27 / macOS 27 Liquid Glass 应用",
       testingCi: "测试、Git 提交与 CI/CD",
@@ -367,7 +433,7 @@ const UI: Record<Lang, Ui> = {
     glossaryTitle: "术语表",
     glossaryNav: "术语表",
     glossaryIntro:
-      "各语言版本统一使用的标准术语。工具与产品名称（如 mise、pnpm、Vite）及行业通用词（如 monorepo、pull request）保持英文原文。",
+      "各语言版本统一使用的标准术语。工具与产品名称（如 mise、Bun、pnpm、Vite）及行业通用词（如 monorepo、pull request）保持英文原文。",
     glossaryForbiddenTitle: "禁用译法对照",
     glossaryForbiddenIntro: "以下生硬直译由校验器自动拦截，确保不会混入文档：",
     glossaryCols: {
@@ -424,8 +490,11 @@ const UI: Record<Lang, Ui> = {
     recipesSub: "目的に合わせて、リンクされたガイドラインを順番に読み進めます。",
     recipeTitles: {
       frontend: "TypeScript / フロントエンド開発",
+      svelte: "個人向け Svelte / SvelteKit 開発",
       tsBackend: "TypeScript バックエンド構築",
+      bunMigration: "pnpm プロジェクトから Bun への移行",
       pythonApi: "Python API サービス開発",
+      databricks: "Databricks ワークロードと Apps 開発",
       uiStyling: "UI スタイリングと角丸設計",
       liquidGlass: "iOS 27 / macOS 27 Liquid Glass 対応",
       testingCi: "テスト・Git・CI/CD パイプライン",
@@ -458,7 +527,7 @@ const UI: Record<Lang, Ui> = {
     glossaryTitle: "用語集",
     glossaryNav: "用語集",
     glossaryIntro:
-      "各言語版で統一している標準用語です。製品名（mise、pnpm、Vite など）や業界標準の用語（monorepo、pull request など）は英語のまま表記します。",
+      "各言語版で統一している標準用語です。製品名（mise、Bun、pnpm、Vite など）や業界標準の用語（monorepo、pull request など）は英語のまま表記します。",
     glossaryForbiddenTitle: "使用しない訳語",
     glossaryForbiddenIntro:
       "不自然な直訳が混入しないよう、検証ツールで機械的にブロックしています。",
@@ -680,8 +749,98 @@ function orderDocs(docs: Doc[]): Doc[] {
 }
 
 // ---------------------------------------------------------------------------
-// Glossary parsing
+// Portal recipe validation & glossary parsing
 // ---------------------------------------------------------------------------
+
+function parsePortalRecipes(raw: string): Map<string, string[]> {
+  const recipes = new Map<string, string[]>();
+  const lines = raw.replace(/\r\n?/g, "\n").split("\n");
+  const start = lines.findIndex((l) => /^##\s+Reading recipes\s*$/i.test(l.trim()));
+  if (start === -1) return recipes;
+  for (let i = start + 1; i < lines.length; i++) {
+    const line = (lines[i] ?? "").trim();
+    if (/^##\s/.test(line)) break;
+    if (!line.startsWith("|")) continue;
+    const cells = line
+      .split("|")
+      .slice(1, -1)
+      .map((c) => c.trim());
+    if (cells.length < 2 || cells.every((c) => /^[-:]+$/.test(c))) continue;
+    const task = cells[0] ?? "";
+    if (task === "" || task.toLowerCase() === "task") continue;
+    const ids: string[] = [];
+    for (const m of (cells[1] ?? "").matchAll(
+      /\]\((?:\.\/)?guidelines\/en\/([^)\s]+)\.md(?:#[^)\s]*)?\)/g,
+    )) {
+      const id = m[1];
+      if (id !== undefined && !ids.includes(id)) ids.push(id);
+    }
+    recipes.set(task, ids);
+  }
+  return recipes;
+}
+
+function validatePortalRecipes(portalPath: string, enIds: Set<string>, warnings: string[]): void {
+  for (const recipe of RECIPE_CHAINS) {
+    for (const id of recipe.ids) {
+      if (!enIds.has(id)) warnings.push(`unknown recipe doc id '${id}' in '${recipe.key}'`);
+    }
+  }
+  const portalRecipes = parsePortalRecipes(readFileSync(portalPath, "utf8"));
+  const baseline = portalRecipes.get("Baseline (any task)");
+  if (baseline === undefined) {
+    warnings.push("missing PORTAL.md reading recipe 'Baseline (any task)'");
+  } else if (baseline.join(",") !== START_HERE_IDS.join(",")) {
+    warnings.push(
+      `baseline reading recipe out of sync with PORTAL.md (expected [${baseline.join(", ")}], got [${START_HERE_IDS.join(", ")}])`,
+    );
+  }
+
+  const coveredTasks = new Set<string>(["Baseline (any task)"]);
+  for (const recipe of RECIPE_CHAINS) {
+    const portalIds: string[] = [];
+    let allTasksFound = true;
+    for (const task of recipe.portalTasks) {
+      coveredTasks.add(task);
+      const rowIds = portalRecipes.get(task);
+      if (rowIds === undefined) {
+        warnings.push(`missing PORTAL.md reading recipe '${task}' for '${recipe.key}'`);
+        allTasksFound = false;
+        continue;
+      }
+      for (const id of rowIds) {
+        if (!portalIds.includes(id)) portalIds.push(id);
+      }
+    }
+    if (!allTasksFound) continue;
+    const omit: readonly string[] = "portalOmit" in recipe ? recipe.portalOmit : [];
+    for (const omitted of omit) {
+      if (!portalIds.includes(omitted)) {
+        warnings.push(`unused portalOmit '${omitted}' in recipe '${recipe.key}'`);
+      }
+    }
+    const expected = portalIds.filter((id) => !omit.includes(id));
+    if (expected.join(",") !== recipe.ids.join(",")) {
+      warnings.push(
+        `recipe '${recipe.key}' out of sync with PORTAL.md (expected [${expected.join(", ")}], got [${recipe.ids.join(", ")}])`,
+      );
+    }
+  }
+
+  for (const task of PORTAL_NON_CARD_TASKS) {
+    coveredTasks.add(task);
+    if (!portalRecipes.has(task)) {
+      warnings.push(`missing PORTAL.md reading recipe '${task}'`);
+    }
+  }
+  for (const task of portalRecipes.keys()) {
+    if (!coveredTasks.has(task)) {
+      warnings.push(
+        `unmapped PORTAL.md reading recipe '${task}' (add to RECIPE_CHAINS or PORTAL_NON_CARD_TASKS)`,
+      );
+    }
+  }
+}
 
 interface GlossaryData {
   terms: Array<{ en: string; zh: string; ja: string }>;
@@ -1142,8 +1301,9 @@ function indexBodyHtml(lang: Lang, docs: Doc[], currentOut: string): string {
     if (doc === undefined) throw new Error(`missing expected doc '${id}' in ${lang} tree`);
     return doc;
   };
-  const core = find("principles/core-principles");
-  const protocol = find("practices/agent-protocol");
+  const [coreId, protocolId] = START_HERE_IDS;
+  const core = find(coreId);
+  const protocol = find(protocolId);
   const parts: string[] = [];
   parts.push(`<article class="doc index-doc">`);
   parts.push(`<header class="index-hero">`);
@@ -1422,12 +1582,9 @@ function run(root: string, outDir: string, base: string): number {
       if (!ids.has(id)) warnings.push(`language tree mismatch: '${id}' missing in ${lang}`);
     }
   }
-  if (existsSync(join(root, "PORTAL.md"))) {
-    for (const recipe of RECIPE_CHAINS) {
-      for (const id of recipe.ids) {
-        if (!enIds.has(id)) warnings.push(`unknown recipe doc id '${id}' in '${recipe.key}'`);
-      }
-    }
+  const portalPath = join(root, "PORTAL.md");
+  if (existsSync(portalPath)) {
+    validatePortalRecipes(portalPath, enIds, warnings);
   }
 
   const md = createRenderer();

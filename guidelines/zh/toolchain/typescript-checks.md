@@ -1,10 +1,10 @@
 ---
 id: toolchain/typescript-checks
 lang: zh
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: ac822bda
+digest: 345e7941
 ---
 
 # TypeScript 检查
@@ -118,11 +118,11 @@ rules = { "playwright/no-networkidle" = "error", "playwright/no-wait-for-timeout
 
 [[lint.overrides]]
 files = ["packages/**"]
-rules = { "no-restricted-imports" = ["error", "bun"] }
+rules = { "no-restricted-imports" = ["error", { paths = ["bun"], patterns = ["bun:*"] }] }
 ```
 
 - `import/no-relative-packages` 禁止跨子包使用相对路径导入，防止绕过隔离安装的依赖边界。
-- `no-restricted-imports` 禁止在与宿主无关的通用代码中编写 `import "bun"`（注意：该规则无法拦截动态 `import()` 和 `require()`）。
+- `no-restricted-imports` 禁止在与宿主无关的通用代码中导入 `"bun"` 和 `"bun:*"` 模块（注意：该规则无法拦截动态 `import()` 和 `require()`）。
 - Bun 没有限制子包间依赖方向的内置选项；如需约束依赖流向，可编写简短脚本检查各包的 `package.json`。
 
 ## 运行检查

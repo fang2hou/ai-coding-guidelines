@@ -1,10 +1,10 @@
 ---
 id: toolchain/typescript-checks
 lang: en
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: 6482bd03
+digest: 5599b4e1
 ---
 
 # TypeScript Checks
@@ -118,11 +118,11 @@ Isolated installs already stop a package from importing a dependency it does not
 
 [[lint.overrides]]
 files = ["packages/**"]
-rules = { "no-restricted-imports" = ["error", "bun"] }
+rules = { "no-restricted-imports" = ["error", { paths = ["bun"], patterns = ["bun:*"] }] }
 ```
 
 - `import/no-relative-packages` blocks relative imports across workspace packages, which would otherwise bypass isolated installs.
-- `no-restricted-imports` blocks `import "bun"` in runtime-agnostic packages (note that it does not catch dynamic `import()` or `require()`).
+- `no-restricted-imports` blocks `"bun"` and `"bun:*"` imports in runtime-agnostic packages (note that it does not catch dynamic `import()` or `require()`).
 - Bun has no built-in setting for package dependency direction; enforce cross-package dependency rules by checking `package.json` manifests with a short script.
 
 ## Running the Checks

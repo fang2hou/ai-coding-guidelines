@@ -1,12 +1,21 @@
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
 import { test } from "node:test";
 
 const BUILDER = join(import.meta.dirname, "build-site.ts");
+const REPO_ROOT = join(import.meta.dirname, "..");
 const BASE = "https://example.com/site";
 
 interface Outcome {
@@ -14,11 +23,13 @@ interface Outcome {
   stdout: string;
 }
 
-function runBuilder(root: string): Outcome {
+function runBuilder(root: string, outDir = join(root, "dist")): Outcome {
   const res = spawnSync(
     process.execPath,
-    [BUILDER, "--root", root, "--out", join(root, "dist"), "--base", BASE],
-    { encoding: "utf8" },
+    [BUILDER, "--root", root, "--out", outDir, "--base", BASE],
+    {
+      encoding: "utf8",
+    },
   );
   return { status: res.status ?? 1, stdout: res.stdout + res.stderr };
 }
@@ -203,7 +214,10 @@ void test("builds a trilingual site with rewritten links, TOC, backlinks, and gl
     // Glossary page is rendered per language.
     const zhGlossary = readFileSync(join(root, "dist", "zh", "glossary.html"), "utf8");
     assert.ok(zhGlossary.includes("术语表"), "zh glossary title missing");
+    assert.ok(zhGlossary.includes("Bun"), "zh glossary intro should list Bun");
     assert.ok(zhGlossary.includes("工作流程"), "forbidden term table missing");
+    const jaGlossary = readFileSync(join(root, "dist", "ja", "glossary.html"), "utf8");
+    assert.ok(jaGlossary.includes("Bun"), "ja glossary intro should list Bun");
 
     const notFound = readFileSync(join(root, "dist", "404.html"), "utf8");
     assert.ok(notFound.includes('name="robots" content="noindex"'), "404 should be noindex");
@@ -227,6 +241,63 @@ void test("fails when there is no guidelines directory", () => {
     const out = runBuilder(root);
     assert.notEqual(out.status, 0);
     assert.ok(out.stdout.includes("guidelines"), "error should mention guidelines/");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+void test("real corpus reading paths stay synchronized with PORTAL.md", () => {
+  const outDir = mkdtempSync(join(tmpdir(), "site-real-dist-"));
+  try {
+    const out = runBuilder(REPO_ROOT, outDir);
+    assert.equal(out.status, 0, out.stdout);
+    for (const lang of ["en", "zh", "ja"]) {
+      const home = readFileSync(join(outDir, lang, "index.html"), "utf8");
+      for (const expectedDoc of [
+        "toolchain/bun-migration.html",
+        "toolchain/databricks-apps.html",
+        "toolchain/typescript-checks.html",
+        "libraries/svelte.html",
+      ]) {
+        assert.ok(
+          home.includes(expectedDoc),
+          `${lang} homepage reading paths missing ${expectedDoc}`,
+        );
+      }
+    }
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
+});
+
+void test("fails when PORTAL.md reading recipes drift from RECIPE_CHAINS", () => {
+  const root = mkdtempSync(join(tmpdir(), "site-portal-drift-"));
+  try {
+    symlinkSync(join(REPO_ROOT, "guidelines"), join(root, "guidelines"));
+    symlinkSync(join(REPO_ROOT, "templates"), join(root, "templates"));
+    const portal = readFileSync(join(REPO_ROOT, "PORTAL.md"), "utf8");
+
+    writeFileSync(
+      join(root, "PORTAL.md"),
+      portal.replace(
+        "[typescript-checks](./guidelines/en/toolchain/typescript-checks.md) → [frontend-framework]",
+        "[frontend-framework]",
+      ),
+    );
+    const missingStep = runBuilder(root);
+    assert.equal(missingStep.status, 1);
+    assert.match(missingStep.stdout, /recipe 'frontend' out of sync with PORTAL\.md/);
+
+    writeFileSync(
+      join(root, "PORTAL.md"),
+      portal.replace(
+        "| Databricks work",
+        "| New unmapped workflow | [mise](./guidelines/en/toolchain/mise.md) → [git](./guidelines/en/toolchain/git.md) |\n| Databricks work",
+      ),
+    );
+    const unmappedRow = runBuilder(root);
+    assert.equal(unmappedRow.status, 1);
+    assert.match(unmappedRow.stdout, /unmapped PORTAL\.md reading recipe 'New unmapped workflow'/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
