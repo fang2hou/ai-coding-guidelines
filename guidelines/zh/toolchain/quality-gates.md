@@ -1,10 +1,10 @@
 ---
 id: toolchain/quality-gates
 lang: zh
-version: 6
+version: 7
 source-lang: en
 status: active
-digest: fd0ea902
+digest: 8d7e4a39
 ---
 
 # 质量门禁
@@ -47,12 +47,12 @@ hooks = [
 在当前工具链中，对应关系如下：
 
 ```text
-lint         -> oxlint / ruff check
-format check -> oxfmt --check / ruff format --check
-typecheck    -> 开启 typeCheck 的 oxlint（tsgolint）/ tsc --noEmit
+lint         -> bun lint / ruff check
+format check -> bun fmt --check / ruff format --check
+typecheck    -> bun check
 ```
 
-oxlint 的 `options.typeCheck`（通过 `oxlint-tsgolint`）会报告 TypeScript 诊断，并以非零退出码表示失败，因此无需另设 typecheck 检查；未配置类型感知 lint 时，改用独立命令 `tsc --noEmit`。
+以上是新项目的默认值；TypeScript 检查及其配置见 [TypeScript 检查](../toolchain/typescript-checks.md)。尚未迁移到 Bun 的现有项目，把同样的任务对应到自己的工具即可。
 
 ## 检查应保持快速
 
@@ -103,5 +103,5 @@ depends = ["lint", "format", "typecheck"]
 
 [tasks.test]
 depends = ["check"] # test never runs on unvalidated code
-run = "pnpm test"
+run = "bun test"
 ```

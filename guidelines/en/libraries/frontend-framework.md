@@ -1,10 +1,10 @@
 ---
 id: libraries/frontend-framework
 lang: en
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: 7bed6bb2
+digest: abe3a735
 ---
 
 # Frontend Framework: Vite vs Next.js
@@ -88,4 +88,4 @@ Decision rule:
 
 ## Works with
 
-- [TypeScript Toolchain](../toolchain/typescript.md) — pairs-with: the pnpm, oxlint, and oxfmt toolchain applies to projects built with either framework.
+- [TypeScript Toolchain](../toolchain/typescript.md) — pairs-with: the Bun toolchain applies to projects built with either framework; the bundler stays and runs through `bun --bun`.

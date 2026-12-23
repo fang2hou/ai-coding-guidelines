@@ -1,10 +1,10 @@
 ---
 id: libraries/frontend-framework
 lang: ja
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: 5871b695
+digest: a306526d
 ---
 
 # フロントエンドフレームワーク：Vite vs Next.js
@@ -88,4 +88,4 @@ digest: 5871b695
 
 ## 連携
 
-- [TypeScript ツールチェーン](../toolchain/typescript.md) — 併用：pnpm、oxlint、oxfmt のツールチェーンは、どちらのフレームワークで構築したプロジェクトにも適用される。
+- [TypeScript ツールチェーン](../toolchain/typescript.md) — 併用：Bun のツールチェーンは、どちらのフレームワークで構築したプロジェクトにも適用される。バンドラーは残し、`bun --bun` で実行する。

@@ -1,17 +1,17 @@
 ---
 id: libraries/typescript-backend
 lang: zh
-version: 3
+version: 4
 source-lang: en
 status: active
-digest: 340c7f65
+digest: 53e2ffd6
 ---
 
 # TypeScript 后端技术栈
 
 ## 结论
 
-首选——TypeScript 后端服务使用 Hono。默认运行时为 Node.js Active LTS 版本线；Web 标准 API 使服务可移植到 Cloudflare Workers 等其他运行时。模型根据训练数据生成代码，主流且经过充分验证的技术栈在 AI 辅助开发中更少出错；这一倾向决定了本文的选型。
+首选——TypeScript 后端服务使用 Hono。默认运行时为 Bun；Web 标准 API 使服务可移植到 Cloudflare Workers、Node.js 等其他运行时。
 
 ## 适用场景
 
@@ -24,7 +24,7 @@ digest: 340c7f65
 
 ## 优势
 
-- Hono：支持多运行时——同一份代码可在 Node.js、Cloudflare Workers 和 Deno 上运行。这是关键优势：同一框架用一个代码库同时覆盖 Node LTS 默认部署和边缘部署。
+- Hono：支持多运行时——同一份代码可在 Bun、Node.js、Cloudflare Workers 和 Deno 上运行。这是关键优势：同一框架用一个代码库同时覆盖默认的 Bun 和边缘部署。
 - Hono：基于 Web 标准的 `Request`/`Response`；核心精简，中间件集合实用。
 - Hono：类型化 RPC 客户端（`hono/client`）使路由契约端到端保持类型安全。
 
@@ -36,7 +36,7 @@ digest: 340c7f65
 ## 版本策略
 
 - 使用 Hono 最新的稳定主版本；没有具体的兼容性理由，不要让服务停留在旧主版本。
-- 通过 mise 将运行时固定在 Node.js Active LTS 版本线上——截至 2026-08 为 Node.js 24（EOL 2028-04）。绝不要在服务中使用 Current 线。
+- 通过 mise 固定 Bun，并使用最新稳定版。
 
 ## 使用规则
 
@@ -52,7 +52,7 @@ digest: 340c7f65
 
 ### Web 标准 API
 
-- 优先使用 Web 标准 API（`Request`/`Response`、`fetch`、`URL`、streams），而不是各运行时专用的等价 API，这样核心层就能在 Node.js 与 Workers 之间移植。
+- 优先使用 Web 标准 API（`Request`/`Response`、`fetch`、`URL`、streams），而不是各运行时专用的等价 API，这样核心层就能在 Bun、Node.js 与 Workers 之间移植。
 
 ### 路由端到端类型安全
 
@@ -64,20 +64,20 @@ digest: 340c7f65
 
 ### 部署默认值
 
-- 个人项目部署到 Cloudflare Workers：Hono 对 Workers 提供一流支持，核心层只使用 Web 标准 API，因此同一服务也能在本地 Node.js 上运行。
-- 工作项目部署到 Databricks Apps；遵循 [Databricks](../toolchain/databricks.md)。截至 2026-08，已确认 Databricks Apps 可托管由 Python、Node.js 或二者构建的应用；Node 依赖从 `package.json` 安装（存在 `pnpm-lock.yaml` 时会执行 `pnpm install --frozen-lockfile`），并运行 `app.yaml` 中声明的命令。托管 Node 运行时由平台固定——2026 年中为 Node 22，早于当前 Active LTS 线——平台文档列出的 Node 框架为 React、Angular、Svelte 和 Express。
-- 在 Databricks 上，Node 版本由平台而不是项目决定：让服务兼容平台运行时，不要假设平台使用本地的 LTS 版本。Hono 通过 `@hono/node-server` 部署为普通 Node.js 应用；即使平台文档列出了 Express，也不改变不采用 Express 的结论。
-- 数据和 AI 密集型 Databricks 工作负载仍属于 [Python API 技术栈](../libraries/python-api-stack.md) 的适用范围；只有在 Node 服务确实有明确价值时，才在这类工作负载中增加 Node 服务。
+- 个人项目部署到 Cloudflare Workers：Hono 对 Workers 提供一流支持，核心层只使用 Web 标准 API，因此同一服务也能在本地 Bun 上运行。
+- 工作项目部署到 Databricks Apps，同样使用 Bun 运行，遵循 [Databricks](../toolchain/databricks.md)。
+- 即使 Databricks 的平台文档列出了 Express，也不改变不采用 Express 的结论。
+- 数据和 AI 密集型 Databricks 工作负载仍属于 [Python API 技术栈](../libraries/python-api-stack.md) 的适用范围；只有在 TypeScript 服务确实有明确价值时，才在这类工作负载中增加。
 
 ## 联动
 
 ### 内部联动
 
-- Hono + Node.js LTS——TypeScript 服务的默认组合；同一份 Hono 代码也可部署到个人项目的 Cloudflare Workers。
+- Hono + Bun——TypeScript 服务的默认组合；同一份 Hono 代码也可部署到个人项目的 Cloudflare Workers。
 
 ### 相关指南
 
-- [TypeScript 工具链](../toolchain/typescript.md)——搭配 pnpm、oxlint 和 oxfmt；严格 tsconfig 基线对后端服务同样适用。
+- [TypeScript 工具链](../toolchain/typescript.md)——搭配：Bun 配置、检查和 tsconfig 基线对后端服务同样适用。
 - [Databricks](../toolchain/databricks.md)——工作项目的部署目标：选择 Apps 还是 Jobs、工作时间窗与部署文件。
 - [测试策略](../practices/testing.md)——框架无关的核心层使用普通单元测试；HTTP 关注点由轻量适配器测试覆盖。
 - [质量门禁](../toolchain/quality-gates.md)——同一套检查：prek 与 CI 运行相同的 Lint 和格式化配置。

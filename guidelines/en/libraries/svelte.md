@@ -1,10 +1,10 @@
 ---
 id: libraries/svelte
 lang: en
-version: 3
+version: 4
 source-lang: en
 status: active
-digest: fb475dba
+digest: 52168fa9
 ---
 
 # Svelte (Svelte 5 + SvelteKit)
@@ -57,10 +57,11 @@ default: production frontends stay on the React stacks selected in
 
 ## Usage rules
 
-- Scaffold with `npx sv create`, then run `npx sv add ai-tools` — it writes
+- Scaffold with `bunx sv create`, then run `bunx sv add ai-tools` — it writes
   the official AGENTS.md instructions for the Svelte MCP tools into the
   project.
-- Register the official MCP server (`npx -y @sveltejs/mcp`). When unsure of syntax, call `list-sections` and `get-documentation` instead of guessing from memory. Run `svelte-autofixer` on every component you write or edit until it reports no issues.
+- Register the official MCP server (`bunx @sveltejs/mcp`). When unsure of syntax, call `list-sections` and `get-documentation` instead of guessing from memory. Run `svelte-autofixer` on every component you write or edit until it reports no issues.
+- Type check with `svelte-check` next to `bun check`: `bun check` does not read `.svelte` files without extra setup. The scaffold names its `svelte-check` script `check`, so rename it (for example `check:svelte`), or `bun check` runs that script instead.
 - Runes mode only; never emit legacy syntax. In particular:
   - `$derived` (or `$derived.by`) for computed values — never a `$effect`
     that assigns state; effects are an escape hatch for true side effects.

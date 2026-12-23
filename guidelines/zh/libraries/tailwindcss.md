@@ -1,10 +1,10 @@
 ---
 id: libraries/tailwindcss
 lang: zh
-version: 4
+version: 5
 source-lang: en
 status: active
-digest: e6406739
+digest: 467ba10f
 ---
 
 # Tailwind CSS
@@ -47,32 +47,9 @@ digest: e6406739
 
 ### 类名 Lint 与排序工具互操作
 
-- 将 `oxlint-tailwindcss` 安装为开发依赖，并通过 `.oxlintrc.json` 的 `jsPlugins` 数组加载。
-- 将 `settings.tailwindcss.entryPoint` 指向项目的 Tailwind v4 CSS 入口，即引入 `tailwindcss` 并声明 `@theme` 设计令牌的文件。必须显式指定该路径；插件不会在文件系统中自动查找入口文件。
-- 启用 `oxlint-tailwindcss/enforce-sort-order`，以采用 Tailwind 官方的类名排序顺序。
-- 将 `.oxfmtrc.json` 中 oxfmt 的 `sortTailwindcss.stylesheet` 指向同一个 CSS 文件，使 Lint 工具和 oxfmt 使用同一设计系统。否则，oxfmt 会读取 `tailwindcss` 包内置的 `theme.css`，在自定义 `@theme` 令牌的排序上与 Lint 工具产生不一致。
-
-```jsonc
-// .oxlintrc.json
-{
-  "jsPlugins": ["oxlint-tailwindcss"],
-  "rules": {
-    "tailwindcss/enforce-sort-order": "warn"
-  },
-  "settings": {
-    "tailwindcss": {
-      "entryPoint": "src/styles.css"
-    }
-  }
-}
-
-// .oxfmtrc.json
-{
-  "sortTailwindcss": {
-    "stylesheet": "./src/styles.css"
-  }
-}
-```
+- `bun fmt` 按 Tailwind 官方顺序排序类名。启用该功能，并指向声明了 `@theme` 的 CSS 文件，写法见 [TypeScript 检查](../toolchain/typescript-checks.md)。
+- 不要再添加检查同一顺序的 Lint 插件。
+- 尚未迁移到 Bun 的项目保留现有的类名排序配置。
 
 ## 联动
 

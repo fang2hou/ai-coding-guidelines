@@ -1,10 +1,10 @@
 ---
 id: toolchain/typescript
 lang: zh
-version: 8
+version: 9
 source-lang: en
 status: active
-digest: 72abf58c
+digest: 4675488f
 ---
 
 # TypeScript 工具链
@@ -23,102 +23,182 @@ TypeScript 和 Python 是 AI 辅助开发的默认语言，因为它们的库生
 
 ## 版本策略
 
-使用最新稳定版 TypeScript 和 Active LTS 线上的最新稳定版 Node.js。
+- 使用最新稳定版 Bun。用 `mise latest bun` 查询，并在 `mise.toml` 中固定精确版本。截至 2026-12 为 1.5.0。
+- Bun 的版本号最多出现在三处：`mise.toml`、`@types/bun` 和容器镜像 tag。三处要一起改。
+- `bun check` 使用 Bun 内置的 TypeScript 版本（Bun 1.5 对应 7.1），与项目安装的 `typescript` 包无关。
+- 仍需使用 Node.js 的地方，采用 Active LTS 版本线并通过 mise 固定。截至 2026-12 为 Node.js 26（EOL 2029-04）；Node.js 24 处于维护期（EOL 2028-04）。绝不以 Current 线为目标。
 
-截至 2026-08，Active LTS 版本线为 Node.js 24（EOL 2028-04）；Node.js 22 处于维护期（EOL 2027-04），Node.js 26 在 2026-10 之前仍是 Current 线。绝不以 Current 线为目标；只有新的 LTS 版本线稳定后，才升级 Node 主版本。
+优先选择模型熟悉的工具是通用原则（[核心工程原则](../principles/core-principles.md)），Bun 是有意为之的例外。`bun lint`、`bun fmt` 和 `bun check` 都比较新，使用前先看 `bun <command> --help` 或官方文档，不要凭记忆写。
 
-模型根据训练数据生成代码，因此主流且经过充分验证的版本在 AI 辅助开发中出错更少；应优先选择这些版本，而不是追求微小的收益。该原则见 [核心工程原则](../principles/core-principles.md)。
+## Bun
 
-在项目的 mise 配置中固定 Node.js 的版本；TypeScript 的版本通过 pnpm lockfile 固定，两者都不依赖全局安装的版本。
+新的 JavaScript 和 TypeScript 项目默认使用 Bun 作为工具链，需要快速开发的项目尤其如此：运行时、包管理器、Lint、格式化和类型检查都由它负责。mise 负责固定版本，并统一管理仓库命令。
 
-## pnpm
+外部文档给出 npm、yarn 或 pnpm 命令时，改写为 Bun 的等价命令，不要引入其他包管理器。
 
-使用 `pnpm`。这条要求同时适用于普通 Node.js 项目和 monorepo。
+### Bun 不够用的情况
 
-在 `mise.toml` 中固定 `pnpm` 版本时，应使用最新版本并通过 mise（`mise latest pnpm`）查询。注意：npm 中的 `pnpm` `latest` 是 11，但实际最新版本是 12。
+遇到以下情况时，在 Bun 之外保留其他工具，或改用别的工具链：
 
-外部文档给出 npm 或 yarn 命令时，将其改写为 pnpm 等价命令，不要引入其他包管理器。
+| 需求                                          | 做法                                                                                   |
+| --------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 发布 `.d.ts` 文件                             | `bun check` 只做检查；保留 `tsc` 生成声明文件                                          |
+| 检查 `.vue`、`.svelte` 或 `.astro` 文件的类型 | 保留框架自带的检查工具；`bun check` 需要配置 content mapper 并传入 `--runExternalCode` |
+| Web 应用依赖打包器的开发服务器或插件          | 保留打包器，用 `bun --bun <tool>` 运行；已用 Vite 8 验证                               |
+| Yarn Plug'n'Play                              | `bun check` 不支持                                                                     |
+| 工具版本、提交信息校验、凭据扫描、钩子管理    | 继续使用 mise、Cocogitto、gitleaks 和 prek                                             |
 
-项目 lockfile 必须与 pnpm 保持一致。
+本文的配置已用 Bun 1.5.0 在 macOS arm64 和 Linux arm64 容器中验证（2026-12）。Windows、Linux x64、私有 registry、发布到 npm、托管 CI、`bun compile`，以及源文件超过几百个的仓库都没有测试过，采用前先在项目里试一遍。
+
+### 现有 pnpm 项目
+
+已经在用 pnpm、oxlint、oxfmt 或 `tsc` 的项目，在迁移之前继续遵循自己的约定，不算违规。
+
+- 用户没有表示想用 Bun 时，沿用项目现有工具，不要发起迁移。
+- 用户透露出想用 Bun 的意思时（例如调用了相关 skill，或在提示中提到），先向用户确认，得到确认后才迁移。
+- 确认之后，按[迁移到 Bun](../toolchain/bun-migration.md) 执行。
 
 ### 不采用的替代方案
 
-禁止使用：
+新项目禁止使用以下包管理器：
 
 - npm
 - yarn
+- pnpm
 
-## oxlint
+## 项目配置
 
-`oxlint` 是 TypeScript / JavaScript 的标准 Lint 工具。
+单包项目需要以下文件，以及 [TypeScript 检查](../toolchain/typescript-checks.md)中的 Lint 配置。
 
-当框架、模板或库推荐 ESLint 时：
+`package.json`：
 
-1. 弄清它依赖哪些 ESLint 规则或插件。
-2. 判断 oxlint 是否支持所需功能。
-3. 只要可行，就使用 oxlint 提供的等效功能。
-4. 不要仅因模板生成了 ESLint 就保留它。
+```json
+{
+  "name": "acme-tool",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "1.5.0"
+  }
+}
+```
 
-除非存在具体的兼容性问题，否则使用最新稳定版 oxlint。
+`tsconfig.json`：
 
-### 规则配置
+```json
+{
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "types": ["bun"],
+    "module": "Preserve",
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
+```
 
-有针对性地配置 oxlint：根据代码实际运行的环境开启规则和插件，不要只用默认配置，也不要因为脚手架模板没开就漏掉有用的检查。
+`mise.toml`：
 
-对于运行在 Node.js 上的代码，在 `.oxlintrc.json` 中启用 `node` 插件并开启相关规则（包括防范旧式 CommonJS 写法的规则），同时关闭与项目定位冲突的限制规则（例如，有意同步读写文件的 CLI 工具应保持 `no-sync` 关闭）。
+```toml
+[tools]
+bun = "1.5.0"
 
-### Type-Aware 与类型检查规则
+[tasks]
+lint = "bun lint"
+format = "bun fmt --check"
+typecheck = "bun check"
+fix = ["bun lint --fix", "bun fmt"]
 
-在项目需要时，启用 oxlint 官方支持的 TypeScript 类型感知（type-aware）Lint 和类型检查。
+[tasks.check]
+depends = ["lint", "format", "typecheck"]
 
-将配套包 `oxlint-tsgolint` 与新版 `oxlint` 一起安装，并在根目录 `.oxlintrc.json` 中开启 `options.typeAware` 和 `options.typeCheck`（截至 2026-08，`typeCheck` 仍为实验特性）。
-
-参照 oxlint 当前官方文档配置，不要从旧项目照搬过时配置；只要 oxlint 能满足需求，就不要为了类型感知规则再引入 ESLint。
-
-### 不采用的替代方案
-
-禁止将 ESLint 作为默认 Lint 体系。
-
-## oxfmt
-
-`oxfmt` 是 TypeScript / JavaScript 项目的标准格式化工具。
-
-除非存在具体的兼容性问题，否则使用最新稳定版 oxfmt。
-
-不要对同一组源文件运行多个相互竞争的格式化工具。
-
-### 不采用的替代方案
-
-禁止使用 Prettier。
+[tasks.test]
+depends = ["check"]
+run = "bun test"
+```
 
 ## tsconfig 基线
 
-每个项目从严格的 tsconfig 基线起步：
+- 保留 `noUncheckedIndexedAccess`：索引访问结果为 `T | undefined`，必须处理 `undefined` 情况。
+- 保留 `verbatimModuleSyntax`：仅用于类型的导入必须使用 `import type`，避免意外产生运行时导入。
+- 使用 `allowImportingTsExtensions` 时保留 `noEmit`。去掉它 `bun check` 仍会通过，但 TypeScript（也就是编辑器）会报 TS5096。
+- 只为运行在 Bun 上的代码设置 `types: ["bun"]`，这样在其他代码里使用 `process`、`Buffer` 和 `node:*` 会报类型错误。
+- 不应出现 DOM 的代码要设置 `lib`，因为默认值包含 DOM。
+- 不要写 `strict`：TypeScript 6 起默认开启。除非有 ADR 级别的理由，否则不得关闭它或任何单独的严格性标志。
+- 只用 ESM：每个 `package.json` 都保留 `"type": "module"`，包括 workspace 中的每个包。去掉后检查仍会通过，但生产构建读取 CommonJS 默认导出的方式可能不同。
+- 面向 Node.js 使用者发布的库使用 `"module": "NodeNext"`，并用 `tsc` 生成声明文件。
 
-- `"strict": true`——严格模式的基础；除非有 ADR 级别的理由，否则不得关闭任何单独的严格性标志。
-- `"noUncheckedIndexedAccess": true`——索引访问结果为 `T | undefined`，必须处理 `undefined` 情况。
-- `"verbatimModuleSyntax": true`——仅用于类型的导入必须使用 `import type`，避免意外产生运行时导入。
-- `"isolatedModules": true`——每个文件必须能独立编译，与打包器和转译器的实际处理方式一致。
-- 只用 ESM。应用项目使用 `"module": "ESNext"` 配 `"moduleResolution": "Bundler"`；Node 库使用 `"module": "NodeNext"` 配 `"moduleResolution": "NodeNext"`。
-- 应用项目不让 tsc 生成输出：设置 `"noEmit": true`，由打包器生成产物。
+## 依赖管理
 
-基线示例：
+- 提交 `bun.lock`；在 CI 和镜像中使用 `bun install --frozen-lockfile` 安装。
+- 在 `bunfig.toml` 中设置 `minimumReleaseAge`，避免装到刚发布的版本；该选项默认关闭。
+- 使用 `bun add` 和 `bun remove` 增删依赖，绝不手动编辑 `bun.lock`。
+- 在 workspace 中，同一版本被两个包使用时放进根目录的 `catalog`，各包用 `catalog:` 引用；只有一个包使用的版本留在该包内。
+- 用 `workspace:*` 引用内部包，并保留 `"private": true`。
 
-```jsonc
+## Monorepo
+
+库放在 `packages/<name>/`，可运行的程序放在 `apps/<name>/`。根目录的 `package.json` 声明 workspaces 和 catalog：
+
+```json
 {
-  "compilerOptions": {
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "target": "ES2022",
-    "lib": ["ES2022", "DOM"],
-    "noEmit": true,
+  "name": "acme",
+  "private": true,
+  "type": "module",
+  "workspaces": {
+    "packages": ["apps/*", "packages/*"],
+    "catalog": {
+      "zod": "4.6.7"
+    }
   },
+  "devDependencies": {
+    "@types/bun": "1.5.0"
+  }
 }
 ```
+
+tsconfig 按运行环境划分，而不是每个包一份，并全部放在根目录：
+
+```json
+{
+  "compilerOptions": {
+    "module": "Preserve",
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "files": [],
+  "references": [
+    { "path": "tsconfig.core.json" },
+    { "path": "tsconfig.bun.json" },
+    { "path": "tsconfig.web.json" }
+  ]
+}
+```
+
+| 文件                 | 适用代码               | 环境选项                                |
+| -------------------- | ---------------------- | --------------------------------------- |
+| `tsconfig.core.json` | 不应依赖宿主环境的代码 | `"lib": ["ESNext", "WebWorker"]`        |
+| `tsconfig.bun.json`  | 运行在 Bun 上的代码    | `"lib": ["ESNext"]`、`"types": ["bun"]` |
+| `tsconfig.web.json`  | 运行在浏览器中的代码   | 默认 `lib`；需要时设置 `jsx`            |
+
+每份配置都继承 `tsconfig.json`，并设置自己的 `include`。仓库里没有的环境就不要建；如果所有代码都运行在 Bun 上，直接用单包项目的 tsconfig。
+
+- 根 tsconfig 保留 `"files": []`。如果根配置自己包含文件，直接运行 `bun check` 就只检查这些文件，而且不会提示其余文件被跳过。
+- 用 `"exports": { "./*": "./src/*.ts" }` 直接暴露源码，内部包无需构建。
+- 新 workspace 不要设置安装方式 `linker`。这里默认采用隔离安装，包无法导入自己没有声明的依赖。
+- 工具的全局类型放在安装了该工具的包里，例如 `/// <reference types="vite/client" />`。
+
+## 生产镜像
+
+- 只安装该应用需要的依赖：`bun install --frozen-lockfile --production --filter ./apps/<name>`。
+- 使用与 `mise.toml` 版本一致的 `oven/bun` 镜像，以 `bun` 用户运行，并设置 `NODE_ENV=production`。
 
 ## 语言使用规则
 
@@ -142,6 +222,8 @@ TypeScript 和 Python 是 AI 辅助开发的默认语言，因为它们的库生
 
 - [前端框架：Vite 与 Next.js](../libraries/frontend-framework.md)
 - [TypeScript 后端](../libraries/typescript-backend.md)
+- [TypeScript 检查](../toolchain/typescript-checks.md)
+- [迁移到 Bun](../toolchain/bun-migration.md)
 - [质量门禁](../toolchain/quality-gates.md)
 - [测试策略](../practices/testing.md)
 - [编码标准](../practices/coding-standards.md)

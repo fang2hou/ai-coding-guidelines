@@ -4,7 +4,7 @@ lang: en
 version: 1
 source-lang: en
 status: active
-digest: 8908f230
+digest: 12393d8a
 ---
 
 # Authoring AGENTS.md
@@ -86,7 +86,7 @@ A nested file lists only what differs in that directory and leaves everything el
 
 - Put the most important rules at the top.
 - Link to detail documents instead of copying them.
-- Prefer automated checks over prose: do not restate rules that oxlint, prek, or CI already enforce.
+- Prefer automated checks over prose: do not restate rules that the linter, prek, or CI already enforce.
 - Move directory-specific guidance into a nested file instead of growing the root file.
 
 Keep the root file short enough to read in one pass. When it grows too long, move details into linked files and cut what tools already enforce.

@@ -1,8 +1,8 @@
 # Glossary
 
 Canonical terminology across the three language trees. Translations of
-`guidelines/**` must use these equivalents. Product names (mise, pnpm, oxlint,
-oxfmt, uv, ruff, prek, Cocogitto, Vite, Next.js, Tailwind CSS,
+`guidelines/**` must use these equivalents. Product names (mise, Bun, pnpm,
+oxlint, oxfmt, uv, ruff, prek, Cocogitto, Vite, Next.js, Tailwind CSS,
 FastAPI, Pydantic, Uvicorn, Databricks, GitHub Actions, Go, Rust, ...) and
 industry-standard terms (Conventional Commits, monorepo, squircle, ...) stay in
 English in all languages.
@@ -89,6 +89,8 @@ to this table in the same change.
 | continuous corner                  | 连续圆角          | 連続角丸                    |
 | vibrancy                           | 鲜明度            | ビブランシー                |
 | function decomposition             | 函数拆分          | 関数の分割                  |
+| override                           | override          | オーバーライド              |
+| migration                          | 迁移              | 移行                        |
 
 ## Forbidden renderings
 

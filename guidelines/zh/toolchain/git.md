@@ -1,10 +1,10 @@
 ---
 id: toolchain/git
 lang: zh
-version: 4
+version: 5
 source-lang: en
 status: active
-digest: ff520ccb
+digest: 277af8e3
 ---
 
 # Git 工作流
@@ -76,7 +76,7 @@ GitHub 托管的项目应提交 `.gitattributes` 文件，防止 lockfile、配�
 src/** linguist-detectable
 *.json -linguist-detectable
 *.yaml -linguist-detectable
-pnpm-lock.yaml linguist-generated
+bun.lock linguist-generated
 ```
 
 Markdown 等文档语言默认不计入统计，必须显式添加 `linguist-detectable` 规则。之后新增的文件在显式放行前也不会计入统计。

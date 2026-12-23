@@ -1,10 +1,10 @@
 ---
 id: principles/core-principles
 lang: en
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: 9dbd7c4f
+digest: 8e47ca3e
 ---
 
 # Core Engineering Principles
@@ -76,9 +76,9 @@ New or niche versions and stacks appear less often in that data, which leads to 
 
 Default to mainstream, proven choices:
 
-- Use LTS or mature runtime versions: Node.js Active LTS by default, Python 3.12 for ML work.
+- Use LTS or mature runtime versions: the current stable Bun for JavaScript and TypeScript, Node.js Active LTS where Node.js remains, Python 3.12 for ML work.
 - Pick mainstream, well-documented libraries over new or obscure ones.
-- Brand-new major versions, niche frameworks, and niche runtimes (such as Bun-based stacks) require explicit user approval and a recorded reason.
+- Brand-new major versions, niche frameworks, and niche runtimes require explicit user approval and a recorded reason. Bun is approved as the default for new projects; see [TypeScript Toolchain](../toolchain/typescript.md).
 - Favor compatibility and stability over small performance gains.
 
 Treat how well models know a tool as a selection criterion, alongside benchmarks and features.

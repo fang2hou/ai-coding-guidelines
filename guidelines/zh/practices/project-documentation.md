@@ -1,10 +1,10 @@
 ---
 id: practices/project-documentation
 lang: zh
-version: 8
+version: 9
 source-lang: en
 status: active
-digest: eb338d47
+digest: 1b25710d
 ---
 
 # 必备项目文档
@@ -107,6 +107,7 @@ digest: eb338d47
 - 开发工作流
 - 工具链
 - 常用 mise 任务
+- 配置 override，逐条写明理由和可以删除的条件
 - 编码标准
 - 测试工作流
 - 本地环境搭建

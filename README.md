@@ -20,7 +20,7 @@ Software projects repeatedly revisit the same tooling decisions: package manager
 Install the `apply-guidelines` skill in your target project:
 
 ```bash
-pnpm dlx skills add fang2hou/ai-coding-guidelines@apply-guidelines
+bunx skills add fang2hou/ai-coding-guidelines@apply-guidelines
 ```
 
 The skill carries no bundled guideline text. On each run, it fetches the current files from GitHub, selects the relevant documents through [PORTAL.md](./PORTAL.md), and checks your project against them.
@@ -52,15 +52,15 @@ CI checks SHA-256 body digests, shared glossary terminology, punctuation rules, 
 
 ### `4` Standardized Stack
 
-| Area               | Standard                                                          |
-| ------------------ | ----------------------------------------------------------------- |
-| Node.js            | pnpm + oxlint + oxfmt on Active LTS                               |
-| Python             | uv + ruff on Python 3.12                                          |
-| Go / Rust          | Only with a recorded reason; golangci-lint + gofumpt, clippy      |
-| TypeScript backend | Hono (never Express)                                              |
-| Go backend         | Echo with a framework-independent core                            |
-| Frontend           | Vite or Next.js; native CSS by default (Tailwind CSS when needed) |
-| Validation         | Same checks locally, in pre-commit hooks, and in CI               |
+| Area                    | Standard                                                          |
+| ----------------------- | ----------------------------------------------------------------- |
+| JavaScript / TypeScript | Bun for runtime, packages, lint, format, and type check           |
+| Python                  | uv + ruff on Python 3.12                                          |
+| Go / Rust               | Only with a recorded reason; golangci-lint + gofumpt, clippy      |
+| TypeScript backend      | Hono on Bun (never Express)                                       |
+| Go backend              | Echo with a framework-independent core                            |
+| Frontend                | Vite or Next.js; native CSS by default (Tailwind CSS when needed) |
+| Validation              | Same checks locally, in pre-commit hooks, and in CI               |
 
 ## 🛠️ Development
 

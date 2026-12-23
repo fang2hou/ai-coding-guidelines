@@ -1,10 +1,10 @@
 ---
 id: libraries/tailwindcss
 lang: ja
-version: 4
+version: 5
 source-lang: en
 status: active
-digest: 398ef82f
+digest: 99e3edfc
 ---
 
 # Tailwind CSS
@@ -47,32 +47,9 @@ digest: 398ef82f
 
 ### クラスのリントとソートの相互運用
 
-- `oxlint-tailwindcss` を開発用依存関係としてインストールし、`.oxlintrc.json` の `jsPlugins` 配列から読み込む。
-- `settings.tailwindcss.entryPoint` に、プロジェクトの Tailwind v4 の CSS エントリを指定する。これは、`tailwindcss` をインポートし、`@theme` ブロックでデザイントークンを宣言するファイルである。このパスは必ず明示的に指定する。プラグインはファイルシステムからエントリファイルを自動で探さない。
-- `oxlint-tailwindcss/enforce-sort-order` を有効にし、Tailwind 公式のクラス順を適用する。
-- リンターと oxfmt が同じデザインシステムを使うようにする。`.oxfmtrc.json` の `sortTailwindcss.stylesheet` を同じ CSS ファイルに指定する。そうしないと、oxfmt は `tailwindcss` パッケージに同梱された `theme.css` を読み込み、カスタム `@theme` トークンの扱いについてリンターと判定が食い違う。
-
-```jsonc
-// .oxlintrc.json
-{
-  "jsPlugins": ["oxlint-tailwindcss"],
-  "rules": {
-    "tailwindcss/enforce-sort-order": "warn"
-  },
-  "settings": {
-    "tailwindcss": {
-      "entryPoint": "src/styles.css"
-    }
-  }
-}
-
-// .oxfmtrc.json
-{
-  "sortTailwindcss": {
-    "stylesheet": "./src/styles.css"
-  }
-}
-```
+- `bun fmt` は Tailwind 公式の順序でクラスを並べ替える。この機能を有効にし、`@theme` を宣言した CSS ファイルを指定する。書き方は [TypeScript のチェック](../toolchain/typescript-checks.md)を参照。
+- 同じ順序を検査するリントプラグインは追加しない。
+- Bun に移行していないプロジェクトは、現在のクラス並べ替えの設定を維持する。
 
 ## 連携
 

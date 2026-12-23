@@ -1,10 +1,10 @@
 ---
 id: practices/project-documentation
 lang: ja
-version: 8
+version: 9
 source-lang: en
 status: active
-digest: 06bc8d6a
+digest: 57952c22
 ---
 
 # 必須のプロジェクトドキュメント
@@ -107,6 +107,7 @@ Markdown の見出し階層を明快に保つ。最上位の `#` は冒頭のプ
 - 開発ワークフロー
 - ツールチェーン
 - よく使う mise タスク
+- 設定のオーバーライドと、それぞれの理由および削除できる条件
 - コーディング規約
 - テストワークフロー
 - ローカル環境のセットアップ

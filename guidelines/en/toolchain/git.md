@@ -1,10 +1,10 @@
 ---
 id: toolchain/git
 lang: en
-version: 4
+version: 5
 source-lang: en
 status: active
-digest: 096bc0a4
+digest: 10fa07aa
 ---
 
 # Git Workflow
@@ -76,7 +76,7 @@ Use a whitelist: exclude all files by default and re-include only the project's 
 src/** linguist-detectable
 *.json -linguist-detectable
 *.yaml -linguist-detectable
-pnpm-lock.yaml linguist-generated
+bun.lock linguist-generated
 ```
 
 Prose languages such as Markdown are not counted by default; they need an explicit `linguist-detectable` rule. Files added later stay out of the statistics until they are opted in.

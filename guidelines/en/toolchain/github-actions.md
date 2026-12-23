@@ -1,10 +1,10 @@
 ---
 id: toolchain/github-actions
 lang: en
-version: 5
+version: 6
 source-lang: en
 status: active
-digest: 817a8f36
+digest: 8ddca400
 ---
 
 # GitHub Actions
@@ -35,7 +35,7 @@ Prefer:
 GitHub Actions
     -> mise
         -> project task
-            -> pnpm / uv / prek / cocogitto / test tooling
+            -> bun / uv / prek / cocogitto / test tooling
 ```
 
 rather than duplicating project logic directly inside workflow YAML.
@@ -86,7 +86,7 @@ GitHub Actions specifics:
   branch protection; a reader must be able to map a failed check to a
   responsibility (`Validate`, `Validate PR title`), not to a tool invocation.
 - Name every step with a short imperative phrase saying what it does or
-  verifies (`Install dependencies (pnpm)`, `Check commit history (cog)`). A
+  verifies (`Install dependencies (bun)`, `Check commit history (cog)`). A
   `run:` step without `name` renders as its raw command, and commands are not
   documentation.
 - One concern per workflow file. Split by trigger or audience when they

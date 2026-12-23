@@ -1,10 +1,10 @@
 ---
 id: toolchain/github-actions
 lang: zh
-version: 5
+version: 6
 source-lang: en
 status: active
-digest: a046df29
+digest: 2d18352e
 ---
 
 # GitHub Actions
@@ -35,7 +35,7 @@ GitHub Actions 是标准 CI/CD 平台；用户未指定流水线系统时，默�
 GitHub Actions
     -> mise
         -> project task
-            -> pnpm / uv / prek / cocogitto / test tooling
+            -> bun / uv / prek / cocogitto / test tooling
 ```
 
 而不是把项目逻辑直接复制进工作流 YAML。
@@ -63,7 +63,7 @@ mise 是 CI 调用的入口；不要在工作流 YAML 中重复设置工具。�
 
 - 为工作流设置能说明其用途的 `name`（如 `CI`、`Release`）。不要依赖文件名，也不要用 job 名作为工作流名。
 - 为每个 job 设置可读的 `name`。分支保护会将 job 名显示为状态检查；读者必须能根据失败的检查找到对应职责（`Validate`、`Validate PR title`），而不是只看到某次工具调用。
-- 每个 step 都要用简短的祈使短语命名，说明它执行或验证的内容（`Install dependencies (pnpm)`、`Check commit history (cog)`）。没有 `name` 的 `run:` step 会在记录中显示为原始命令；命令不是文档。
+- 每个 step 都要用简短的祈使短语命名，说明它执行或验证的内容（`Install dependencies (bun)`、`Check commit history (cog)`）。没有 `name` 的 `run:` step 会在记录中显示为原始命令；命令不是文档。
 - 每个工作流文件只处理一个关注点。触发条件或受众不同时应拆分；宁可使用多个较小的工作流，也不要让一个文件不断膨胀。
 
 ## 加固默认值

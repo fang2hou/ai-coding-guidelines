@@ -1,17 +1,17 @@
 ---
 id: libraries/typescript-backend
 lang: ja
-version: 3
+version: 4
 source-lang: en
 status: active
-digest: 1888424b
+digest: 19b959f8
 ---
 
 # TypeScript バックエンド
 
 ## 判定
 
-推奨 — TypeScript のバックエンドサービスには Hono を使う。既定のランタイムは Active LTS ラインの Node.js である。Web 標準 API によって、サービスを Cloudflare Workers など他のランタイムへ移植できる。モデルは学習データからコードを生成するため、広く使われ実績のあるスタックほど AI 支援開発で破綻しにくい。この傾向を本選定に反映している。
+推奨 — TypeScript のバックエンドサービスには Hono を使う。既定のランタイムは Bun である。Web 標準 API によって、サービスを Cloudflare Workers や Node.js など他のランタイムへ移植できる。
 
 ## 使用する場面
 
@@ -24,7 +24,7 @@ digest: 1888424b
 
 ## 長所
 
-- Hono：マルチランタイム。同じコードを Node.js、Cloudflare Workers、Deno で動かせる。Node LTS を既定とする運用とエッジへのデプロイを、1 つのフレームワークとコードベースで扱える点が決定的な長所である。
+- Hono：マルチランタイム。同じコードを Bun、Node.js、Cloudflare Workers、Deno で動かせる。既定の Bun での運用とエッジへのデプロイを、1 つのフレームワークとコードベースで扱える点が決定的な長所である。
 - Hono：Web 標準の `Request`/`Response` を基盤とし、コアが小さく、実用的なミドルウェアも備える。
 - Hono：型付き RPC クライアント（`hono/client`）により、ルートのコントラクトをエンドツーエンドで型付きのまま維持できる。
 
@@ -36,7 +36,7 @@ digest: 1888424b
 ## バージョン方針
 
 - Hono は最新の安定メジャーバージョンを使う。具体的な互換性の理由がない限り、サービスを古いメジャーバージョンに留めない。
-- ランタイムは mise で Node.js の Active LTS ラインに固定する。2026-08 時点では Node.js 24（EOL 2028-04）である。サービスを Current ラインで実行してはならない。
+- Bun を mise で固定し、最新の安定版を使う。
 
 ## 利用ルール
 
@@ -52,7 +52,7 @@ digest: 1888424b
 
 ### Web 標準 API
 
-- ランタイム固有の API ではなく、Web 標準 API（`Request`/`Response`、`fetch`、`URL`、streams）を優先する。これにより、コア層を Node.js と Workers の間で移植可能に保てる。
+- ランタイム固有の API ではなく、Web 標準 API（`Request`/`Response`、`fetch`、`URL`、streams）を優先する。これにより、コア層を Bun、Node.js、Workers の間で移植可能に保てる。
 
 ### エンドツーエンドの型付きルート
 
@@ -64,20 +64,20 @@ digest: 1888424b
 
 ### デプロイ先の既定値
 
-- 個人プロジェクトのデプロイ先は Cloudflare Workers とする。Hono は Workers に標準で対応しており、コアを Web 標準 API に保てば、同じサービスをローカルの Node.js でも動かせる。
-- 仕事のプロジェクトのデプロイ先は Databricks Apps とし、[Databricks](../toolchain/databricks.md)に従う。2026-08 時点の確認結果は次のとおりである。Databricks Apps は Python、Node.js、またはその両方で構築されたアプリをホストする。Node の依存関係は `package.json` からインストールされ、`pnpm-lock.yaml` がある場合は `pnpm install --frozen-lockfile` が実行される。アプリは `app.yaml` に宣言したコマンドで起動する。管理対象の Node ランタイムはプラットフォームによって固定されており、2026 年半ばの時点では Node 22 で、現在の Active LTS ラインより古い。プラットフォームが公式文書で挙げている Node フレームワークは React、Angular、Svelte、Express である。
-- Databricks では、Node のバージョンをプロジェクトではなくプラットフォームが決める。ローカルの LTS を前提とせず、サービスをプラットフォームのランタイムと互換性のある状態に保つ。Hono は `@hono/node-server` 経由で通常の Node.js アプリとしてデプロイできる。プラットフォームの文書が Express を挙げていても、Express を採用しない方針は変わらない。
-- データと AI を中心とする Databricks のワークロードは、[Python API スタック](../libraries/python-api-stack.md)に従い、引き続き Python で扱う。Node サービスは、明確に導入価値がある場合に限って追加する。
+- 個人プロジェクトのデプロイ先は Cloudflare Workers とする。Hono は Workers に標準で対応しており、コアを Web 標準 API に保てば、同じサービスをローカルの Bun でも動かせる。
+- 仕事のプロジェクトのデプロイ先は Databricks Apps とし、そこでも Bun で動かす。[Databricks](../toolchain/databricks.md) に従う。
+- Databricks のドキュメントが Express を挙げていても、Express を採用しない方針は変わらない。
+- データと AI を中心とする Databricks のワークロードは、[Python API スタック](../libraries/python-api-stack.md)に従い、引き続き Python で扱う。TypeScript サービスは、明確に導入価値がある場合に限って追加する。
 
 ## 連携
 
 ### 内部の相互関係
 
-- Hono + Node.js LTS — TypeScript サービスの既定の組み合わせである。個人プロジェクトでは、同じ Hono のコードを Cloudflare Workers にもデプロイできる。
+- Hono + Bun — TypeScript サービスの既定の組み合わせである。個人プロジェクトでは、同じ Hono のコードを Cloudflare Workers にもデプロイできる。
 
 ### 関連ガイドライン
 
-- [TypeScript ツールチェーン](../toolchain/typescript.md) — pnpm、oxlint、oxfmt と厳格な tsconfig ベースラインは、バックエンドサービスにもそのまま適用される。
+- [TypeScript ツールチェーン](../toolchain/typescript.md) — Bun の構成、チェック、tsconfig ベースラインは、バックエンドサービスにもそのまま適用される。
 - [Databricks](../toolchain/databricks.md) — 仕事のプロジェクトのデプロイ先、Apps と Jobs の選択、稼働時間帯、デプロイファイルに関する指針。
 - [テスト戦略](../practices/testing.md) — フレームワーク非依存のコア層には通常のユニットテストを行い、HTTP に関する部分は薄いアダプタのテストでカバーする。
 - [品質ゲート](../toolchain/quality-gates.md) — 同じチェック。prek と CI は同じリンターおよびフォーマッター設定でチェックを実行する。
