@@ -4,7 +4,7 @@ lang: zh
 version: 3
 source-lang: en
 status: active
-digest: 67ba8d09
+digest: a82f2c3e
 ---
 
 # Databricks
@@ -25,12 +25,12 @@ digest: 67ba8d09
 
 ## 部署文件
 
-- `databricks.yml` 放在 bundle 的根目录，`app.yaml` 放在应用的根目录。Databricks CLI 和平台都在这些位置查找它们。
+- `databricks.yml` 放在 bundle 根目录，`app.yaml` 放在应用根目录；Databricks CLI 和平台默认按此路径读取。
 - 用 Declarative Automation Bundles 描述 Jobs、Apps 及其部署目标，不要在 workspace 中手动配置。
 
 ## Apps
 
-Databricks 项目遵循平台自己的工具链和最佳实践，即使它们与本指南的其他部分不同。
+Databricks 项目遵循平台原生工具链与最佳实践，即使与本指南的其他规范不同。
 
 - TypeScript 应用：遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md)，使用 Node.js 22 和 pnpm，不使用 Bun。
 - Python 应用：提交 `pyproject.toml` 和 `uv.lock`，不要添加 `requirements.txt`，否则它会优先生效。声明全部依赖；平台预装的库已弃用。

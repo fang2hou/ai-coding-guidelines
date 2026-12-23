@@ -4,7 +4,7 @@ lang: ja
 version: 8
 source-lang: en
 status: active
-digest: 21224fa3
+digest: 825f1d38
 ---
 
 # エージェント運用プロトコル
@@ -82,4 +82,4 @@ digest: 21224fa3
 25. ロジック、命名、関数の分割を直さずに、説明コメントで複雑な制御フローや場当たり的なパッチを覆い隠す（[コーディング規約](../practices/coding-standards.md)）。
 26. Databricks にデプロイするアプリで Bun を使用する（[TypeScript による Databricks Apps 開発](../toolchain/databricks-apps.md)）。
 27. ユーザーの確認を得ずに、既存の pnpm プロジェクトを Bun へ移行する（[Bun への移行](../toolchain/bun-migration.md)）。
-28. 理由が記録されていない設定のオーバーライドを追加する、または残す（[TypeScript のチェック](../toolchain/typescript-checks.md)）。
+28. 理由を記録せずに設定のオーバーライドを追加・維持する（[TypeScript のチェック](../toolchain/typescript-checks.md)）。

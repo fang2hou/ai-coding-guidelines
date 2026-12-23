@@ -4,7 +4,7 @@ lang: en
 version: 8
 source-lang: en
 status: active
-digest: 3a408dad
+digest: 8111b4d7
 ---
 
 # Agent Operating Protocol
@@ -56,9 +56,9 @@ Never rely on a remembered summary when the repository has the current rule.
 The following behaviors are prohibited. Each item links to the document that defines the rule; keep this list synchronized with those documents whenever a rule changes.
 
 1. Replace mandatory standardized tools without explicit user approval. ([core-principles](../principles/core-principles.md))
-2. Use npm, yarn, or pnpm instead of Bun in a new JavaScript or TypeScript project, except an app deployed to Databricks. ([typescript](../toolchain/typescript.md))
-3. Use ESLint or oxlint instead of `bun lint` in a new project, except an app deployed to Databricks. ([typescript-checks](../toolchain/typescript-checks.md))
-4. Use Prettier or oxfmt instead of `bun fmt` in a new project, except an app deployed to Databricks. ([typescript-checks](../toolchain/typescript-checks.md))
+2. Use npm, yarn, or pnpm instead of Bun in a new JavaScript or TypeScript project, except for apps deployed to Databricks. ([typescript](../toolchain/typescript.md))
+3. Use ESLint or oxlint instead of `bun lint` in a new project, except for apps deployed to Databricks. ([typescript-checks](../toolchain/typescript-checks.md))
+4. Use Prettier or oxfmt instead of `bun fmt` in a new project, except for apps deployed to Databricks. ([typescript-checks](../toolchain/typescript-checks.md))
 5. Use Pipenv or Poetry instead of uv. ([python](../toolchain/python.md))
 6. Use flake8 or black instead of ruff. ([python](../toolchain/python.md))
 7. Use pre-commit or Lefthook instead of prek. ([quality-gates](../toolchain/quality-gates.md))
@@ -82,4 +82,4 @@ The following behaviors are prohibited. Each item links to the document that def
 25. Mask confusing control flow, ad-hoc workarounds, or unclear code with explanatory comments instead of fixing the logic, naming, or function decomposition. ([coding-standards](../practices/coding-standards.md))
 26. Use Bun in an app deployed to Databricks. ([databricks-apps](../toolchain/databricks-apps.md))
 27. Migrate an existing pnpm project to Bun without the user's confirmation. ([bun-migration](../toolchain/bun-migration.md))
-28. Add or keep a configuration override that has no recorded reason. ([typescript-checks](../toolchain/typescript-checks.md))
+28. Add or keep a configuration override without a recorded reason. ([typescript-checks](../toolchain/typescript-checks.md))

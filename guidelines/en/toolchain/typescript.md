@@ -4,7 +4,7 @@ lang: en
 version: 10
 source-lang: en
 status: active
-digest: 7273a4a5
+digest: 0e7df209
 ---
 
 # TypeScript Toolchain
@@ -23,41 +23,41 @@ For framework selection, see [Frontend Framework: Vite vs Next.js](../libraries/
 
 ## Version Policy
 
-- Use the latest stable Bun. Check it with `mise latest bun` and pin the exact version in `mise.toml`. As of 2026-12 that is 1.5.0.
-- The Bun version appears in up to three places: `mise.toml`, `@types/bun`, and the container image tag. Change them together.
-- `bun check` uses the TypeScript version built into Bun (7.1 in Bun 1.5), whichever `typescript` package is installed.
-- Where Node.js remains, use the Active LTS line, pinned through mise. As of 2026-12 that is Node.js 26 (EOL 2029-04); Node.js 24 is in maintenance (EOL 2028-04). Never target the Current line.
+- Use the latest stable Bun (1.5.0 as of 2026-12). Check it with `mise latest bun` and pin the exact version in `mise.toml`.
+- The Bun version appears in up to three places (`mise.toml`, `@types/bun`, and the container image tag); update them together.
+- `bun check` always uses Bun's bundled TypeScript version (7.1 in Bun 1.5), regardless of any installed `typescript` package.
+- Where Node.js is still used, pin the Active LTS line through mise: as of 2026-12, Node.js 26 (EOL 2029-04), while Node.js 24 is in maintenance (EOL 2028-04). Never target the Current line.
 
-Bun is a deliberate exception to the preference for tools that models already know well ([Core Engineering Principles](../principles/core-principles.md)). `bun lint`, `bun fmt`, and `bun check` are recent, so read `bun <command> --help` or the official docs instead of relying on memory.
+Bun is a deliberate exception to the preference for tools that models already know well ([Core Engineering Principles](../principles/core-principles.md)). Because `bun lint`, `bun fmt`, and `bun check` are recent additions, check `bun <command> --help` or the official docs instead of relying on memory.
 
 ## Bun
 
-Use Bun as the default toolchain for new JavaScript and TypeScript projects, especially those that need to move fast: runtime, package manager, linter, formatter, and type checker. mise pins the version and owns the repository commands.
+Use Bun as the default runtime, package manager, linter, formatter, and type checker for new JavaScript and TypeScript projects, especially fast-moving ones. Use mise to pin the Bun version and run repository commands.
 
 When external documentation gives npm, yarn, or pnpm commands, adapt them to Bun rather than introducing another package manager.
 
 ### When Bun is not enough
 
-Keep something next to Bun, or choose another toolchain, in these cases:
+Pair Bun with dedicated tools, or use another toolchain, in these cases:
 
-| Need                                                       | What to do                                                                                           |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Publishing `.d.ts` files                                   | `bun check` only checks; keep `tsc` to generate declarations                                         |
-| Type checking `.vue`, `.svelte`, or `.astro` files         | Keep the framework's own checker; `bun check` needs content mappers and `--runExternalCode` for them |
-| A web app that relies on a bundler's dev server or plugins | Keep the bundler and run it with `bun --bun <tool>`; verified with Vite 8                            |
-| Yarn Plug'n'Play                                           | Not supported by `bun check`                                                                         |
-| Apps deployed to Databricks                                | Do not use Bun; follow [Databricks Apps with TypeScript](../toolchain/databricks-apps.md)            |
-| Tool versions, commit message checks, secret scans, hooks  | Keep mise, Cocogitto, gitleaks, and prek                                                             |
+| Need                                                      | What to do                                                                                              |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Publishing `.d.ts` files                                  | `bun check` only type-checks; keep `tsc` to emit declarations                                           |
+| Type checking `.vue`, `.svelte`, or `.astro` files        | Keep the framework's own checker; `bun check` requires content mappers and `--runExternalCode` for them |
+| Web apps that rely on a bundler's dev server or plugins   | Keep the bundler and run it with `bun --bun <tool>` (verified with Vite 8)                              |
+| Yarn Plug'n'Play                                          | Not supported by `bun check`                                                                            |
+| Apps deployed to Databricks                               | Do not use Bun; follow [Databricks Apps with TypeScript](../toolchain/databricks-apps.md)               |
+| Tool versions, commit message checks, secret scans, hooks | Keep mise, Cocogitto, gitleaks, and prek                                                                |
 
-The setup in this document was verified with Bun 1.5.0 on macOS arm64 and in a Linux arm64 container (2026-12). Windows, Linux x64, private registries, publishing to npm, hosted CI, `bun compile`, and repositories with more than a few hundred source files were not tested. Try them in the project before relying on them.
+The setup in this document was verified with Bun 1.5.0 on macOS arm64 and in a Linux arm64 container (2026-12). Windows, Linux x64, private registries, publishing to npm, hosted CI, `bun compile`, and repositories with more than a few hundred source files were not tested; test those paths in your project before relying on them.
 
 ### Existing pnpm projects
 
-A project that already uses pnpm, oxlint, oxfmt, or `tsc` keeps its own conventions until it migrates. That is not a violation.
+Projects already using pnpm, oxlint, oxfmt, or `tsc` keep their existing conventions until migrated; this is not a violation.
 
-- When the user has shown no interest in Bun, use the project's current tools and do not start a migration.
-- When the user signals that they want Bun, for example by invoking a related skill or hinting at it in a prompt, ask them to confirm first. Migrate only after they confirm.
-- After confirmation, follow [Migrating to Bun](../toolchain/bun-migration.md).
+- Unless the user signals interest in Bun, keep using the project's current tools and do not start a migration.
+- If the user signals interest in Bun (for example, by invoking a related skill or mentioning Bun in a prompt), ask for confirmation before migrating.
+- Once confirmed, follow [Migrating to Bun](../toolchain/bun-migration.md).
 
 ### Rejected Alternatives
 
@@ -69,7 +69,7 @@ Do not use these package managers in new projects:
 
 ## Project Setup
 
-A single package needs these files plus the lint settings in [TypeScript Checks](../toolchain/typescript-checks.md).
+A single-package project needs the files below plus the `bunfig.toml` settings in [TypeScript Checks](../toolchain/typescript-checks.md).
 
 `package.json`:
 
@@ -124,26 +124,26 @@ run = "bun test"
 
 ## tsconfig Baseline
 
-- Keep `noUncheckedIndexedAccess`: indexed access yields `T | undefined`, forcing the undefined case to be handled.
+- Keep `noUncheckedIndexedAccess`: indexed access yields `T | undefined`, so callers must handle `undefined`.
 - Keep `verbatimModuleSyntax`: type-only imports must use `import type`, preventing accidental runtime imports.
-- Keep `noEmit` next to `allowImportingTsExtensions`. `bun check` passes without it, but TypeScript, and therefore the editor, reports TS5096.
-- Set `types: ["bun"]` only for code that runs on Bun, so that `process`, `Buffer`, and `node:*` are type errors everywhere else.
-- Set `lib` wherever the DOM must not exist, because the default includes it.
-- Do not write `strict`: it is on by default since TypeScript 6. Never turn it or an individual strict flag off without an ADR-level reason.
-- ESM only: keep `"type": "module"` in every `package.json`, including each workspace package. Without it the checks still pass, but a production build can read CommonJS default exports differently.
-- A library that publishes to Node.js consumers uses `"module": "NodeNext"` and emits declarations with `tsc`.
+- Keep `noEmit` alongside `allowImportingTsExtensions`. `bun check` passes without it, but stock TypeScript (and the editor) reports TS5096.
+- Set `types: ["bun"]` only for code that runs on Bun, so `process`, `Buffer`, and `node:*` remain type errors everywhere else.
+- Explicitly set `lib` in non-browser code, because TypeScript includes DOM types by default.
+- Omit `strict`: TypeScript enables it by default since version 6. Never disable `strict` or any individual strictness flag without an ADR-level reason.
+- ESM only: keep `"type": "module"` in every `package.json`, including each workspace package. Without it, checks still pass, but production builds can resolve CommonJS default exports differently.
+- Libraries published for Node.js consumers must use `"module": "NodeNext"` and emit declarations with `tsc`.
 
 ## Dependencies
 
-- Commit `bun.lock`, and install with `bun install --frozen-lockfile` in CI and images.
-- Set `minimumReleaseAge` in `bunfig.toml`. It keeps just-published versions out and is off by default.
+- Commit `bun.lock`, and install with `bun install --frozen-lockfile` in CI and container images.
+- Set `minimumReleaseAge` in `bunfig.toml` (off by default) to block newly published package versions.
 - Use `bun add` and `bun remove`; never edit `bun.lock` by hand.
-- In a workspace, put a version in the root `catalog` once two packages use it, and refer to it as `catalog:`. Leave a version used by one package in that package.
+- In a workspace, move a dependency version to the root `catalog` once two or more packages share it, and reference it with `catalog:`. Keep single-package dependencies pinned in that package.
 - Refer to internal packages as `workspace:*` and keep them `"private": true`.
 
 ## Monorepos
 
-Put libraries in `packages/<name>/` and things that run in `apps/<name>/`. The root `package.json` holds the workspaces and the catalog:
+Place shared libraries in `packages/<name>/` and runnable apps or services in `apps/<name>/`. Declare workspaces and the version catalog in the root `package.json`:
 
 ```json
 {
@@ -162,7 +162,7 @@ Put libraries in `packages/<name>/` and things that run in `apps/<name>/`. The r
 }
 ```
 
-Write one tsconfig per environment, not per package, and keep them all at the root:
+Write one `tsconfig` per runtime environment, not per package, and keep them all at the root:
 
 ```json
 {
@@ -183,18 +183,18 @@ Write one tsconfig per environment, not per package, and keep them all at the ro
 }
 ```
 
-| File                 | Covers                          | Environment options                     |
-| -------------------- | ------------------------------- | --------------------------------------- |
-| `tsconfig.core.json` | Code that may not know its host | `"lib": ["ESNext", "WebWorker"]`        |
-| `tsconfig.bun.json`  | Code that runs on Bun           | `"lib": ["ESNext"]`, `"types": ["bun"]` |
-| `tsconfig.web.json`  | Code that runs in a browser     | Default `lib`; `jsx` when needed        |
+| File                 | Covers                      | Environment options                     |
+| -------------------- | --------------------------- | --------------------------------------- |
+| `tsconfig.core.json` | Runtime-agnostic code       | `"lib": ["ESNext", "WebWorker"]`        |
+| `tsconfig.bun.json`  | Code that runs on Bun       | `"lib": ["ESNext"]`, `"types": ["bun"]` |
+| `tsconfig.web.json`  | Code that runs in a browser | Default `lib`; `jsx` when needed        |
 
-Each one extends `tsconfig.json` and sets its own `include`. Leave out an environment the repository does not have; when everything runs on Bun, use the single-package tsconfig.
+Each file extends `tsconfig.json` and defines its own `include`. Omit configs for environments the repository does not use; if everything runs on Bun, use the single-package `tsconfig.json`.
 
-- Keep `"files": []` in the root tsconfig. If the root has files of its own, plain `bun check` checks only those and says nothing about the rest.
-- Expose source with `"exports": { "./*": "./src/*.ts" }`, so internal packages need no build step.
-- Do not set the install `linker` in a new workspace. Isolated installs are the default there and stop a package from importing what it does not declare.
-- Put a tool's ambient types in the package that has the tool, for example `/// <reference types="vite/client" />`.
+- Keep `"files": []` in the root `tsconfig.json`. If the root config matches files directly, plain `bun check` checks only those files and silently skips referenced projects.
+- Expose source directly with `"exports": { "./*": "./src/*.ts" }` so internal packages need no build step.
+- Do not override the install `linker` in new workspaces. Bun defaults to isolated installs for workspaces, preventing packages from importing undeclared dependencies.
+- Keep tool-specific ambient types (such as `/// <reference types="vite/client" />`) inside the package that uses that tool.
 
 ## Production Images
 

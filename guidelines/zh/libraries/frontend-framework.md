@@ -4,7 +4,7 @@ lang: zh
 version: 2
 source-lang: en
 status: active
-digest: 15befc86
+digest: faeffb98
 ---
 
 # 前端框架：Vite 与 Next.js
@@ -88,4 +88,4 @@ digest: 15befc86
 
 ## 联动
 
-- [TypeScript 工具链](../toolchain/typescript.md)——搭配：无论项目使用哪种框架，Bun 工具链均适用；打包器保留，通过 `bun --bun` 运行。
+- [TypeScript 工具链](../toolchain/typescript.md)——搭配：无论选用哪种框架，均适用 Bun 工具链；保留框架自带的打包器并通过 `bun --bun` 运行。

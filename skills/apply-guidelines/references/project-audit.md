@@ -106,7 +106,7 @@ After the user approves the fix list:
    `name:` fields, hardening defaults, and step names in the same pass.
 4. After each fix, re-run the Step 2 comparison for that area; after all
    fixes, run the project's gates.
-5. A tool migration needs its own confirmation from the user; approval of the
-   fix list does not cover it unless the list names the migration.
+5. Tool migrations require explicit user confirmation; approving the fix list
+   does not authorize a migration unless the list names it.
 6. Report the result with the Step 4 structure: fixed items (each citing its
    document), remaining open items, and gate output.

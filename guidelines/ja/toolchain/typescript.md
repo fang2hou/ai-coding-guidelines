@@ -4,7 +4,7 @@ lang: ja
 version: 10
 source-lang: en
 status: active
-digest: 6b5cac31
+digest: 0117ae49
 ---
 
 # TypeScript ツールチェーン
@@ -23,40 +23,40 @@ TypeScript と Python は、ライブラリと AI エージェントのエコシ
 
 ## バージョン方針
 
-- 最新の安定版 Bun を使う。`mise latest bun` で確認し、`mise.toml` に正確なバージョンを固定する。2026-12 時点では 1.5.0 である。
-- Bun のバージョンは最大 3 か所（`mise.toml`、`@types/bun`、コンテナイメージのタグ）に現れる。変更するときは同時に更新する。
+- Bun は最新の安定版（2026-12 時点では 1.5.0）を使う。`mise latest bun` で確認し、`mise.toml` に正確なバージョンを固定する。
+- Bun のバージョン指定は最大 3 か所（`mise.toml`、`@types/bun`、コンテナイメージのタグ）に散らばるため、変更時はまとめて更新する。
 - `bun check` は、インストール済みの `typescript` パッケージに関係なく、Bun に内蔵された TypeScript（Bun 1.5 では 7.1）を使う。
-- Node.js が残る場所では Active LTS ラインを使い、mise で固定する。2026-12 時点では Node.js 26（EOL 2029-04）であり、Node.js 24 はメンテナンス期（EOL 2028-04）にある。Current ラインを対象にしてはならない。
+- 引き続き Node.js を使う箇所では Active LTS ラインを mise で固定する。2026-12 時点の Active LTS は Node.js 26（EOL 2029-04）で、Node.js 24 はメンテナンス期（EOL 2028-04）に入っている。Current ラインは採用しない。
 
-モデルがよく知っているツールを優先するのが原則であり（[中核となるエンジニアリング原則](../principles/core-principles.md)）、Bun は意図的な例外である。`bun lint`、`bun fmt`、`bun check` は新しいため、記憶に頼らず `bun <command> --help` か公式ドキュメントを確認する。
+原則としてモデルが習熟しているツールを優先するが（[中核となるエンジニアリング原則](../principles/core-principles.md)）、Bun は意図的な例外である。`bun lint`、`bun fmt`、`bun check` は導入されて日が浅いため、記憶に頼らず `bun <command> --help` や公式ドキュメントで仕様を確認すること。
 
 ## Bun
 
-新規の JavaScript / TypeScript プロジェクト、特に素早い開発が求められるプロジェクトでは、Bun をデフォルトのツールチェーンとする。ランタイム、パッケージマネージャー、リンター、フォーマッター、型チェックを Bun が担う。バージョンの固定とリポジトリのコマンド管理は mise が担う。
+新規の JavaScript / TypeScript プロジェクト（特にスピード重視の開発）では Bun をデフォルトのツールチェーンとし、ランタイム、パッケージマネージャー、リンター、フォーマッター、型チェッカーを Bun に一本化する。バージョンの固定とリポジトリのコマンド管理は mise で行う。
 
 外部ドキュメントに npm、yarn、pnpm のコマンドが記載されている場合は、別のパッケージマネージャーを導入せず、Bun 用のコマンドに読み替える。
 
 ### Bun だけでは足りない場合
 
-次の場合は、Bun と併せて別のツールを残すか、別のツールチェーンを選ぶ。
+次のケースでは、Bun と併用して専用ツールを残すか、別のツールチェーンを選ぶ。
 
 | 要件                                                                         | 対応                                                                                                          |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `.d.ts` ファイルの公開                                                       | `bun check` は検査だけを行う。宣言ファイルの生成には `tsc` を残す                                             |
-| `.vue`、`.svelte`、`.astro` ファイルの型チェック                             | フレームワーク付属のチェッカーを残す。`bun check` で検査するには content mapper と `--runExternalCode` が要る |
-| バンドラーの開発サーバーやプラグインに依存する Web アプリ                    | バンドラーを残し、`bun --bun <tool>` で実行する。Vite 8 で確認済み                                            |
+| `.d.ts` ファイルの公開                                                       | `bun check` は型検査のみ行うため、型定義ファイルの出力には `tsc` を残す                                       |
+| `.vue`、`.svelte`、`.astro` ファイルの型チェック                             | フレームワーク付属の型チェッカーを残す（`bun check` で扱うには content mapper と `--runExternalCode` が必要） |
+| バンドラーの開発サーバーやプラグインに依存する Web アプリ                    | バンドラーを残し、`bun --bun <tool>` で実行する（Vite 8 で確認済み）                                          |
 | Yarn Plug'n'Play                                                             | `bun check` は対応していない                                                                                  |
 | Databricks にデプロイするアプリ                                              | Bun を使わず、[TypeScript による Databricks Apps 開発](../toolchain/databricks-apps.md)に従う                 |
 | ツールのバージョン、コミットメッセージ検証、シークレットスキャニング、フック | mise、Cocogitto、gitleaks、prek を使い続ける                                                                  |
 
-この文書の構成は、Bun 1.5.0 を使って macOS arm64 と Linux arm64 コンテナで確認した（2026-12）。Windows、Linux x64、プライベートレジストリ、npm への公開、ホスト型 CI、`bun compile`、ソースファイルが数百を超えるリポジトリは未検証である。採用する前にプロジェクト内で試すこと。
+本文書の構成は Bun 1.5.0 を用い、macOS arm64 および Linux arm64 コンテナ環境で確認した（2026-12）。Windows、Linux x64、プライベートレジストリ、npm へのパッケージ公開、ホスト型 CI、`bun compile`、およびソースファイルが数百規模を超えるリポジトリは未検証のため、採用前にプロジェクトで動作を確かめること。
 
 ### 既存の pnpm プロジェクト
 
-すでに pnpm、oxlint、oxfmt、`tsc` を使っているプロジェクトは、移行するまで独自の規約に従ってよい。これは違反ではない。
+すでに pnpm、oxlint、oxfmt、`tsc` で運用しているプロジェクトは、移行するまで既存の規約を維持してよい。規約違反にはあたらない。
 
-- ユーザーが Bun の利用に触れていない場合は、プロジェクトの既存ツールを使い、移行を始めない。
-- ユーザーが Bun を使いたい意向を示した場合（関連する skill の呼び出しや、プロンプトでの示唆など）は、まずユーザーに確認し、確認が取れてから移行する。
+- ユーザーが Bun への関心を示していない場合は既存ツールをそのまま使い、移行に着手しない。
+- 関連 skill の呼び出しやプロンプトでの言及など、Bun を使いたい意向が見られた場合は、事前にユーザーへ確認し、合意を得てから移行する。
 - 確認後は [Bun への移行](../toolchain/bun-migration.md)に従う。
 
 ### 採用しない代替案
@@ -69,7 +69,7 @@ TypeScript と Python は、ライブラリと AI エージェントのエコシ
 
 ## プロジェクトの構成
 
-単一パッケージのプロジェクトには、次のファイルと、[TypeScript のチェック](../toolchain/typescript-checks.md)に示すリント設定が必要である。
+単一パッケージのプロジェクトでは、以下のファイルに加えて [TypeScript のチェック](../toolchain/typescript-checks.md)に示す `bunfig.toml` の設定を用意する。
 
 `package.json`：
 
@@ -124,26 +124,26 @@ run = "bun test"
 
 ## tsconfig のベースライン
 
-- `noUncheckedIndexedAccess` を残す。インデックスアクセスが `T | undefined` になり、未定義ケースの処理を強制する。
-- `verbatimModuleSyntax` を残す。型だけのインポートには `import type` を必須とし、誤ってランタイムのインポートが混入するのを防ぐ。
-- `allowImportingTsExtensions` を使うときは `noEmit` も残す。外しても `bun check` は通るが、TypeScript、つまりエディターが TS5096 を報告する。
-- `types: ["bun"]` は Bun 上で動くコードにだけ設定する。それ以外のコードでは `process`、`Buffer`、`node:*` が型エラーになる。
-- DOM が存在してはならないコードでは `lib` を設定する。デフォルトには DOM が含まれるためである。
-- `strict` は書かない。TypeScript 6 以降はデフォルトで有効である。ADR レベルの理由なく、`strict` や個別の strict フラグを無効化しない。
-- ESM のみとする。workspace 内の各パッケージを含め、すべての `package.json` に `"type": "module"` を残す。外してもチェックは通るが、本番ビルドで CommonJS のデフォルトエクスポートの読み方が変わることがある。
-- Node.js の利用者に公開するライブラリでは `"module": "NodeNext"` を使い、宣言ファイルを `tsc` で生成する。
+- `noUncheckedIndexedAccess` を有効に保つ。インデックスアクセスの型が `T | undefined` となり、未定義時の処理を強制できる。
+- `verbatimModuleSyntax` を有効に保つ。型のみのインポートに `import type` を必須とし、実行時インポートの誤混入を防ぐ。
+- `allowImportingTsExtensions` と併せて `noEmit` を残す。外しても `bun check` は通るが、標準の TypeScript（およびそれを使うエディター）で TS5096 エラーが発生する。
+- `types: ["bun"]` は Bun 上で動くコードに限定する。こうしておくと、それ以外のコードで `process`、`Buffer`、`node:*` を使った際に型エラーとして検出できる。
+- ブラウザー以外の環境で動くコードでは `lib` を明示する。TypeScript のデフォルトには DOM の型定義が含まれるためである。
+- `strict` は記述しない（TypeScript 6 以降はデフォルトで有効）。ADR レベルの理由がない限り、`strict` や個別の厳格化フラグを無効にしてはならない。
+- ESM に統一し、workspace 内の各パッケージを含めすべての `package.json` に `"type": "module"` を記載する。省いてもチェック自体は通るが、本番ビルド時に CommonJS のデフォルトエクスポートの解釈が変わることがある。
+- Node.js 向けに公開するライブラリでは `"module": "NodeNext"` を指定し、型定義ファイルを `tsc` で出力する。
 
 ## 依存関係の管理
 
-- `bun.lock` をコミットし、CI とイメージでは `bun install --frozen-lockfile` でインストールする。
-- `bunfig.toml` に `minimumReleaseAge` を設定し、公開直後のバージョンを避ける。この設定はデフォルトでは無効である。
+- `bun.lock` をコミットし、CI とコンテナイメージでは `bun install --frozen-lockfile` でインストールする。
+- `bunfig.toml` に `minimumReleaseAge` を設定し、公開直後のバージョンを避ける（デフォルトでは無効）。
 - 依存関係の追加と削除には `bun add` と `bun remove` を使い、`bun.lock` を手で編集しない。
-- workspace では、2 つのパッケージが使うバージョンをルートの `catalog` に置き、各パッケージから `catalog:` で参照する。1 つのパッケージだけが使うバージョンは、そのパッケージに置く。
-- 内部パッケージは `workspace:*` で参照し、`"private": true` を残す。
+- workspace では、2 つ以上のパッケージで共有する依存バージョンをルートの `catalog` にまとめ、各パッケージから `catalog:` で参照する。単一パッケージでしか使わない依存関係はそのパッケージ側で指定する。
+- 内部パッケージは `workspace:*` で参照し、`"private": true` を維持する。
 
 ## Monorepo
 
-ライブラリは `packages/<name>/` に、実行するものは `apps/<name>/` に置く。ルートの `package.json` に workspaces と catalog を定義する。
+共有ライブラリは `packages/<name>/` に、実行可能なアプリやサービスは `apps/<name>/` に配置し、ルートの `package.json` で `workspaces` と `catalog` を管理する。
 
 ```json
 {
@@ -183,18 +183,18 @@ tsconfig はパッケージごとではなく実行環境ごとに用意し、�
 }
 ```
 
-| ファイル             | 対象                               | 環境ごとの設定                          |
-| -------------------- | ---------------------------------- | --------------------------------------- |
-| `tsconfig.core.json` | 実行環境に依存してはならないコード | `"lib": ["ESNext", "WebWorker"]`        |
-| `tsconfig.bun.json`  | Bun 上で動くコード                 | `"lib": ["ESNext"]`、`"types": ["bun"]` |
-| `tsconfig.web.json`  | ブラウザーで動くコード             | `lib` はデフォルト。必要なら `jsx`      |
+| ファイル             | 対象                           | 環境ごとの設定                          |
+| -------------------- | ------------------------------ | --------------------------------------- |
+| `tsconfig.core.json` | 実行環境に依存しない汎用コード | `"lib": ["ESNext", "WebWorker"]`        |
+| `tsconfig.bun.json`  | Bun 上で動くコード             | `"lib": ["ESNext"]`、`"types": ["bun"]` |
+| `tsconfig.web.json`  | ブラウザーで動くコード         | `lib` はデフォルト。必要なら `jsx`      |
 
-各ファイルは `tsconfig.json` を継承し、それぞれの `include` を設定する。リポジトリに存在しない環境のファイルは作らない。すべてが Bun 上で動くなら、単一パッケージ用の tsconfig を使う。
+各設定ファイルはルートの `tsconfig.json` を継承し、それぞれの `include` を定義する。リポジトリ内に該当コードがない環境の設定は作らず、すべて Bun 上で動くなら単一パッケージ用の `tsconfig.json` を使う。
 
-- ルートの tsconfig には `"files": []` を残す。ルートが独自のファイルを含むと、`bun check` はそのファイルだけを検査し、残りを検査していないことを知らせない。
+- ルートの `tsconfig.json` には `"files": []` を指定する。ルート設定自体が対象ファイルにマッチしてしまうと、引数なしの `bun check` はそのファイルだけを検査し、参照先のプロジェクトを黙ってスキップする。
 - `"exports": { "./*": "./src/*.ts" }` でソースを直接公開し、内部パッケージのビルドを不要にする。
-- 新しい workspace ではインストール方式の `linker` を設定しない。分離インストールがデフォルトであり、宣言していない依存関係のインポートを防げる。
-- ツールのグローバル型は、そのツールを持つパッケージに置く（例：`/// <reference types="vite/client" />`）。
+- 新規 workspace ではインストール時の `linker` を変更しない。workspace では分離インストールがデフォルトになっており、未宣言の依存関係のインポートを防止できる。
+- ツール固有のアンビエント型宣言（`/// <reference types="vite/client" />` など）は、そのツールを使用するパッケージ側に記述する。
 
 ## 本番イメージ
 

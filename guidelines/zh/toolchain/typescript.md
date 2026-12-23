@@ -4,7 +4,7 @@ lang: zh
 version: 10
 source-lang: en
 status: active
-digest: 9925dd9e
+digest: 7bf2db36
 ---
 
 # TypeScript 工具链
@@ -23,41 +23,41 @@ TypeScript 和 Python 是 AI 辅助开发的默认语言，因为它们的库生
 
 ## 版本策略
 
-- 使用最新稳定版 Bun。用 `mise latest bun` 查询，并在 `mise.toml` 中固定精确版本。截至 2026-12 为 1.5.0。
-- Bun 的版本号最多出现在三处：`mise.toml`、`@types/bun` 和容器镜像 tag。三处要一起改。
+- 使用最新稳定版 Bun（截至 2026-12 为 1.5.0），通过 `mise latest bun` 查询并在 `mise.toml` 中固定精确版本号。
+- Bun 版本号最多分布在三处：`mise.toml`、`@types/bun` 和容器镜像 tag，升级时须同步修改。
 - `bun check` 使用 Bun 内置的 TypeScript 版本（Bun 1.5 对应 7.1），与项目安装的 `typescript` 包无关。
-- 仍需使用 Node.js 的地方，采用 Active LTS 版本线并通过 mise 固定。截至 2026-12 为 Node.js 26（EOL 2029-04）；Node.js 24 处于维护期（EOL 2028-04）。绝不以 Current 线为目标。
+- 仍需使用 Node.js 的场景采用 Active LTS 版本线，并通过 mise 固定版本：截至 2026-12 为 Node.js 26（EOL 2029-04），Node.js 24 处于维护期（EOL 2028-04）。切勿选用 Current 版本线。
 
-优先选择模型熟悉的工具是通用原则（[核心工程原则](../principles/core-principles.md)），Bun 是有意为之的例外。`bun lint`、`bun fmt` 和 `bun check` 都比较新，使用前先看 `bun <command> --help` 或官方文档，不要凭记忆写。
+通用原则是优先选择模型熟悉的工具（[核心工程原则](../principles/core-principles.md)），Bun 是有意破例。由于 `bun lint`、`bun fmt` 和 `bun check` 推出不久，使用前应查阅 `bun <command> --help` 或官方文档，不要凭记忆编写。
 
 ## Bun
 
-新的 JavaScript 和 TypeScript 项目默认使用 Bun 作为工具链，需要快速开发的项目尤其如此：运行时、包管理器、Lint、格式化和类型检查都由它负责。mise 负责固定版本，并统一管理仓库命令。
+新建的 JavaScript 和 TypeScript 项目（尤其是追求快速迭代的项目）默认以 Bun 作为统一工具链，涵盖运行时、包管理器、Lint、格式化和类型检查；mise 负责固定版本并统一管理仓库命令。
 
-外部文档给出 npm、yarn 或 pnpm 命令时，改写为 Bun 的等价命令，不要引入其他包管理器。
+外部文档给出 npm、yarn 或 pnpm 命令时，应换算为对应的 Bun 命令，不要引入其他包管理器。
 
-### Bun 不够用的情况
+### Bun 无法独立覆盖的场景
 
-遇到以下情况时，在 Bun 之外保留其他工具，或改用别的工具链：
+遇到以下场景时，应在 Bun 之外保留专用工具，或改用其他工具链：
 
-| 需求                                          | 做法                                                                                    |
-| --------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 发布 `.d.ts` 文件                             | `bun check` 只做检查；保留 `tsc` 生成声明文件                                           |
-| 检查 `.vue`、`.svelte` 或 `.astro` 文件的类型 | 保留框架自带的检查工具；`bun check` 需要配置 content mapper 并传入 `--runExternalCode`  |
-| Web 应用依赖打包器的开发服务器或插件          | 保留打包器，用 `bun --bun <tool>` 运行；已用 Vite 8 验证                                |
-| Yarn Plug'n'Play                              | `bun check` 不支持                                                                      |
-| 部署到 Databricks 的应用                      | 不使用 Bun；遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md) |
-| 工具版本、提交信息校验、凭据扫描、钩子管理    | 继续使用 mise、Cocogitto、gitleaks 和 prek                                              |
+| 需求                                          | 做法                                                                                                 |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 发布 `.d.ts` 文件                             | `bun check` 只做类型检查；保留 `tsc` 生成声明文件                                                    |
+| 检查 `.vue`、`.svelte` 或 `.astro` 文件的类型 | 保留框架自带的类型检查器；`bun check` 检查这类文件需要配置 content mapper 并传入 `--runExternalCode` |
+| Web 应用依赖打包器的开发服务器或插件          | 保留打包器，通过 `bun --bun <tool>` 运行（已用 Vite 8 验证）                                         |
+| Yarn Plug'n'Play                              | `bun check` 不支持                                                                                   |
+| 部署到 Databricks 的应用                      | 不使用 Bun；遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md)              |
+| 工具版本、提交信息校验、凭据扫描、钩子管理    | 继续使用 mise、Cocogitto、gitleaks 和 prek                                                           |
 
-本文的配置已用 Bun 1.5.0 在 macOS arm64 和 Linux arm64 容器中验证（2026-12）。Windows、Linux x64、私有 registry、发布到 npm、托管 CI、`bun compile`，以及源文件超过几百个的仓库都没有测试过，采用前先在项目里试一遍。
+本文配置已基于 Bun 1.5.0 在 macOS arm64 和 Linux arm64 容器中验证（2026-12）。Windows、Linux x64、私有 registry、发布 npm 包、托管 CI、`bun compile` 以及源文件超过数百个的仓库尚未测试，正式采用前应先在项目中实测。
 
 ### 现有 pnpm 项目
 
-已经在用 pnpm、oxlint、oxfmt 或 `tsc` 的项目，在迁移之前继续遵循自己的约定，不算违规。
+已在使用 pnpm、oxlint、oxfmt 或 `tsc` 的项目，迁移前沿用既有约定即可，不算违规。
 
-- 用户没有表示想用 Bun 时，沿用项目现有工具，不要发起迁移。
-- 用户透露出想用 Bun 的意思时（例如调用了相关 skill，或在提示中提到），先向用户确认，得到确认后才迁移。
-- 确认之后，按[迁移到 Bun](../toolchain/bun-migration.md) 执行。
+- 用户未表达使用 Bun 的意愿时，继续使用项目现有工具，不要主动发起迁移。
+- 用户表现出使用 Bun 的意向时（如调用相关 skill 或在提示词中提及），先征得确认，确认后再迁移。
+- 确认后按[迁移到 Bun](../toolchain/bun-migration.md)执行。
 
 ### 不采用的替代方案
 
@@ -69,7 +69,7 @@ TypeScript 和 Python 是 AI 辅助开发的默认语言，因为它们的库生
 
 ## 项目配置
 
-单包项目需要以下文件，以及 [TypeScript 检查](../toolchain/typescript-checks.md)中的 Lint 配置。
+单包项目需要以下文件，并配合 [TypeScript 检查](../toolchain/typescript-checks.md)中的 `bunfig.toml` 配置。
 
 `package.json`：
 
@@ -124,26 +124,26 @@ run = "bun test"
 
 ## tsconfig 基线
 
-- 保留 `noUncheckedIndexedAccess`：索引访问结果为 `T | undefined`，必须处理 `undefined` 情况。
+- 保留 `noUncheckedIndexedAccess`：索引访问返回 `T | undefined`，强制调用方处理 `undefined`。
 - 保留 `verbatimModuleSyntax`：仅用于类型的导入必须使用 `import type`，避免意外产生运行时导入。
-- 使用 `allowImportingTsExtensions` 时保留 `noEmit`。去掉它 `bun check` 仍会通过，但 TypeScript（也就是编辑器）会报 TS5096。
+- 启用 `allowImportingTsExtensions` 时一并保留 `noEmit`。省掉它虽然不影响 `bun check` 通过，但标准 TypeScript（及编辑器）会报 TS5096。
 - 只为运行在 Bun 上的代码设置 `types: ["bun"]`，这样在其他代码里使用 `process`、`Buffer` 和 `node:*` 会报类型错误。
-- 不应出现 DOM 的代码要设置 `lib`，因为默认值包含 DOM。
-- 不要写 `strict`：TypeScript 6 起默认开启。除非有 ADR 级别的理由，否则不得关闭它或任何单独的严格性标志。
-- 只用 ESM：每个 `package.json` 都保留 `"type": "module"`，包括 workspace 中的每个包。去掉后检查仍会通过，但生产构建读取 CommonJS 默认导出的方式可能不同。
-- 面向 Node.js 使用者发布的库使用 `"module": "NodeNext"`，并用 `tsc` 生成声明文件。
+- 非浏览器环境的代码必须显式设置 `lib`，因为 TypeScript 默认包含 DOM 类型。
+- 不必显式声明 `strict`：TypeScript 6 起已默认开启。除非有 ADR 级别的理由，否则不得关闭 `strict` 或任何单项严格检查标志。
+- 仅使用 ESM：每个 `package.json`（包括 workspace 下的所有子包）都保留 `"type": "module"`。缺少该字段时检查虽能通过，但生产构建解析 CommonJS 默认导出的行为可能不一致。
+- 面向 Node.js 用户发布的库应设置 `"module": "NodeNext"`，并用 `tsc` 生成类型声明文件。
 
 ## 依赖管理
 
-- 提交 `bun.lock`；在 CI 和镜像中使用 `bun install --frozen-lockfile` 安装。
-- 在 `bunfig.toml` 中设置 `minimumReleaseAge`，避免装到刚发布的版本；该选项默认关闭。
+- 提交 `bun.lock`；在 CI 和容器镜像中使用 `bun install --frozen-lockfile` 安装。
+- 在 `bunfig.toml` 中设置 `minimumReleaseAge`（默认关闭），避免安装刚发布不久的新版本。
 - 使用 `bun add` 和 `bun remove` 增删依赖，绝不手动编辑 `bun.lock`。
-- 在 workspace 中，同一版本被两个包使用时放进根目录的 `catalog`，各包用 `catalog:` 引用；只有一个包使用的版本留在该包内。
+- 在 workspace 中，一旦有两个及以上子包共用某个依赖，就将版本号收入根目录的 `catalog`，各包通过 `catalog:` 引用；仅单个包使用的依赖仍留在该包内。
 - 用 `workspace:*` 引用内部包，并保留 `"private": true`。
 
 ## Monorepo
 
-库放在 `packages/<name>/`，可运行的程序放在 `apps/<name>/`。根目录的 `package.json` 声明 workspaces 和 catalog：
+共享库放在 `packages/<name>/`，可运行的应用或服务放在 `apps/<name>/`；在根目录 `package.json` 中统一声明 `workspaces` 和 `catalog`：
 
 ```json
 {
@@ -162,7 +162,7 @@ run = "bun test"
 }
 ```
 
-tsconfig 按运行环境划分，而不是每个包一份，并全部放在根目录：
+按运行环境而非按子包拆分 `tsconfig`，所有配置文件统一放在仓库根目录：
 
 ```json
 {
@@ -183,18 +183,18 @@ tsconfig 按运行环境划分，而不是每个包一份，并全部放在根�
 }
 ```
 
-| 文件                 | 适用代码               | 环境选项                                |
-| -------------------- | ---------------------- | --------------------------------------- |
-| `tsconfig.core.json` | 不应依赖宿主环境的代码 | `"lib": ["ESNext", "WebWorker"]`        |
-| `tsconfig.bun.json`  | 运行在 Bun 上的代码    | `"lib": ["ESNext"]`、`"types": ["bun"]` |
-| `tsconfig.web.json`  | 运行在浏览器中的代码   | 默认 `lib`；需要时设置 `jsx`            |
+| 文件                 | 适用代码                 | 环境选项                                |
+| -------------------- | ------------------------ | --------------------------------------- |
+| `tsconfig.core.json` | 与宿主环境无关的通用代码 | `"lib": ["ESNext", "WebWorker"]`        |
+| `tsconfig.bun.json`  | 运行在 Bun 上的代码      | `"lib": ["ESNext"]`、`"types": ["bun"]` |
+| `tsconfig.web.json`  | 运行在浏览器中的代码     | 默认 `lib`；需要时设置 `jsx`            |
 
-每份配置都继承 `tsconfig.json`，并设置自己的 `include`。仓库里没有的环境就不要建；如果所有代码都运行在 Bun 上，直接用单包项目的 tsconfig。
+各文件继承根 `tsconfig.json` 并各自指定 `include`。仓库未涉及的运行环境无需创建对应文件；若全部代码都运行在 Bun 上，直接使用单包项目的 `tsconfig.json` 即可。
 
-- 根 tsconfig 保留 `"files": []`。如果根配置自己包含文件，直接运行 `bun check` 就只检查这些文件，而且不会提示其余文件被跳过。
+- 根 `tsconfig.json` 必须保留 `"files": []`。一旦根配置自身匹配了源文件，直接运行 `bun check` 就只会检查这些文件，并静默跳过 `references` 中的子配置。
 - 用 `"exports": { "./*": "./src/*.ts" }` 直接暴露源码，内部包无需构建。
-- 新 workspace 不要设置安装方式 `linker`。这里默认采用隔离安装，包无法导入自己没有声明的依赖。
-- 工具的全局类型放在安装了该工具的包里，例如 `/// <reference types="vite/client" />`。
+- 新建 workspace 不要覆盖安装器的 `linker` 配置。Bun 在 workspace 中默认采用隔离安装，能防止子包导入未声明的依赖。
+- 工具专属的环境类型声明（如 `/// <reference types="vite/client" />`）应放在实际使用该工具的子包内。
 
 ## 生产镜像
 

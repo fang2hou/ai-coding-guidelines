@@ -5,26 +5,26 @@
 
 ## Context
 
-The corpus standardized on Node.js Active LTS with pnpm, oxlint, and oxfmt.
-That choice was never recorded in an ADR. Bun 1.5 includes a runtime, package
-manager, linter, formatter, and type checker, so one pinned tool can replace
-several packages and their configuration. The user decided to make it the
-default for new and fast-moving projects.
+These guidelines previously standardized on Node.js Active LTS with pnpm,
+oxlint, and oxfmt without recording that choice in an ADR. Bun 1.5 bundles a
+runtime, package manager, linter, formatter, and type checker into one binary,
+so a single pinned tool can replace several separate packages and configuration
+files in new and fast-moving projects.
 
-Bun was listed in `principles/core-principles` as an example of a niche runtime
-that needs approval. This decision is that approval.
+`principles/core-principles` previously listed Bun as an example of a niche
+runtime requiring explicit approval; this ADR records that approval.
 
 ## Decision
 
-- New JavaScript and TypeScript projects use Bun as runtime, package manager,
-  linter, formatter, and type checker. mise still pins versions and owns the
-  repository commands.
-- Apps deployed to Databricks are not covered; see
+- New JavaScript and TypeScript projects use Bun as their runtime, package
+  manager, linter, formatter, and type checker. mise continues to pin tool
+  versions and own repository commands.
+- Apps deployed to Databricks are excluded; see
   [ADR-0006](./0006-databricks-platform-toolchain.md).
-- Existing pnpm projects migrate gradually. An unmigrated project is not a
-  violation. An agent migrates a project only after the user confirms it.
-- Tool defaults are the standard configuration. Every override needs a recorded
-  reason and is tested by removing it.
+- Existing pnpm projects migrate gradually and are not in violation while
+  unmigrated. Agents migrate a project only after explicit user confirmation.
+- Tool defaults are the standard configuration; every override requires a
+  recorded reason and must be verified by testing without it.
 - This repository stays on Node.js, pnpm, oxlint, and oxfmt for now.
 
 ## Alternatives Considered
@@ -37,15 +37,16 @@ that needs approval. This decision is that approval.
 ### Require every project to migrate
 
 - Pros: one toolchain everywhere.
-- Cons: forces risk onto working projects without a benefit they asked for.
+- Cons: imposes migration risk on working projects that did not ask for it.
 
 ## Consequences
 
-- Two toolchains exist side by side, so audits need a status for choices an
-  existing project may keep.
-- The lint, format, and type check commands are recent. Agents must read the
-  current help or documentation instead of relying on memory.
-- Declaration output and framework file types still need their own tools.
+- Two toolchains coexist, so project audits need an explicit status for
+  choices that existing projects are allowed to keep.
+- Because `bun lint`, `bun fmt`, and `bun check` are recent additions, agents
+  must consult current `--help` output or official docs rather than memory.
+- Emitting `.d.ts` declarations and checking framework component files still
+  require dedicated tools.
 
 ## Review Triggers
 

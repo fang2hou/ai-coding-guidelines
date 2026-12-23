@@ -4,14 +4,14 @@ lang: ja
 version: 1
 source-lang: en
 status: active
-digest: 4c4ff1a3
+digest: 5baa1d8a
 ---
 
 # TypeScript による Databricks Apps 開発
 
 ## 適用義務
 
-Databricks Apps にデプロイする TypeScript アプリは、本ガイドラインの他の部分と異なる場合でも、プラットフォーム標準のツールチェーンに従う。アプリのインストール、ビルド、起動の方法はプラットフォームが決め、CLI、SDK、テンプレートも同じツールを前提としている。
+Databricks Apps にデプロイする TypeScript アプリは、本ガイドラインの他の規約と異なる点があっても、プラットフォーム標準のツールチェーンに従う。依存関係のインストール、ビルド、起動の手順はプラットフォーム側で規定されており、Databricks CLI、SDK、公式テンプレートもすべてその構成を前提としている。
 
 この文書の対象は TypeScript アプリだけである。Apps と Jobs の使い分けと権限は [Databricks](../toolchain/databricks.md)、Python サービスは [Python API スタック](../libraries/python-api-stack.md)を参照。
 
@@ -27,13 +27,13 @@ Databricks Apps にデプロイする TypeScript アプリは、本ガイドラ�
 | テスト                   | テンプレート付属の Vitest                     | `databricks apps validate` が `test` スクリプトを実行する                                 |
 | ツールのバージョン       | mise                                          | Node.js 22、pnpm、Databricks CLI をローカルと CI で同じバージョンに固定する               |
 
-これらのプロジェクトに Bun を追加しない。
+これらのプロジェクトに Bun を導入しない。
 
-- プラットフォームと Databricks CLI が対応するのは npm と pnpm だけである。CLI は警告を出して `bun.lock` を無視する。
-- `pnpm-lock.yaml` と並べて `bun.lock` を置くと、決してデプロイされないバージョンの組み合わせを記録することになる。
-- `bun lint` はテンプレートの `lint` スクリプトを実行するだけであり、`bun check` は検証時に必ず実行される `tsc -b` の繰り返しになる。
+- プラットフォームと Databricks CLI が対応するのは npm と pnpm のみであり、CLI は警告を出して `bun.lock` を無視する。
+- `pnpm-lock.yaml` と別に `bun.lock` を置いても、実際のデプロイでは使われない依存バージョンを記録するだけになる。
+- `bun lint` はテンプレートの `lint` スクリプトを呼び出すだけであり、`bun check` も検証フローで実行される `tsc -b` と重複する。
 
-ここでは Express の使用を認める。AppKit のサーバーが Express を基盤としているためである。UI がなく AppKit の利点もない API では、Node.js 22 上で `@hono/node-server` 経由で Hono を使う。[TypeScript バックエンド](../libraries/typescript-backend.md)を参照。
+AppKit のサーバーは Express を基盤としているため、ここでは Express の使用を認める。UI を持たず AppKit の恩恵がない純粋な API サービスでは、Node.js 22 上で `@hono/node-server` 経由の Hono を使う（[TypeScript バックエンド](../libraries/typescript-backend.md)を参照）。
 
 ## プロジェクト構成
 
@@ -54,22 +54,22 @@ config/queries/        SQL files, when the app runs queries
 - 他のプロジェクトと同じリポジトリに置く場合は、アプリ専用のディレクトリと専用の `pnpm-lock.yaml` を用意し、Bun の workspace には含めない。
 - `node_modules/`、`.env`、ビルド成果物は `.gitignore` に入れる。10 MB を超えるファイルが 1 つでもあると、デプロイは失敗する。
 
-生成直後のファイルはテンプレート自身のフォーマットチェックに通らないため、最初に `pnpm run format:fix` を一度実行する。公式の agent skill は `databricks aitools install` でインストールする。
+生成直後のファイルはテンプレート付属のフォーマットチェックに通らないため、スキャフォールド後に一度 `pnpm run format:fix` を実行する。公式のエージェントスキルは `databricks aitools install` で導入する。
 
 ## 再現可能なインストール
 
-- コミットするロックファイルは 1 つだけにする。両方あるとプラットフォームは pnpm を使うが、CLI は `packageManager` の指定がなければ npm を使うため、検証とデプロイでバージョンが食い違うことがある。
+- コミットするロックファイルは 1 種類に絞る。npm と pnpm のロックファイルが共存すると、プラットフォームは pnpm を使う一方、CLI は `packageManager` の指定がない限り npm を使うため、検証時とデプロイ時で依存バージョンが食い違う恐れがある。
 - `packageManager` フィールドを残し、`mise.toml` でも同じバージョンの pnpm を固定する。
 - `mise.toml` で Node.js 22 を固定し、`@types/node` も 22 にする。ここでは Active LTS ラインに追従しない。
 - 依存関係を変更したら必ず `pnpm install` を実行する。ロックファイルが `package.json` と一致しないと、ビルドは失敗する。
-- `app.yaml` で `NODE_ENV=production` を設定しない。設定すると、テンプレートがビルドツールを置いている `devDependencies` をプラットフォームが省略する。実行中のアプリには、テンプレートの `start` スクリプトがこの変数を設定する。
+- `app.yaml` に `NODE_ENV=production` を設定しない。設定するとビルドツールを含む `devDependencies` のインストールがスキップされてしまう。実行時の `NODE_ENV` はテンプレートの `start` スクリプト側で設定される。
 - npm を使う場合、プラットフォームが実行するのは `npm ci` ではなく `npm install` である。npm を使い続けるのは、既存の npm アプリに限る。
 
 AppKit 0.117.0 と pnpm 11.0.8 の組み合わせには既知の問題がある。同じ pnpm ストアから改めてクリーンインストールすると、AppKit に同梱されたパッケージが欠け、ビルドが `ERR_MODULE_NOT_FOUND` で失敗することがある。発生した場合は `pnpm-workspace.yaml` に `sideEffectsCache: false` を設定し、新しいバージョンで正常にインストールできるようになるまでオーバーライドとして記録しておく。
 
 ## ビルドと起動
 
-デプロイのたびに、プラットフォームは依存関係をインストールし、`build` スクリプトを実行してから、`app.yaml` のコマンドを実行する。
+デプロイ時、プラットフォームは依存関係をインストールして `build` スクリプトを実行した後、`app.yaml` に指定されたコマンドでアプリを起動する。
 
 ```yaml
 command: ["pnpm", "run", "start"]
@@ -77,11 +77,11 @@ health_check:
   path: /health
 ```
 
-- `command` は必ず設定する。pnpm アプリにはデフォルトのコマンドがない。値はシェルの文字列ではなくリストで書く。
-- ヘルスチェックを残す。ないと、プロセスの起動から 2 秒でデプロイが成功とみなされる。
+- `command` は必ず明示する。pnpm アプリにはデフォルトの起動コマンドがなく、値はシェル文字列ではなく配列形式で記述する必要がある。
+- ヘルスチェックは外さない。未設定の場合、プロセス起動から 2 秒後にデプロイ成功と判定されてしまう。
 - `0.0.0.0` と `DATABRICKS_APP_PORT` のポートで待ち受ける。アプリ内で TLS を扱わない。
 - `SIGTERM` を受けてから 15 秒以内に終了する。
-- ローカルのファイルシステムに状態を保存しない。デプロイのたびに消去される。Lakebase、Unity Catalog の volume、テーブルを使う。
+- ローカルのファイルシステムに状態を保持しない。デプロイのたびに消去されるため、永続化には Lakebase、Unity Catalog の volume、またはテーブルを使う。
 - ログは stdout と stderr に出力する。
 - 重い処理は SQL warehouse、Lakeflow Jobs、Model Serving に任せる。
 
@@ -109,7 +109,7 @@ run = [
 
 - `databricks apps validate` は、型の生成、AST チェック、型チェック、ビルド、テストを実行する。ヘルプにはリントの記載があるが、`lint` と `format` のスクリプトは実行しない。
 - `databricks apps deploy` は同じ検証を行うが、デフォルトではテストを省略する。先に `mise run check` を実行する。
-- 生成されたクエリの型をコミットする。SQL warehouse を利用できないときでも、ビルドがその型を使って続行できる。
+- 生成されたクエリの型定義ファイルはコミットしておく。SQL warehouse に接続できない環境でも、コミット済みの型定義へフォールバックしてビルドを通せる。
 
 ## 認可とリソース
 
@@ -130,11 +130,11 @@ run = [
 
 ## 検証した範囲
 
-2026-12 に、Databricks CLI 1.33.0、AppKit 0.117.0、Node.js 22、pnpm 11.0.8 を使い、プロジェクトの生成、インストール、ビルド、検証、CLI によるロックファイルの選択をローカルで確認した。workspace へのデプロイは行っていないため、アプリの起動、認可、CI ワークフローに関する記述は公式ドキュメントだけに基づく。最初の正式リリースの前に、試験用アプリをデプロイする。
+2026-12 に Databricks CLI 1.33.0、AppKit 0.117.0、Node.js 22、pnpm 11.0.8 を用い、スキャフォールド、依存関係のインストール、ビルド、検証、および複数ロックファイル時の CLI の選択挙動をローカルで確認した。実 workspace へのデプロイは未実施のため、アプリの起動、認可、CI ワークフローの記述は公式ドキュメントのみに基づいている。最初の正式リリース前に試験デプロイで一連の動作を確認すること。
 
 ## 参照元
 
-2026-12-23 に閲覧した。
+2026-12-23 時点の参照資料：
 
 - [依存関係の管理](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/dependencies)、[実行環境](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/system-env)、[デプロイ](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/deploy)
 - [ベストプラクティス](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/best-practices)、[app.yaml](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/app-runtime)、[認可](https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth)

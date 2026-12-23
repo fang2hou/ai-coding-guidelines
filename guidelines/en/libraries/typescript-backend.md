@@ -4,7 +4,7 @@ lang: en
 version: 5
 source-lang: en
 status: active
-digest: 2e6ea33d
+digest: 1278c7e9
 ---
 
 # TypeScript Backend
@@ -65,8 +65,8 @@ Preferred — Use Hono for TypeScript backend services. The default runtime is B
 ### Deployment defaults
 
 - Personal projects target Cloudflare Workers: Hono has first-class Workers support, and a core kept on Web-standard APIs runs the same service locally on Bun.
-- Work projects target Databricks Apps and follow [Databricks Apps with TypeScript](../toolchain/databricks-apps.md), which uses AppKit on Node.js 22. AppKit is built on Express, so the Express rejection does not apply to AppKit apps.
-- An API there that does not need AppKit uses Hono through `@hono/node-server` on Node.js 22.
+- Work projects target Databricks Apps and follow [Databricks Apps with TypeScript](../toolchain/databricks-apps.md), using AppKit on Node.js 22. Because AppKit is built on Express, the ban on Express does not apply to AppKit apps.
+- On Databricks, APIs that do not need AppKit use Hono via `@hono/node-server` on Node.js 22.
 - Data- and AI-heavy Databricks workloads remain Python territory per [Python API Stack](../libraries/python-api-stack.md); add a TypeScript service there only when it clearly earns its place.
 
 ## Works with

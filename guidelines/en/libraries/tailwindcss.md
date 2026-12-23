@@ -4,7 +4,7 @@ lang: en
 version: 5
 source-lang: en
 status: active
-digest: 494bca13
+digest: 1d8bcbed
 ---
 
 # Tailwind CSS
@@ -49,7 +49,7 @@ Situational — Tailwind CSS is used when the project already runs Tailwind or i
 
 - `bun fmt` sorts classes in the official Tailwind order. Turn it on and point it at the CSS file that declares `@theme`, as shown in [TypeScript Checks](../toolchain/typescript-checks.md).
 - Do not add a lint plugin that checks the same order.
-- A project that has not moved to Bun keeps its current class sorting setup.
+- Projects that have not migrated to Bun keep their existing class-sorting setup.
 
 ## Works with
 

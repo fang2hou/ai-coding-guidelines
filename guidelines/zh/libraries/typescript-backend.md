@@ -4,7 +4,7 @@ lang: zh
 version: 5
 source-lang: en
 status: active
-digest: 70da3c4a
+digest: db97d792
 ---
 
 # TypeScript 后端技术栈
@@ -24,7 +24,7 @@ digest: 70da3c4a
 
 ## 优势
 
-- Hono：支持多运行时——同一份代码可在 Bun、Node.js、Cloudflare Workers 和 Deno 上运行。这是关键优势：同一框架用一个代码库同时覆盖默认的 Bun 和边缘部署。
+- Hono：支持多运行时——同一份代码可在 Bun、Node.js、Cloudflare Workers 和 Deno 上运行。这是核心优势：同一套框架和代码库即可兼顾默认的 Bun 运行时与边缘部署。
 - Hono：基于 Web 标准的 `Request`/`Response`；核心精简，中间件集合实用。
 - Hono：类型化 RPC 客户端（`hono/client`）使路由契约端到端保持类型安全。
 
@@ -65,9 +65,9 @@ digest: 70da3c4a
 ### 部署默认值
 
 - 个人项目部署到 Cloudflare Workers：Hono 对 Workers 提供一流支持，核心层只使用 Web 标准 API，因此同一服务也能在本地 Bun 上运行。
-- 工作项目部署到 Databricks Apps，遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md)，在 Node.js 22 上使用 AppKit。AppKit 基于 Express 构建，因此不采用 Express 的结论不适用于 AppKit 应用。
-- 该平台上不需要 AppKit 的 API，在 Node.js 22 上通过 `@hono/node-server` 使用 Hono。
-- 数据和 AI 密集型 Databricks 工作负载仍属于 [Python API 技术栈](../libraries/python-api-stack.md) 的适用范围；只有在 TypeScript 服务确实有明确价值时，才在这类工作负载中增加。
+- 工作项目部署到 Databricks Apps，遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md)，在 Node.js 22 上使用 AppKit。由于 AppKit 基于 Express 构建，禁用 Express 的规则不适用于 AppKit 应用。
+- 在 Databricks 上，不需要 AppKit 的 API 服务可在 Node.js 22 上通过 `@hono/node-server` 运行 Hono。
+- 数据与 AI 密集型的 Databricks 工作负载仍归 [Python API 技术栈](../libraries/python-api-stack.md)管辖；只有引入 TypeScript 服务确有明确收益时才额外添加。
 
 ## 联动
 
