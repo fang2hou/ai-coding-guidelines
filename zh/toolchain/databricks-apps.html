@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf1c7">
+<title>使用 TypeScript 开发 Databricks Apps · AI 编码指南</title>
+<meta name="description" content="部署到 Databricks Apps 的 TypeScript 应用一律遵循平台原生工具链，即使与本指南的其他规范不同。应用的安装、构建与启动流程均由平台控制，Databricks CLI、SDK 和官方模板也全都围绕这套工具设计。">
+<link rel="canonical" href="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/databricks-apps.html">
+<link rel="alternate" hreflang="en" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/databricks-apps.html">
+<link rel="alternate" hreflang="zh" href="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/databricks-apps.html">
+<link rel="alternate" hreflang="ja" href="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/databricks-apps.html">
+<link rel="alternate" hreflang="x-default" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/databricks-apps.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 编码指南">
+<meta property="og:title" content="使用 TypeScript 开发 Databricks Apps · AI 编码指南">
+<meta property="og:description" content="部署到 Databricks Apps 的 TypeScript 应用一律遵循平台原生工具链，即使与本指南的其他规范不同。应用的安装、构建与启动流程均由平台控制，Databricks CLI、SDK 和官方模板也全都围绕这套工具设计。">
+<meta property="og:url" content="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/databricks-apps.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cpath%20fill-rule%3D'evenodd'%20fill%3D'%233a8b8f'%20d%3D'M14%207h36v50L32%2044%2014%2057V7Zm10%2013h16v4H24v-4Zm0%2010h10v4H24v-4Z'%2F%3E%3C%2Fsvg%3E">
+<script src="../../site.js?v=769ad59e"></script>
+<link rel="stylesheet" href="../../style.css?v=769ad59e">
+</head>
+<body>
+<div class="page-scroll" aria-hidden="true" hidden><div class="page-scroll-thumb"></div></div>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="展开导航菜单">
+<a class="skip-link" href="#main">跳至正文</a>
+<header class="site-header">
+<label class="nav-toggle-label" for="nav-toggle" aria-label="展开导航菜单"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />   <path d="M4 12h16" />   <path d="M4 19h16" /></svg></label>
+<a class="site-title" href="../index.html" aria-label="AI 编码指南"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M7 3.5h18v25l-9-6.5-9 6.5v-25Zm5 6.5h8v2h-8v-2Zm0 5h5v2h-5v-2Z"/></svg><span class="site-title-text">AI 编码指南</span></a>
+<div class="header-actions">
+<button class="toc-toggle" type="button" aria-label="本页目录" title="本页目录" aria-haspopup="dialog" aria-controls="mobile-toc" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg></button>
+<div class="lang-switch">
+<button class="lang-toggle" type="button" aria-label="语言" title="语言" aria-expanded="false" aria-controls="language-options"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><ellipse cx="12" cy="12" rx="4" ry="10" /></svg></button>
+<nav class="lang-nav" id="language-options" aria-label="语言"><a lang="en" hreflang="en" href="../../en/toolchain/databricks-apps.html">English</a><a lang="zh" hreflang="zh" href="databricks-apps.html" aria-current="true" class="current">中文</a><a lang="ja" hreflang="ja" href="../../ja/toolchain/databricks-apps.html">日本語</a></nav>
+</div>
+<button class="theme-toggle" type="button" data-mode="auto" aria-label="主题: 跟随系统" title="主题: 跟随系统" data-label-theme="主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色"><svg class="theme-icon theme-icon-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" />   <line x1="8" x2="16" y1="21" y2="21" />   <line x1="12" x2="12" y1="17" y2="21" /></svg><svg class="theme-icon theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />   <path d="M12 2v2" />   <path d="M12 20v2" />   <path d="m4.93 4.93 1.41 1.41" />   <path d="m17.66 17.66 1.41 1.41" />   <path d="M2 12h2" />   <path d="M20 12h2" />   <path d="m6.34 17.66-1.41 1.41" />   <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="theme-icon theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button>
+<a class="repo-link" href="https://github.com/fang2hou/ai-coding-guidelines" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />   <path d="M9 18c-4.51 2-5-2-7-2" /></svg></a>
+</div>
+</header>
+<dialog class="toc-dialog" id="mobile-toc" aria-labelledby="mobile-toc-title">
+<div class="toc-dialog-header"><h2 id="mobile-toc-title">本页目录</h2><button class="toc-dismiss" type="button" aria-label="关闭菜单"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></button></div>
+<nav class="toc-dialog-links" aria-labelledby="mobile-toc-title"></nav>
+</dialog>
+<label class="nav-overlay" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout has-toc">
+<div class="sidebar-shell">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="指南目录">
+<div class="side-top">
+<label class="side-close" for="nav-toggle" title="关闭菜单" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></label>
+<a class="side-home" href="../index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />   <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="side-label">总览</span></a>
+<a class="side-home" href="../index.html#usage-heading"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" />   <path d="m4 17 6-6-6-6" /></svg><span class="side-label">在项目中使用</span></a>
+<a class="side-home" href="../glossary.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />   <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg><span class="side-label">术语表</span></a>
+</div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />   <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg><span class="side-label">核心原则</span></h3><ul>
+<li><a href="../principles/core-principles.html"><span class="side-link-text">核心工程原则</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3" />   <path d="M12 19H3" />   <path d="M14 3v4" />   <path d="M16 17v4" />   <path d="M21 12h-9" />   <path d="M21 19h-5" />   <path d="M21 5h-7" />   <path d="M8 10v4" />   <path d="M8 12H3" /></svg><span class="side-label">工程实践</span></h3><ul>
+<li><a href="../practices/agent-protocol.html"><span class="side-link-text">Agent 操作协议</span></a></li>
+<li><a href="../practices/agents-file.html"><span class="side-link-text">编写 AGENTS.md</span></a></li>
+<li><a href="../practices/architecture-governance.html"><span class="side-link-text">架构治理</span></a></li>
+<li><a href="../practices/change-discipline.html"><span class="side-link-text">变更纪律</span></a></li>
+<li><a href="../practices/coding-standards.html"><span class="side-link-text">编码标准</span></a></li>
+<li><a href="../practices/corner-radius.html"><span class="side-link-text">圆角</span></a></li>
+<li><a href="../practices/dependencies.html"><span class="side-link-text">依赖管理规范</span></a></li>
+<li><a href="../practices/language-policy.html"><span class="side-link-text">语言政策</span></a></li>
+<li><a href="../practices/pipeline.html"><span class="side-link-text">流水线</span></a></li>
+<li><a href="../practices/project-documentation.html"><span class="side-link-text">必备项目文档</span></a></li>
+<li><a href="../practices/security.html"><span class="side-link-text">安全</span></a></li>
+<li><a href="../practices/testing.html"><span class="side-link-text">测试策略</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><span class="side-label">工具链</span></h3><ul>
+<li><a href="bun-migration.html"><span class="side-link-text">迁移到 Bun</span></a></li>
+<li><a href="databricks-apps.html" aria-current="page"><span class="side-link-text">使用 TypeScript 开发 Databricks Apps</span></a></li>
+<li><a href="databricks.html"><span class="side-link-text">Databricks</span></a></li>
+<li><a href="git.html"><span class="side-link-text">Git 工作流</span></a></li>
+<li><a href="github-actions.html"><span class="side-link-text">GitHub Actions</span></a></li>
+<li><a href="go.html"><span class="side-link-text">Go 工具链</span></a></li>
+<li><a href="mise.html"><span class="side-link-text">mise</span></a></li>
+<li><a href="python.html"><span class="side-link-text">Python 工具链</span></a></li>
+<li><a href="quality-gates.html"><span class="side-link-text">质量门禁</span></a></li>
+<li><a href="rust.html"><span class="side-link-text">Rust 工具链</span></a></li>
+<li><a href="typescript-checks.html"><span class="side-link-text">TypeScript 检查</span></a></li>
+<li><a href="typescript.html"><span class="side-link-text">TypeScript 工具链</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />   <rect x="14" y="2" width="8" height="8" rx="1" /></svg><span class="side-label">库与框架</span></h3><ul>
+<li><a href="../libraries/agentation.html"><span class="side-link-text">Agentation</span></a></li>
+<li><a href="../libraries/frontend-framework.html"><span class="side-link-text">前端框架：Vite 与 Next.js</span></a></li>
+<li><a href="../libraries/go-api-stack.html"><span class="side-link-text">Go API 技术栈</span></a></li>
+<li><a href="../libraries/python-api-stack.html"><span class="side-link-text">Python API 技术栈</span></a></li>
+<li><a href="../libraries/svelte.html"><span class="side-link-text">Svelte（Svelte 5 + SvelteKit）</span></a></li>
+<li><a href="../libraries/tailwindcss.html"><span class="side-link-text">Tailwind CSS</span></a></li>
+<li><a href="../libraries/typescript-backend.html"><span class="side-link-text">TypeScript 后端技术栈</span></a></li>
+<li><a href="../libraries/vercel-ai-sdk.html"><span class="side-link-text">Vercel AI SDK</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M3 9h18" />   <path d="M9 21V9" /></svg><span class="side-label">平台规范</span></h3><ul>
+<li><a href="../platforms/liquid-glass-api.html"><span class="side-link-text">Liquid Glass API 参考</span></a></li>
+<li><a href="../platforms/liquid-glass-design.html"><span class="side-link-text">Liquid Glass 设计（Apple 平台）</span></a></li>
+<li><a href="../platforms/liquid-glass-patterns.html"><span class="side-link-text">Liquid Glass 实现模式</span></a></li>
+</ul></div>
+</nav>
+</aside>
+<div class="sidebar-fade sidebar-fade-top" aria-hidden="true"></div>
+<div class="sidebar-fade sidebar-fade-bottom" aria-hidden="true"></div>
+</div>
+<main class="main" id="main">
+<details class="page-toc-inline">
+<summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg><span>本页目录</span><svg class="icon toc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<ul>
+<li><a class="toc-link" href="#强制要求">强制要求</a></li>
+<li><a class="toc-link" href="#工具链">工具链</a></li>
+<li><a class="toc-link" href="#项目结构">项目结构</a></li>
+<li><a class="toc-link" href="#可复现的安装">可复现的安装</a></li>
+<li><a class="toc-link" href="#构建与启动">构建与启动</a></li>
+<li><a class="toc-link" href="#本地开发">本地开发</a></li>
+<li><a class="toc-link" href="#检查">检查</a></li>
+<li><a class="toc-link" href="#授权与资源">授权与资源</a></li>
+<li><a class="toc-link" href="#部署与-ci">部署与 CI</a></li>
+<li><a class="toc-link" href="#验证范围">验证范围</a></li>
+<li><a class="toc-link" href="#资料来源">资料来源</a></li>
+<li><a class="toc-link" href="#联动">联动</a></li>
+</ul>
+</details>
+<article class="doc">
+<div class="doc-meta">
+<a class="meta-cat" href="../index.html#cat-toolchain">工具链</a>
+
+</div>
+<h1 id="使用-typescript-开发-databricks-apps">使用 TypeScript 开发 Databricks Apps<a href="#使用-typescript-开发-databricks-apps" class="anchor" aria-hidden="true" tabindex="-1">#</a></h1>
+<h2 id="强制要求">强制要求<a href="#强制要求" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>部署到 Databricks Apps 的 TypeScript 应用一律遵循平台原生工具链，即使与本指南的其他规范不同。应用的安装、构建与启动流程均由平台控制，Databricks CLI、SDK 和官方模板也全都围绕这套工具设计。</p>
+<p>本文只涵盖 TypeScript 应用。Apps 与 Jobs 的选择及权限见 <a href="databricks.html">Databricks</a>，Python 服务见 <a href="../libraries/python-api-stack.html">Python API 技术栈</a>。</p>
+<h2 id="工具链">工具链<a href="#工具链" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方面</th>
+<th>使用</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>脚手架</td>
+<td><code>databricks apps init</code></td>
+<td>生成当前官方的 AppKit 项目，包含 <code>app.yaml</code> 和 <code>databricks.yml</code></td>
+</tr>
+<tr>
+<td>框架</td>
+<td>AppKit：React、Vite 和 Express 服务端</td>
+<td>官方 SDK，负责认证和对平台资源的访问</td>
+</tr>
+<tr>
+<td>运行时</td>
+<td>Node.js 22</td>
+<td>平台只提供这一个 Node.js 版本</td>
+</tr>
+<tr>
+<td>包管理器</td>
+<td>pnpm</td>
+<td>模板的默认选择；平台安装时使用 <code>--frozen-lockfile</code></td>
+</tr>
+<tr>
+<td>Lint、格式化、类型</td>
+<td>模板自带的 oxlint、Prettier 和 <code>tsc -b</code></td>
+<td>模板已针对 AppKit 配置好，Databricks CLI 也会调用这些包脚本</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>模板自带的 Vitest</td>
+<td><code>databricks apps validate</code> 会运行 <code>test</code> 脚本</td>
+</tr>
+<tr>
+<td>工具版本</td>
+<td>mise</td>
+<td>在本地和 CI 中统一固定 Node.js 22、pnpm 和 Databricks CLI</td>
+</tr>
+</tbody>
+</table>
+</div><p>不要在这类项目中引入 Bun：</p>
+<ul>
+<li>平台和 Databricks CLI 只支持 npm 和 pnpm；CLI 会发出警告并忽略 <code>bun.lock</code>。</li>
+<li>若 <code>bun.lock</code> 与 <code>pnpm-lock.yaml</code> 并存，<code>bun.lock</code> 记录的依赖版本在实际部署中根本不会生效。</li>
+<li><code>bun lint</code> 实际只是调用模板的 <code>lint</code> 脚本，而校验流程本来就会执行 <code>tsc -b</code>，再跑 <code>bun check</code> 纯属重复。</li>
+</ul>
+<p>这里允许使用 Express，因为 AppKit 服务端正是基于 Express 构建的。若只是无界面的纯 API 服务、用不上 AppKit，则在 Node.js 22 上通过 <code>@hono/node-server</code> 运行 Hono，详见 <a href="../libraries/typescript-backend.html">TypeScript 后端</a>。</p>
+<h2 id="项目结构">项目结构<a href="#项目结构" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>保留 <code>databricks apps init</code> 生成的结构：</p>
+<div class="code-block" data-lang="text"><pre><code class="language-text">app.yaml               start command, environment, health check
+databricks.yml         app resource, permissions, deployment targets
+appkit.plugins.json    generated plugin manifest; commit it
+package.json
+pnpm-lock.yaml
+client/                React app
+server/                AppKit server
+config/queries/        SQL files, when the app runs queries
+</code></pre>
+</div><ul>
+<li><code>app.yaml</code>、<code>package.json</code> 和 lockfile 放在应用的根目录。平台读取不到部署目录之外的文件。</li>
+<li>与其他项目共处同一仓库时，应为该应用建立独立目录并维护专属的 <code>pnpm-lock.yaml</code>，不要纳入 Bun workspace。</li>
+<li><code>node_modules/</code>、<code>.env</code> 和构建产物写入 <code>.gitignore</code>。单个文件超过 10 MB 会导致部署失败。</li>
+</ul>
+<p>初始化生成的文件默认通不过模板自带的格式检查，因此脚手架生成后需先运行一次 <code>pnpm run format:fix</code>。同时用 <code>databricks aitools install</code> 安装官方的 Agent skill。</p>
+<h2 id="可复现的安装">可复现的安装<a href="#可复现的安装" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>只提交一份 lockfile。若 npm 与 pnpm 的 lockfile 同时存在，平台部署时会用 pnpm，而 CLI 在未声明 <code>packageManager</code> 时默认用 npm，导致校验与部署解析出不同的依赖版本。</li>
+<li>保留 <code>packageManager</code> 字段，并在 <code>mise.toml</code> 中固定同一个 pnpm 版本。</li>
+<li>在 <code>mise.toml</code> 中固定 Node.js 22，<code>@types/node</code> 也用 22。这里不跟随 Active LTS 版本线。</li>
+<li>每次改动依赖后运行 <code>pnpm install</code>。lockfile 与 <code>package.json</code> 不一致会导致构建失败。</li>
+<li>不要在 <code>app.yaml</code> 中设置 <code>NODE_ENV=production</code>，否则平台安装依赖时会跳过存放构建工具的 <code>devDependencies</code>；运行时的该变量由模板的 <code>start</code> 脚本负责设置。</li>
+<li>使用 npm 时，平台执行的是 <code>npm install</code>，不是 <code>npm ci</code>。只有现有的 npm 应用才继续使用 npm。</li>
+</ul>
+<p>AppKit 0.117.0 搭配 pnpm 11.0.8 存在已知问题：复用同一个 pnpm store 再次执行全新安装时，可能会漏掉 AppKit 内部打包的依赖，导致构建报 <code>ERR_MODULE_NOT_FOUND</code>。遇到此问题时，在 <code>pnpm-workspace.yaml</code> 中设置 <code>sideEffectsCache: false</code> 并作为 override 记录在案，待后续版本能正常安装后再移除。</p>
+<h2 id="构建与启动">构建与启动<a href="#构建与启动" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>每次部署时，平台先安装依赖，再运行 <code>build</code> 脚本，最后执行 <code>app.yaml</code> 中的命令：</p>
+<div class="code-block" data-lang="yaml"><pre><code class="language-yaml"><span class="hljs-attr">command:</span> [<span class="hljs-string">&quot;pnpm&quot;</span>, <span class="hljs-string">&quot;run&quot;</span>, <span class="hljs-string">&quot;start&quot;</span>]
+<span class="hljs-attr">health_check:</span>
+  <span class="hljs-attr">path:</span> <span class="hljs-string">/health</span>
+</code></pre>
+</div><ul>
+<li>必须设置 <code>command</code>。pnpm 应用没有默认命令；它的值必须写成列表，不能写 shell 字符串。</li>
+<li>保留健康检查配置；若不配置，进程启动满两秒平台就会直接判定部署成功。</li>
+<li>监听 <code>0.0.0.0</code> 和 <code>DATABRICKS_APP_PORT</code> 指定的端口。不要在应用内处理 TLS。</li>
+<li>收到 <code>SIGTERM</code> 后在 15 秒内退出。</li>
+<li>不要在本地文件系统持久化状态，每次重新部署都会清空本地磁盘；应使用 Lakebase、Unity Catalog volume 或表。</li>
+<li>日志写到 stdout 和 stderr。</li>
+<li>重负载计算交由 SQL warehouse、Lakeflow Jobs 和 Model Serving 处理。</li>
+</ul>
+<h2 id="本地开发">本地开发<a href="#本地开发" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>用 <code>databricks auth login</code> 登录（基于 OAuth），不要使用个人访问令牌。</li>
+<li>本地变量写在 <code>.env</code> 中，只提交 <code>.env.example</code>。</li>
+<li>运行 <code>pnpm run dev</code>。</li>
+<li>应用依赖平台注入的请求头时，使用 <code>databricks apps run-local</code>。</li>
+</ol>
+<p>本地运行时，应用使用的是开发者个人账号的权限，而非应用专属 service principal 的权限；权限配置必须在已部署的开发环境应用中验证。</p>
+<h2 id="检查">检查<a href="#检查" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Databricks CLI 按名称调用包脚本，因此 <code>package.json</code> 中要保留 <code>typegen</code>、<code>lint:ast-grep</code>、<code>typecheck</code>、<code>build</code> 和 <code>test</code>。由 mise 任务调用这些脚本：</p>
+<div class="code-block" data-lang="toml"><pre><code class="language-toml"><span class="hljs-section">[tasks.check]</span>
+<span class="hljs-attr">run</span> = [
+  <span class="hljs-string">&quot;pnpm run lint&quot;</span>,
+  <span class="hljs-string">&quot;pnpm run format&quot;</span>,
+  <span class="hljs-string">&quot;databricks apps validate&quot;</span>,
+]
+</code></pre>
+</div><ul>
+<li><code>databricks apps validate</code> 会依次运行类型生成、AST 检查、类型检查、构建和测试；尽管它的帮助信息中提到了 lint，但实际并不会执行 <code>lint</code> 和 <code>format</code> 脚本。</li>
+<li><code>databricks apps deploy</code> 执行同样的校验，但默认跳过测试。部署前先运行 <code>mise run check</code>。</li>
+<li>将生成的查询类型文件提交入库，以便在 SQL warehouse 不可用时构建仍能回退复用这些类型。</li>
+</ul>
+<h2 id="授权与资源">授权与资源<a href="#授权与资源" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>默认使用应用专属的 service principal。凭据由平台自动注入，AppKit 和 Databricks SDK 无需额外配置即可读取。</li>
+<li>只有返回结果必须受各用户自身权限约束时，才启用用户级授权。<code>user_api_scopes</code> 仅申请最少的 scope，且严禁将转发的 token 写入日志。</li>
+<li>所有资源都在 <code>databricks.yml</code> 中声明，并在 <code>app.yaml</code> 中通过 <code>valueFrom</code> 按名称引用。不要硬编码 ID。</li>
+<li>敏感凭据存放在 secret scope 中，通过 <code>valueFrom</code> 传入，绝不使用 <code>value</code>。</li>
+<li>给用户授予 <code>CAN USE</code>；<code>CAN MANAGE</code> 只留给维护者。</li>
+</ul>
+<h2 id="部署与-ci">部署与 CI<a href="#部署与-ci" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>用 Declarative Automation Bundles 在 <code>databricks.yml</code> 中描述应用及其部署目标。开发和生产使用不同的 workspace。</li>
+<li>开发期间，在项目目录中运行 <code>databricks apps deploy</code>。</li>
+<li>生产环境通过 <code>git_repository</code> 和 <code>git_source</code> 从 Git 部署，让每个版本都对应一个 commit。回滚时重新部署较早的 commit 或 tag。</li>
+<li>在 GitHub Actions 中，通过 workload identity federation（<code>DATABRICKS_AUTH_TYPE: github-oidc</code>）以 service principal 身份认证，不要存放静态敏感凭据。</li>
+<li>执行 <code>databricks bundle deploy</code> 后必须接着运行 <code>databricks bundle run &lt;app&gt;</code>，并轮询 <code>databricks apps get</code> 直至状态变为 <code>RUNNING</code>；只执行 deploy 命令可能让线上继续运行旧代码。</li>
+<li>部署前不需要测试或审批时，可以用平台的 Git 自动部署代替工作流。</li>
+</ul>
+<h2 id="验证范围">验证范围<a href="#验证范围" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>2026-12 已在本地基于 Databricks CLI 1.33.0、AppKit 0.117.0、Node.js 22 和 pnpm 11.0.8 实测验证了项目初始化、依赖安装、构建、校验及多 lockfile 下的 CLI 选择逻辑。由于未在真实 workspace 中执行部署，应用启动、授权与 CI 工作流部分仅依据官方文档整理；首次正式发布前，应先试部署一个应用跑通全流程。</p>
+<h2 id="资料来源">资料来源<a href="#资料来源" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>查阅日期为 2026-12-23：</p>
+<ul>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/dependencies">依赖管理</a>、<a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/system-env">运行环境</a>和<a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/deploy">部署</a></li>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/best-practices">最佳实践</a>、<a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/app-runtime">app.yaml</a> 和<a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth">授权</a></li>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/cicd-github-actions">使用 GitHub Actions 进行 CI/CD</a></li>
+<li><a href="https://developers.databricks.com/docs/apps/development">应用开发</a>和 <a href="https://developers.databricks.com/docs/appkit/v0">AppKit</a></li>
+<li><a href="https://github.com/databricks/appkit">AppKit 源码与模板</a>和 <a href="https://github.com/databricks/cli">Databricks CLI 源码</a></li>
+</ul>
+<h2 id="联动">联动<a href="#联动" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><a href="databricks.html">Databricks</a></li>
+<li><a href="typescript.html">TypeScript 工具链</a></li>
+<li><a href="../libraries/typescript-backend.html">TypeScript 后端</a></li>
+<li><a href="quality-gates.html">质量门禁</a></li>
+<li><a href="github-actions.html">GitHub Actions</a></li>
+</ul>
+
+</article>
+<section class="related-section" aria-label="关联指南">
+<h2>关联指南</h2>
+<div class="related-grid">
+<div class="related-group">
+<h3>本文引用的指南</h3>
+<ul class="related-list">
+<li><a class="related-link" href="databricks.html"><span class="related-cat">工具链</span><span class="related-title">Databricks</span></a></li>
+<li><a class="related-link" href="../libraries/python-api-stack.html"><span class="related-cat">库与框架</span><span class="related-title">Python API 技术栈</span></a></li>
+<li><a class="related-link" href="../libraries/typescript-backend.html"><span class="related-cat">库与框架</span><span class="related-title">TypeScript 后端技术栈</span></a></li>
+<li><a class="related-link" href="typescript.html"><span class="related-cat">工具链</span><span class="related-title">TypeScript 工具链</span></a></li>
+<li><a class="related-link" href="quality-gates.html"><span class="related-cat">工具链</span><span class="related-title">质量门禁</span></a></li>
+<li><a class="related-link" href="github-actions.html"><span class="related-cat">工具链</span><span class="related-title">GitHub Actions</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3>引用本文的指南</h3>
+<ul class="related-list">
+<li><a class="related-link" href="../practices/agent-protocol.html"><span class="related-cat">工程实践</span><span class="related-title">Agent 操作协议</span></a></li>
+<li><a class="related-link" href="bun-migration.html"><span class="related-cat">工具链</span><span class="related-title">迁移到 Bun</span></a></li>
+<li><a class="related-link" href="databricks.html"><span class="related-cat">工具链</span><span class="related-title">Databricks</span></a></li>
+<li><a class="related-link" href="typescript-checks.html"><span class="related-cat">工具链</span><span class="related-title">TypeScript 检查</span></a></li>
+<li><a class="related-link" href="typescript.html"><span class="related-cat">工具链</span><span class="related-title">TypeScript 工具链</span></a></li>
+<li><a class="related-link" href="../libraries/typescript-backend.html"><span class="related-cat">库与框架</span><span class="related-title">TypeScript 后端技术栈</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+<nav class="page-nav" aria-label="上一篇 / 下一篇">
+<a class="page-nav-prev" href="bun-migration.html"><span>上一篇 · 工具链</span><strong>迁移到 Bun</strong></a>
+<a class="page-nav-next" href="databricks.html"><span>下一篇 · 工具链</span><strong>Databricks</strong></a>
+</nav>
+</main>
+<aside class="page-toc" aria-label="本页目录">
+<div class="toc-inner">
+<h2><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg>本页目录</h2>
+<ul>
+<li><a class="toc-link" href="#强制要求">强制要求</a></li>
+<li><a class="toc-link" href="#工具链">工具链</a></li>
+<li><a class="toc-link" href="#项目结构">项目结构</a></li>
+<li><a class="toc-link" href="#可复现的安装">可复现的安装</a></li>
+<li><a class="toc-link" href="#构建与启动">构建与启动</a></li>
+<li><a class="toc-link" href="#本地开发">本地开发</a></li>
+<li><a class="toc-link" href="#检查">检查</a></li>
+<li><a class="toc-link" href="#授权与资源">授权与资源</a></li>
+<li><a class="toc-link" href="#部署与-ci">部署与 CI</a></li>
+<li><a class="toc-link" href="#验证范围">验证范围</a></li>
+<li><a class="toc-link" href="#资料来源">资料来源</a></li>
+<li><a class="toc-link" href="#联动">联动</a></li>
+</ul>
+</div>
+</aside>
+</div>
+</body>
+</html>

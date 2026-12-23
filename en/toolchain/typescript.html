@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf1c7">
+<title>TypeScript Toolchain · AI Coding Guidelines</title>
+<meta name="description" content="TypeScript and Python are the default languages for AI-assisted development because they have the strongest library and…">
+<link rel="canonical" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/typescript.html">
+<link rel="alternate" hreflang="en" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/typescript.html">
+<link rel="alternate" hreflang="zh" href="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/typescript.html">
+<link rel="alternate" hreflang="ja" href="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/typescript.html">
+<link rel="alternate" hreflang="x-default" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/typescript.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Coding Guidelines">
+<meta property="og:title" content="TypeScript Toolchain · AI Coding Guidelines">
+<meta property="og:description" content="TypeScript and Python are the default languages for AI-assisted development because they have the strongest library and…">
+<meta property="og:url" content="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/typescript.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cpath%20fill-rule%3D'evenodd'%20fill%3D'%233a8b8f'%20d%3D'M14%207h36v50L32%2044%2014%2057V7Zm10%2013h16v4H24v-4Zm0%2010h10v4H24v-4Z'%2F%3E%3C%2Fsvg%3E">
+<script src="../../site.js?v=769ad59e"></script>
+<link rel="stylesheet" href="../../style.css?v=769ad59e">
+</head>
+<body>
+<div class="page-scroll" aria-hidden="true" hidden><div class="page-scroll-thumb"></div></div>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle navigation"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />   <path d="M4 12h16" />   <path d="M4 19h16" /></svg></label>
+<a class="site-title" href="../index.html" aria-label="AI Coding Guidelines"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M7 3.5h18v25l-9-6.5-9 6.5v-25Zm5 6.5h8v2h-8v-2Zm0 5h5v2h-5v-2Z"/></svg><span class="site-title-text">AI Coding Guidelines</span></a>
+<div class="header-actions">
+<button class="toc-toggle" type="button" aria-label="On this page" title="On this page" aria-haspopup="dialog" aria-controls="mobile-toc" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg></button>
+<div class="lang-switch">
+<button class="lang-toggle" type="button" aria-label="Language" title="Language" aria-expanded="false" aria-controls="language-options"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><ellipse cx="12" cy="12" rx="4" ry="10" /></svg></button>
+<nav class="lang-nav" id="language-options" aria-label="Language"><a lang="en" hreflang="en" href="typescript.html" aria-current="true" class="current">English</a><a lang="zh" hreflang="zh" href="../../zh/toolchain/typescript.html">中文</a><a lang="ja" hreflang="ja" href="../../ja/toolchain/typescript.html">日本語</a></nav>
+</div>
+<button class="theme-toggle" type="button" data-mode="auto" aria-label="Theme: Follow system" title="Theme: Follow system" data-label-theme="Theme" data-label-auto="Follow system" data-label-light="Light" data-label-dark="Dark"><svg class="theme-icon theme-icon-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" />   <line x1="8" x2="16" y1="21" y2="21" />   <line x1="12" x2="12" y1="17" y2="21" /></svg><svg class="theme-icon theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />   <path d="M12 2v2" />   <path d="M12 20v2" />   <path d="m4.93 4.93 1.41 1.41" />   <path d="m17.66 17.66 1.41 1.41" />   <path d="M2 12h2" />   <path d="M20 12h2" />   <path d="m6.34 17.66-1.41 1.41" />   <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="theme-icon theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button>
+<a class="repo-link" href="https://github.com/fang2hou/ai-coding-guidelines" rel="noopener" aria-label="GitHub repository" title="GitHub repository"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />   <path d="M9 18c-4.51 2-5-2-7-2" /></svg></a>
+</div>
+</header>
+<dialog class="toc-dialog" id="mobile-toc" aria-labelledby="mobile-toc-title">
+<div class="toc-dialog-header"><h2 id="mobile-toc-title">On this page</h2><button class="toc-dismiss" type="button" aria-label="Close menu"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></button></div>
+<nav class="toc-dialog-links" aria-labelledby="mobile-toc-title"></nav>
+</dialog>
+<label class="nav-overlay" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout has-toc">
+<div class="sidebar-shell">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="Guideline index">
+<div class="side-top">
+<label class="side-close" for="nav-toggle" title="Close menu" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></label>
+<a class="side-home" href="../index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />   <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="side-label">Overview</span></a>
+<a class="side-home" href="../index.html#usage-heading"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" />   <path d="m4 17 6-6-6-6" /></svg><span class="side-label">Use in your project</span></a>
+<a class="side-home" href="../glossary.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />   <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg><span class="side-label">Glossary</span></a>
+</div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />   <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg><span class="side-label">Principles</span></h3><ul>
+<li><a href="../principles/core-principles.html"><span class="side-link-text">Core Engineering Principles</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3" />   <path d="M12 19H3" />   <path d="M14 3v4" />   <path d="M16 17v4" />   <path d="M21 12h-9" />   <path d="M21 19h-5" />   <path d="M21 5h-7" />   <path d="M8 10v4" />   <path d="M8 12H3" /></svg><span class="side-label">Practices</span></h3><ul>
+<li><a href="../practices/agent-protocol.html"><span class="side-link-text">Agent Operating Protocol</span></a></li>
+<li><a href="../practices/agents-file.html"><span class="side-link-text">Authoring AGENTS.md</span></a></li>
+<li><a href="../practices/architecture-governance.html"><span class="side-link-text">Architecture Governance</span></a></li>
+<li><a href="../practices/change-discipline.html"><span class="side-link-text">Change Discipline</span></a></li>
+<li><a href="../practices/coding-standards.html"><span class="side-link-text">Coding Standards</span></a></li>
+<li><a href="../practices/corner-radius.html"><span class="side-link-text">Corner Radius</span></a></li>
+<li><a href="../practices/dependencies.html"><span class="side-link-text">Dependency Discipline</span></a></li>
+<li><a href="../practices/language-policy.html"><span class="side-link-text">Language Policy</span></a></li>
+<li><a href="../practices/pipeline.html"><span class="side-link-text">Pipeline</span></a></li>
+<li><a href="../practices/project-documentation.html"><span class="side-link-text">Required Project Documentation</span></a></li>
+<li><a href="../practices/security.html"><span class="side-link-text">Security</span></a></li>
+<li><a href="../practices/testing.html"><span class="side-link-text">Testing Strategy</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><span class="side-label">Toolchain</span></h3><ul>
+<li><a href="bun-migration.html"><span class="side-link-text">Migrating to Bun</span></a></li>
+<li><a href="databricks-apps.html"><span class="side-link-text">Databricks Apps with TypeScript</span></a></li>
+<li><a href="databricks.html"><span class="side-link-text">Databricks</span></a></li>
+<li><a href="git.html"><span class="side-link-text">Git Workflow</span></a></li>
+<li><a href="github-actions.html"><span class="side-link-text">GitHub Actions</span></a></li>
+<li><a href="go.html"><span class="side-link-text">Go Toolchain</span></a></li>
+<li><a href="mise.html"><span class="side-link-text">mise</span></a></li>
+<li><a href="python.html"><span class="side-link-text">Python Toolchain</span></a></li>
+<li><a href="quality-gates.html"><span class="side-link-text">Quality Gates</span></a></li>
+<li><a href="rust.html"><span class="side-link-text">Rust Toolchain</span></a></li>
+<li><a href="typescript-checks.html"><span class="side-link-text">TypeScript Checks</span></a></li>
+<li><a href="typescript.html" aria-current="page"><span class="side-link-text">TypeScript Toolchain</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />   <rect x="14" y="2" width="8" height="8" rx="1" /></svg><span class="side-label">Libraries</span></h3><ul>
+<li><a href="../libraries/agentation.html"><span class="side-link-text">Agentation</span></a></li>
+<li><a href="../libraries/frontend-framework.html"><span class="side-link-text">Frontend Framework: Vite vs Next.js</span></a></li>
+<li><a href="../libraries/go-api-stack.html"><span class="side-link-text">Go API Stack</span></a></li>
+<li><a href="../libraries/python-api-stack.html"><span class="side-link-text">Python API Stack</span></a></li>
+<li><a href="../libraries/svelte.html"><span class="side-link-text">Svelte (Svelte 5 + SvelteKit)</span></a></li>
+<li><a href="../libraries/tailwindcss.html"><span class="side-link-text">Tailwind CSS</span></a></li>
+<li><a href="../libraries/typescript-backend.html"><span class="side-link-text">TypeScript Backend</span></a></li>
+<li><a href="../libraries/vercel-ai-sdk.html"><span class="side-link-text">Vercel AI SDK</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M3 9h18" />   <path d="M9 21V9" /></svg><span class="side-label">Platforms</span></h3><ul>
+<li><a href="../platforms/liquid-glass-api.html"><span class="side-link-text">Liquid Glass API reference</span></a></li>
+<li><a href="../platforms/liquid-glass-design.html"><span class="side-link-text">Liquid Glass design (Apple platforms)</span></a></li>
+<li><a href="../platforms/liquid-glass-patterns.html"><span class="side-link-text">Liquid Glass implementation patterns</span></a></li>
+</ul></div>
+</nav>
+</aside>
+<div class="sidebar-fade sidebar-fade-top" aria-hidden="true"></div>
+<div class="sidebar-fade sidebar-fade-bottom" aria-hidden="true"></div>
+</div>
+<main class="main" id="main">
+<details class="page-toc-inline">
+<summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg><span>On this page</span><svg class="icon toc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<ul>
+<li><a class="toc-link" href="#mandate">Mandate</a></li>
+<li><a class="toc-link" href="#version-policy">Version Policy</a></li>
+<li><a class="toc-link" href="#bun">Bun</a></li>
+<li><a class="toc-link" href="#project-setup">Project Setup</a></li>
+<li><a class="toc-link" href="#tsconfig-baseline">tsconfig Baseline</a></li>
+<li><a class="toc-link" href="#dependencies">Dependencies</a></li>
+<li><a class="toc-link" href="#monorepos">Monorepos</a></li>
+<li><a class="toc-link" href="#production-images">Production Images</a></li>
+<li><a class="toc-link" href="#language-usage-rules">Language Usage Rules</a></li>
+<li><a class="toc-link" href="#project-conventions">Project Conventions</a></li>
+<li><a class="toc-link" href="#works-with">Works with</a></li>
+</ul>
+</details>
+<article class="doc">
+<div class="doc-meta">
+<a class="meta-cat" href="../index.html#cat-toolchain">Toolchain</a>
+
+</div>
+<h1 id="typescript-toolchain">TypeScript Toolchain<a href="#typescript-toolchain" class="anchor" aria-hidden="true" tabindex="-1">#</a></h1>
+<h2 id="mandate">Mandate<a href="#mandate" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>TypeScript and Python are the default languages for AI-assisted development because they have the strongest library and agent ecosystem support.</p>
+<p>Language priority:</p>
+<ul>
+<li>Default to TypeScript for product and full-stack development.</li>
+<li>Use Python for the cases listed in <a href="python.html">Python Toolchain</a>.</li>
+<li>Reserve Go and Rust for performance-critical or systems work; both require a clear reason, user approval, and a project ADR. See <a href="go.html">Go</a> and <a href="rust.html">Rust</a>.</li>
+</ul>
+<p>For framework selection, see <a href="../libraries/frontend-framework.html">Frontend Framework: Vite vs Next.js</a>.</p>
+<h2 id="version-policy">Version Policy<a href="#version-policy" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Use the latest stable Bun (1.5.0 as of 2026-12). Check it with <code>mise latest bun</code> and pin the exact version in <code>mise.toml</code>.</li>
+<li>The Bun version appears in up to three places (<code>mise.toml</code>, <code>@types/bun</code>, and the container image tag); update them together.</li>
+<li><code>bun check</code> always uses Bun's bundled TypeScript version (7.1 in Bun 1.5), regardless of any installed <code>typescript</code> package.</li>
+<li>Where Node.js is still used, pin the Active LTS line through mise: as of 2026-12, Node.js 26 (EOL 2029-04), while Node.js 24 is in maintenance (EOL 2028-04). Never target the Current line.</li>
+</ul>
+<p>Bun is a deliberate exception to the preference for tools that models already know well (<a href="../principles/core-principles.html">Core Engineering Principles</a>). Because <code>bun lint</code>, <code>bun fmt</code>, and <code>bun check</code> are recent additions, check <code>bun &lt;command&gt; --help</code> or the official docs instead of relying on memory.</p>
+<h2 id="bun">Bun<a href="#bun" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Use Bun as the default runtime, package manager, linter, formatter, and type checker for new JavaScript and TypeScript projects, especially fast-moving ones. Use mise to pin the Bun version and run repository commands.</p>
+<p>When external documentation gives npm, yarn, or pnpm commands, adapt them to Bun rather than introducing another package manager.</p>
+<h3 id="when-bun-is-not-enough">When Bun is not enough<a href="#when-bun-is-not-enough" class="anchor" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Pair Bun with dedicated tools, or use another toolchain, in these cases:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publishing <code>.d.ts</code> files</td>
+<td><code>bun check</code> only type-checks; keep <code>tsc</code> to emit declarations</td>
+</tr>
+<tr>
+<td>Type checking <code>.vue</code>, <code>.svelte</code>, or <code>.astro</code> files</td>
+<td>Keep the framework's own checker; <code>bun check</code> requires content mappers and <code>--runExternalCode</code> for them</td>
+</tr>
+<tr>
+<td>Web apps that rely on a bundler's dev server or plugins</td>
+<td>Keep the bundler and run it with <code>bun --bun &lt;tool&gt;</code> (verified with Vite 8)</td>
+</tr>
+<tr>
+<td>Yarn Plug'n'Play</td>
+<td>Not supported by <code>bun check</code></td>
+</tr>
+<tr>
+<td>Apps deployed to Databricks</td>
+<td>Do not use Bun; follow <a href="databricks-apps.html">Databricks Apps with TypeScript</a></td>
+</tr>
+<tr>
+<td>Tool versions, commit message checks, secret scans, hooks</td>
+<td>Keep mise, Cocogitto, gitleaks, and prek</td>
+</tr>
+</tbody>
+</table>
+</div><p>The setup in this document was verified with Bun 1.5.0 on macOS arm64 and in a Linux arm64 container (2026-12). Windows, Linux x64, private registries, publishing to npm, hosted CI, <code>bun compile</code>, and repositories with more than a few hundred source files were not tested; test those paths in your project before relying on them.</p>
+<h3 id="existing-pnpm-projects">Existing pnpm projects<a href="#existing-pnpm-projects" class="anchor" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Projects already using pnpm, oxlint, oxfmt, or <code>tsc</code> keep their existing conventions until migrated; this is not a violation.</p>
+<ul>
+<li>Unless the user signals interest in Bun, keep using the project's current tools and do not start a migration.</li>
+<li>If the user signals interest in Bun (for example, by invoking a related skill or mentioning Bun in a prompt), ask for confirmation before migrating.</li>
+<li>Once confirmed, follow <a href="bun-migration.html">Migrating to Bun</a>.</li>
+</ul>
+<h3 id="rejected-alternatives">Rejected Alternatives<a href="#rejected-alternatives" class="anchor" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Do not use these package managers in new projects:</p>
+<ul>
+<li>npm</li>
+<li>yarn</li>
+<li>pnpm</li>
+</ul>
+<h2 id="project-setup">Project Setup<a href="#project-setup" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A single-package project needs the files below plus the <code>bunfig.toml</code> settings in <a href="typescript-checks.html">TypeScript Checks</a>.</p>
+<p><code>package.json</code>:</p>
+<div class="code-block" data-lang="json"><pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;acme-tool&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;private&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;module&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;devDependencies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;@types/bun&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.5.0&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div><p><code>tsconfig.json</code>:</p>
+<div class="code-block" data-lang="json"><pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;compilerOptions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;lib&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;ESNext&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;types&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;bun&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;module&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Preserve&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;noUncheckedIndexedAccess&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;verbatimModuleSyntax&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;allowImportingTsExtensions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;noEmit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;skipLibCheck&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;include&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;src&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div><p><code>mise.toml</code>:</p>
+<div class="code-block" data-lang="toml"><pre><code class="language-toml"><span class="hljs-section">[tools]</span>
+<span class="hljs-attr">bun</span> = <span class="hljs-string">&quot;1.5.0&quot;</span>
+
+<span class="hljs-section">[tasks]</span>
+<span class="hljs-attr">lint</span> = <span class="hljs-string">&quot;bun lint&quot;</span>
+<span class="hljs-attr">format</span> = <span class="hljs-string">&quot;bun fmt --check&quot;</span>
+<span class="hljs-attr">typecheck</span> = <span class="hljs-string">&quot;bun check&quot;</span>
+<span class="hljs-attr">fix</span> = [<span class="hljs-string">&quot;bun lint --fix&quot;</span>, <span class="hljs-string">&quot;bun fmt&quot;</span>]
+
+<span class="hljs-section">[tasks.check]</span>
+<span class="hljs-attr">depends</span> = [<span class="hljs-string">&quot;lint&quot;</span>, <span class="hljs-string">&quot;format&quot;</span>, <span class="hljs-string">&quot;typecheck&quot;</span>]
+
+<span class="hljs-section">[tasks.test]</span>
+<span class="hljs-attr">depends</span> = [<span class="hljs-string">&quot;check&quot;</span>]
+<span class="hljs-attr">run</span> = <span class="hljs-string">&quot;bun test&quot;</span>
+</code></pre>
+</div><h2 id="tsconfig-baseline">tsconfig Baseline<a href="#tsconfig-baseline" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Keep <code>noUncheckedIndexedAccess</code>: indexed access yields <code>T | undefined</code>, so callers must handle <code>undefined</code>.</li>
+<li>Keep <code>verbatimModuleSyntax</code>: type-only imports must use <code>import type</code>, preventing accidental runtime imports.</li>
+<li>Keep <code>noEmit</code> alongside <code>allowImportingTsExtensions</code>. <code>bun check</code> passes without it, but stock TypeScript (and the editor) reports TS5096.</li>
+<li>Set <code>types: [&quot;bun&quot;]</code> only for code that runs on Bun, so <code>process</code>, <code>Buffer</code>, and <code>node:*</code> remain type errors everywhere else.</li>
+<li>Explicitly set <code>lib</code> in non-browser code, because TypeScript includes DOM types by default.</li>
+<li>Omit <code>strict</code>: TypeScript enables it by default since version 6. Never disable <code>strict</code> or any individual strictness flag without an ADR-level reason.</li>
+<li>ESM only: keep <code>&quot;type&quot;: &quot;module&quot;</code> in every <code>package.json</code>, including each workspace package. Without it, checks still pass, but production builds can resolve CommonJS default exports differently.</li>
+<li>Libraries published for Node.js consumers must use <code>&quot;module&quot;: &quot;NodeNext&quot;</code> and emit declarations with <code>tsc</code>.</li>
+</ul>
+<h2 id="dependencies">Dependencies<a href="#dependencies" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Commit <code>bun.lock</code>, and install with <code>bun install --frozen-lockfile</code> in CI and container images.</li>
+<li>Set <code>minimumReleaseAge</code> in <code>bunfig.toml</code> (off by default) to block newly published package versions.</li>
+<li>Use <code>bun add</code> and <code>bun remove</code>; never edit <code>bun.lock</code> by hand.</li>
+<li>In a workspace, move a dependency version to the root <code>catalog</code> once two or more packages share it, and reference it with <code>catalog:</code>. Keep single-package dependencies pinned in that package.</li>
+<li>Refer to internal packages as <code>workspace:*</code> and keep them <code>&quot;private&quot;: true</code>.</li>
+</ul>
+<h2 id="monorepos">Monorepos<a href="#monorepos" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Place shared libraries in <code>packages/&lt;name&gt;/</code> and runnable apps or services in <code>apps/&lt;name&gt;/</code>. Declare workspaces and the version catalog in the root <code>package.json</code>:</p>
+<div class="code-block" data-lang="json"><pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;acme&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;private&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;module&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;workspaces&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;packages&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;apps/*&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;packages/*&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;catalog&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;zod&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4.6.7&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;devDependencies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;@types/bun&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.5.0&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div><p>Write one <code>tsconfig</code> per runtime environment, not per package, and keep them all at the root:</p>
+<div class="code-block" data-lang="json"><pre><code class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;compilerOptions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;module&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Preserve&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;noUncheckedIndexedAccess&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;verbatimModuleSyntax&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;allowImportingTsExtensions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;noEmit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;skipLibCheck&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;files&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;references&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tsconfig.core.json&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tsconfig.bun.json&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tsconfig.web.json&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Covers</th>
+<th>Environment options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tsconfig.core.json</code></td>
+<td>Runtime-agnostic code</td>
+<td><code>&quot;lib&quot;: [&quot;ESNext&quot;, &quot;WebWorker&quot;]</code></td>
+</tr>
+<tr>
+<td><code>tsconfig.bun.json</code></td>
+<td>Code that runs on Bun</td>
+<td><code>&quot;lib&quot;: [&quot;ESNext&quot;]</code>, <code>&quot;types&quot;: [&quot;bun&quot;]</code></td>
+</tr>
+<tr>
+<td><code>tsconfig.web.json</code></td>
+<td>Code that runs in a browser</td>
+<td>Default <code>lib</code>; <code>jsx</code> when needed</td>
+</tr>
+</tbody>
+</table>
+</div><p>Each file extends <code>tsconfig.json</code> and defines its own <code>include</code>. Omit configs for environments the repository does not use; if everything runs on Bun, use the single-package <code>tsconfig.json</code>.</p>
+<ul>
+<li>Keep <code>&quot;files&quot;: []</code> in the root <code>tsconfig.json</code>. If the root config matches files directly, plain <code>bun check</code> checks only those files and silently skips referenced projects.</li>
+<li>Expose source directly with <code>&quot;exports&quot;: { &quot;./*&quot;: &quot;./src/*.ts&quot; }</code> so internal packages need no build step.</li>
+<li>Do not override the install <code>linker</code> in new workspaces. Bun defaults to isolated installs for workspaces, preventing packages from importing undeclared dependencies.</li>
+<li>Keep tool-specific ambient types (such as <code>/// &lt;reference types=&quot;vite/client&quot; /&gt;</code>) inside the package that uses that tool.</li>
+</ul>
+<h2 id="production-images">Production Images<a href="#production-images" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Install only what the app needs: <code>bun install --frozen-lockfile --production --filter ./apps/&lt;name&gt;</code>.</li>
+<li>Use the <code>oven/bun</code> image with the same version as <code>mise.toml</code>, run as the <code>bun</code> user, and set <code>NODE_ENV=production</code>.</li>
+</ul>
+<h2 id="language-usage-rules">Language Usage Rules<a href="#language-usage-rules" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Prefer <code>unknown</code> over <code>any</code> when a value's type is not yet known, and narrow it before use. Reserve <code>any</code> for genuinely dynamic interop, with a comment justifying it.</li>
+<li>Do not use the non-null assertion operator (<code>!</code>) without a comment explaining why the value cannot be null or undefined at that point.</li>
+<li>Declare explicit return types on exported functions.</li>
+<li>Model state with discriminated unions instead of groups of booleans.</li>
+<li>Validate configuration objects with <code>satisfies</code>: errors surface at the definition while literal types are preserved.</li>
+<li>Apply <code>as const</code> to literal tables so element types stay narrow.</li>
+<li>Use union types or <code>const</code> objects instead of <code>enum</code>.</li>
+<li>Do not leave promises floating: <code>await</code> them, or discard deliberately with <code>void</code> plus a comment stating why the result is ignored.</li>
+<li>Throw <code>Error</code> subclasses; never throw strings or plain objects.</li>
+</ul>
+<h2 id="project-conventions">Project Conventions<a href="#project-conventions" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Keep application source under <code>src/</code> and expose entry points through <code>package.json</code>.</li>
+<li>Name files in kebab-case (<code>user-profile-card.tsx</code>), values in camelCase, and types, components, and classes in PascalCase.</li>
+<li>Avoid barrel files (an <code>index.ts</code> re-exporting a whole directory); import directly from the defining module. Barrels hurt tree-shaking and invite import cycles.</li>
+</ul>
+<h2 id="works-with">Works with<a href="#works-with" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><a href="../libraries/frontend-framework.html">Frontend Framework: Vite vs Next.js</a></li>
+<li><a href="../libraries/typescript-backend.html">TypeScript Backend</a></li>
+<li><a href="typescript-checks.html">TypeScript Checks</a></li>
+<li><a href="bun-migration.html">Migrating to Bun</a></li>
+<li><a href="quality-gates.html">Quality Gates</a></li>
+<li><a href="../practices/testing.html">Testing Strategy</a></li>
+<li><a href="../practices/coding-standards.html">Coding Standards</a></li>
+</ul>
+
+</article>
+<section class="related-section" aria-label="Related guidelines">
+<h2>Related guidelines</h2>
+<div class="related-grid">
+<div class="related-group">
+<h3>Referenced in this document</h3>
+<ul class="related-list">
+<li><a class="related-link" href="python.html"><span class="related-cat">Toolchain</span><span class="related-title">Python Toolchain</span></a></li>
+<li><a class="related-link" href="go.html"><span class="related-cat">Toolchain</span><span class="related-title">Go Toolchain</span></a></li>
+<li><a class="related-link" href="rust.html"><span class="related-cat">Toolchain</span><span class="related-title">Rust Toolchain</span></a></li>
+<li><a class="related-link" href="../libraries/frontend-framework.html"><span class="related-cat">Libraries</span><span class="related-title">Frontend Framework: Vite vs Next.js</span></a></li>
+<li><a class="related-link" href="../principles/core-principles.html"><span class="related-cat">Principles</span><span class="related-title">Core Engineering Principles</span></a></li>
+<li><a class="related-link" href="databricks-apps.html"><span class="related-cat">Toolchain</span><span class="related-title">Databricks Apps with TypeScript</span></a></li>
+<li><a class="related-link" href="bun-migration.html"><span class="related-cat">Toolchain</span><span class="related-title">Migrating to Bun</span></a></li>
+<li><a class="related-link" href="typescript-checks.html"><span class="related-cat">Toolchain</span><span class="related-title">TypeScript Checks</span></a></li>
+<li><a class="related-link" href="../libraries/typescript-backend.html"><span class="related-cat">Libraries</span><span class="related-title">TypeScript Backend</span></a></li>
+<li><a class="related-link" href="quality-gates.html"><span class="related-cat">Toolchain</span><span class="related-title">Quality Gates</span></a></li>
+<li><a class="related-link" href="../practices/testing.html"><span class="related-cat">Practices</span><span class="related-title">Testing Strategy</span></a></li>
+<li><a class="related-link" href="../practices/coding-standards.html"><span class="related-cat">Practices</span><span class="related-title">Coding Standards</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3>Documents that reference this</h3>
+<ul class="related-list">
+<li><a class="related-link" href="../principles/core-principles.html"><span class="related-cat">Principles</span><span class="related-title">Core Engineering Principles</span></a></li>
+<li><a class="related-link" href="../practices/agent-protocol.html"><span class="related-cat">Practices</span><span class="related-title">Agent Operating Protocol</span></a></li>
+<li><a class="related-link" href="../practices/dependencies.html"><span class="related-cat">Practices</span><span class="related-title">Dependency Discipline</span></a></li>
+<li><a class="related-link" href="bun-migration.html"><span class="related-cat">Toolchain</span><span class="related-title">Migrating to Bun</span></a></li>
+<li><a class="related-link" href="databricks-apps.html"><span class="related-cat">Toolchain</span><span class="related-title">Databricks Apps with TypeScript</span></a></li>
+<li><a class="related-link" href="python.html"><span class="related-cat">Toolchain</span><span class="related-title">Python Toolchain</span></a></li>
+<li><a class="related-link" href="typescript-checks.html"><span class="related-cat">Toolchain</span><span class="related-title">TypeScript Checks</span></a></li>
+<li><a class="related-link" href="../libraries/frontend-framework.html"><span class="related-cat">Libraries</span><span class="related-title">Frontend Framework: Vite vs Next.js</span></a></li>
+<li><a class="related-link" href="../libraries/typescript-backend.html"><span class="related-cat">Libraries</span><span class="related-title">TypeScript Backend</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+<nav class="page-nav" aria-label="Previous / Next">
+<a class="page-nav-prev" href="typescript-checks.html"><span>Previous · Toolchain</span><strong>TypeScript Checks</strong></a>
+<a class="page-nav-next" href="../libraries/agentation.html"><span>Next · Libraries</span><strong>Agentation</strong></a>
+</nav>
+</main>
+<aside class="page-toc" aria-label="On this page">
+<div class="toc-inner">
+<h2><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg>On this page</h2>
+<ul>
+<li><a class="toc-link" href="#mandate">Mandate</a></li>
+<li><a class="toc-link" href="#version-policy">Version Policy</a></li>
+<li><a class="toc-link" href="#bun">Bun</a></li>
+<li><a class="toc-link" href="#project-setup">Project Setup</a></li>
+<li><a class="toc-link" href="#tsconfig-baseline">tsconfig Baseline</a></li>
+<li><a class="toc-link" href="#dependencies">Dependencies</a></li>
+<li><a class="toc-link" href="#monorepos">Monorepos</a></li>
+<li><a class="toc-link" href="#production-images">Production Images</a></li>
+<li><a class="toc-link" href="#language-usage-rules">Language Usage Rules</a></li>
+<li><a class="toc-link" href="#project-conventions">Project Conventions</a></li>
+<li><a class="toc-link" href="#works-with">Works with</a></li>
+</ul>
+</div>
+</aside>
+</div>
+</body>
+</html>

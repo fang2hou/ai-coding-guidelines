@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf1c7">
+<title>TypeScript による Databricks Apps 開発 · AI コーディングガイドライン</title>
+<meta name="description" content="Databricks Apps にデプロイする TypeScript アプリは、本ガイドラインの他の規約と異なる点があっても、プラットフォーム標準のツールチェーンに従う。依存関係のインストール、ビルド、起動の手順はプラットフォーム側で規定…">
+<link rel="canonical" href="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/databricks-apps.html">
+<link rel="alternate" hreflang="en" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/databricks-apps.html">
+<link rel="alternate" hreflang="zh" href="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/databricks-apps.html">
+<link rel="alternate" hreflang="ja" href="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/databricks-apps.html">
+<link rel="alternate" hreflang="x-default" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/databricks-apps.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI コーディングガイドライン">
+<meta property="og:title" content="TypeScript による Databricks Apps 開発 · AI コーディングガイドライン">
+<meta property="og:description" content="Databricks Apps にデプロイする TypeScript アプリは、本ガイドラインの他の規約と異なる点があっても、プラットフォーム標準のツールチェーンに従う。依存関係のインストール、ビルド、起動の手順はプラットフォーム側で規定…">
+<meta property="og:url" content="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/databricks-apps.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cpath%20fill-rule%3D'evenodd'%20fill%3D'%233a8b8f'%20d%3D'M14%207h36v50L32%2044%2014%2057V7Zm10%2013h16v4H24v-4Zm0%2010h10v4H24v-4Z'%2F%3E%3C%2Fsvg%3E">
+<script src="../../site.js?v=769ad59e"></script>
+<link rel="stylesheet" href="../../style.css?v=769ad59e">
+</head>
+<body>
+<div class="page-scroll" aria-hidden="true" hidden><div class="page-scroll-thumb"></div></div>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="ナビゲーションを開閉">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+<label class="nav-toggle-label" for="nav-toggle" aria-label="ナビゲーションを開閉"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />   <path d="M4 12h16" />   <path d="M4 19h16" /></svg></label>
+<a class="site-title" href="../index.html" aria-label="AI コーディングガイドライン"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M7 3.5h18v25l-9-6.5-9 6.5v-25Zm5 6.5h8v2h-8v-2Zm0 5h5v2h-5v-2Z"/></svg><span class="site-title-text">AI コーディングガイドライン</span></a>
+<div class="header-actions">
+<button class="toc-toggle" type="button" aria-label="このページの目次" title="このページの目次" aria-haspopup="dialog" aria-controls="mobile-toc" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg></button>
+<div class="lang-switch">
+<button class="lang-toggle" type="button" aria-label="言語" title="言語" aria-expanded="false" aria-controls="language-options"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><ellipse cx="12" cy="12" rx="4" ry="10" /></svg></button>
+<nav class="lang-nav" id="language-options" aria-label="言語"><a lang="en" hreflang="en" href="../../en/toolchain/databricks-apps.html">English</a><a lang="zh" hreflang="zh" href="../../zh/toolchain/databricks-apps.html">中文</a><a lang="ja" hreflang="ja" href="databricks-apps.html" aria-current="true" class="current">日本語</a></nav>
+</div>
+<button class="theme-toggle" type="button" data-mode="auto" aria-label="テーマ: システムに合わせる" title="テーマ: システムに合わせる" data-label-theme="テーマ" data-label-auto="システムに合わせる" data-label-light="ライト" data-label-dark="ダーク"><svg class="theme-icon theme-icon-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" />   <line x1="8" x2="16" y1="21" y2="21" />   <line x1="12" x2="12" y1="17" y2="21" /></svg><svg class="theme-icon theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />   <path d="M12 2v2" />   <path d="M12 20v2" />   <path d="m4.93 4.93 1.41 1.41" />   <path d="m17.66 17.66 1.41 1.41" />   <path d="M2 12h2" />   <path d="M20 12h2" />   <path d="m6.34 17.66-1.41 1.41" />   <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="theme-icon theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button>
+<a class="repo-link" href="https://github.com/fang2hou/ai-coding-guidelines" rel="noopener" aria-label="GitHub リポジトリ" title="GitHub リポジトリ"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />   <path d="M9 18c-4.51 2-5-2-7-2" /></svg></a>
+</div>
+</header>
+<dialog class="toc-dialog" id="mobile-toc" aria-labelledby="mobile-toc-title">
+<div class="toc-dialog-header"><h2 id="mobile-toc-title">このページの目次</h2><button class="toc-dismiss" type="button" aria-label="メニューを閉じる"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></button></div>
+<nav class="toc-dialog-links" aria-labelledby="mobile-toc-title"></nav>
+</dialog>
+<label class="nav-overlay" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout has-toc">
+<div class="sidebar-shell">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="ガイドライン一覧">
+<div class="side-top">
+<label class="side-close" for="nav-toggle" title="メニューを閉じる" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></label>
+<a class="side-home" href="../index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />   <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="side-label">概要</span></a>
+<a class="side-home" href="../index.html#usage-heading"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" />   <path d="m4 17 6-6-6-6" /></svg><span class="side-label">プロジェクトで使う</span></a>
+<a class="side-home" href="../glossary.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />   <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg><span class="side-label">用語集</span></a>
+</div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />   <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg><span class="side-label">原則</span></h3><ul>
+<li><a href="../principles/core-principles.html"><span class="side-link-text">中核となるエンジニアリング原則</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3" />   <path d="M12 19H3" />   <path d="M14 3v4" />   <path d="M16 17v4" />   <path d="M21 12h-9" />   <path d="M21 19h-5" />   <path d="M21 5h-7" />   <path d="M8 10v4" />   <path d="M8 12H3" /></svg><span class="side-label">プラクティス</span></h3><ul>
+<li><a href="../practices/agent-protocol.html"><span class="side-link-text">エージェント運用プロトコル</span></a></li>
+<li><a href="../practices/agents-file.html"><span class="side-link-text">AGENTS.md の執筆</span></a></li>
+<li><a href="../practices/architecture-governance.html"><span class="side-link-text">アーキテクチャガバナンス</span></a></li>
+<li><a href="../practices/change-discipline.html"><span class="side-link-text">変更の規律</span></a></li>
+<li><a href="../practices/coding-standards.html"><span class="side-link-text">コーディング規約</span></a></li>
+<li><a href="../practices/corner-radius.html"><span class="side-link-text">角丸</span></a></li>
+<li><a href="../practices/dependencies.html"><span class="side-link-text">依存関係の管理方針</span></a></li>
+<li><a href="../practices/language-policy.html"><span class="side-link-text">言語ポリシー</span></a></li>
+<li><a href="../practices/pipeline.html"><span class="side-link-text">パイプライン</span></a></li>
+<li><a href="../practices/project-documentation.html"><span class="side-link-text">必須のプロジェクトドキュメント</span></a></li>
+<li><a href="../practices/security.html"><span class="side-link-text">セキュリティ</span></a></li>
+<li><a href="../practices/testing.html"><span class="side-link-text">テスト戦略</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><span class="side-label">ツールチェーン</span></h3><ul>
+<li><a href="bun-migration.html"><span class="side-link-text">Bun への移行</span></a></li>
+<li><a href="databricks-apps.html" aria-current="page"><span class="side-link-text">TypeScript による Databricks Apps 開発</span></a></li>
+<li><a href="databricks.html"><span class="side-link-text">Databricks</span></a></li>
+<li><a href="git.html"><span class="side-link-text">Git ワークフロー</span></a></li>
+<li><a href="github-actions.html"><span class="side-link-text">GitHub Actions</span></a></li>
+<li><a href="go.html"><span class="side-link-text">Go ツールチェーン</span></a></li>
+<li><a href="mise.html"><span class="side-link-text">mise</span></a></li>
+<li><a href="python.html"><span class="side-link-text">Python ツールチェーン</span></a></li>
+<li><a href="quality-gates.html"><span class="side-link-text">品質ゲート</span></a></li>
+<li><a href="rust.html"><span class="side-link-text">Rust ツールチェーン</span></a></li>
+<li><a href="typescript-checks.html"><span class="side-link-text">TypeScript のチェック</span></a></li>
+<li><a href="typescript.html"><span class="side-link-text">TypeScript ツールチェーン</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />   <rect x="14" y="2" width="8" height="8" rx="1" /></svg><span class="side-label">ライブラリ</span></h3><ul>
+<li><a href="../libraries/agentation.html"><span class="side-link-text">Agentation</span></a></li>
+<li><a href="../libraries/frontend-framework.html"><span class="side-link-text">フロントエンドフレームワーク：Vite vs Next.js</span></a></li>
+<li><a href="../libraries/go-api-stack.html"><span class="side-link-text">Go API スタック</span></a></li>
+<li><a href="../libraries/python-api-stack.html"><span class="side-link-text">Python API スタック</span></a></li>
+<li><a href="../libraries/svelte.html"><span class="side-link-text">Svelte（Svelte 5 + SvelteKit）</span></a></li>
+<li><a href="../libraries/tailwindcss.html"><span class="side-link-text">Tailwind CSS</span></a></li>
+<li><a href="../libraries/typescript-backend.html"><span class="side-link-text">TypeScript バックエンド</span></a></li>
+<li><a href="../libraries/vercel-ai-sdk.html"><span class="side-link-text">Vercel AI SDK</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M3 9h18" />   <path d="M9 21V9" /></svg><span class="side-label">プラットフォーム</span></h3><ul>
+<li><a href="../platforms/liquid-glass-api.html"><span class="side-link-text">Liquid Glass API リファレンス</span></a></li>
+<li><a href="../platforms/liquid-glass-design.html"><span class="side-link-text">Liquid Glass の設計（Apple プラットフォーム）</span></a></li>
+<li><a href="../platforms/liquid-glass-patterns.html"><span class="side-link-text">Liquid Glass 実装パターン</span></a></li>
+</ul></div>
+</nav>
+</aside>
+<div class="sidebar-fade sidebar-fade-top" aria-hidden="true"></div>
+<div class="sidebar-fade sidebar-fade-bottom" aria-hidden="true"></div>
+</div>
+<main class="main" id="main">
+<details class="page-toc-inline">
+<summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg><span>このページの目次</span><svg class="icon toc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<ul>
+<li><a class="toc-link" href="#適用義務">適用義務</a></li>
+<li><a class="toc-link" href="#ツールチェーン">ツールチェーン</a></li>
+<li><a class="toc-link" href="#プロジェクト構成">プロジェクト構成</a></li>
+<li><a class="toc-link" href="#再現可能なインストール">再現可能なインストール</a></li>
+<li><a class="toc-link" href="#ビルドと起動">ビルドと起動</a></li>
+<li><a class="toc-link" href="#ローカル開発">ローカル開発</a></li>
+<li><a class="toc-link" href="#チェック">チェック</a></li>
+<li><a class="toc-link" href="#認可とリソース">認可とリソース</a></li>
+<li><a class="toc-link" href="#デプロイと-ci">デプロイと CI</a></li>
+<li><a class="toc-link" href="#検証した範囲">検証した範囲</a></li>
+<li><a class="toc-link" href="#参照元">参照元</a></li>
+<li><a class="toc-link" href="#連携">連携</a></li>
+</ul>
+</details>
+<article class="doc">
+<div class="doc-meta">
+<a class="meta-cat" href="../index.html#cat-toolchain">ツールチェーン</a>
+
+</div>
+<h1 id="typescript-による-databricks-apps-開発">TypeScript による Databricks Apps 開発<a href="#typescript-による-databricks-apps-開発" class="anchor" aria-hidden="true" tabindex="-1">#</a></h1>
+<h2 id="適用義務">適用義務<a href="#適用義務" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Databricks Apps にデプロイする TypeScript アプリは、本ガイドラインの他の規約と異なる点があっても、プラットフォーム標準のツールチェーンに従う。依存関係のインストール、ビルド、起動の手順はプラットフォーム側で規定されており、Databricks CLI、SDK、公式テンプレートもすべてその構成を前提としている。</p>
+<p>この文書の対象は TypeScript アプリだけである。Apps と Jobs の使い分けと権限は <a href="databricks.html">Databricks</a>、Python サービスは <a href="../libraries/python-api-stack.html">Python API スタック</a>を参照。</p>
+<h2 id="ツールチェーン">ツールチェーン<a href="#ツールチェーン" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>対象</th>
+<th>使うもの</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スキャフォールド</td>
+<td><code>databricks apps init</code></td>
+<td><code>app.yaml</code> と <code>databricks.yml</code> を含む、最新の公式 AppKit プロジェクトを生成する</td>
+</tr>
+<tr>
+<td>フレームワーク</td>
+<td>AppKit（React、Vite、Express サーバー）</td>
+<td>公式 SDK であり、認証とプラットフォームのリソースへのアクセスを担う</td>
+</tr>
+<tr>
+<td>ランタイム</td>
+<td>Node.js 22</td>
+<td>プラットフォームが提供する唯一の Node.js バージョンである</td>
+</tr>
+<tr>
+<td>パッケージマネージャー</td>
+<td>pnpm</td>
+<td>テンプレートのデフォルトであり、プラットフォームは <code>--frozen-lockfile</code> でインストールする</td>
+</tr>
+<tr>
+<td>リント、フォーマット、型</td>
+<td>テンプレート付属の oxlint、Prettier、<code>tsc -b</code></td>
+<td>AppKit 向けに設定済みで、Databricks CLI もこれらのパッケージスクリプトを呼び出す</td>
+</tr>
+<tr>
+<td>テスト</td>
+<td>テンプレート付属の Vitest</td>
+<td><code>databricks apps validate</code> が <code>test</code> スクリプトを実行する</td>
+</tr>
+<tr>
+<td>ツールのバージョン</td>
+<td>mise</td>
+<td>Node.js 22、pnpm、Databricks CLI をローカルと CI で同じバージョンに固定する</td>
+</tr>
+</tbody>
+</table>
+</div><p>これらのプロジェクトに Bun を導入しない。</p>
+<ul>
+<li>プラットフォームと Databricks CLI が対応するのは npm と pnpm のみであり、CLI は警告を出して <code>bun.lock</code> を無視する。</li>
+<li><code>pnpm-lock.yaml</code> と別に <code>bun.lock</code> を置いても、実際のデプロイでは使われない依存バージョンを記録するだけになる。</li>
+<li><code>bun lint</code> はテンプレートの <code>lint</code> スクリプトを呼び出すだけであり、<code>bun check</code> も検証フローで実行される <code>tsc -b</code> と重複する。</li>
+</ul>
+<p>AppKit のサーバーは Express を基盤としているため、ここでは Express の使用を認める。UI を持たず AppKit の恩恵がない純粋な API サービスでは、Node.js 22 上で <code>@hono/node-server</code> 経由の Hono を使う（<a href="../libraries/typescript-backend.html">TypeScript バックエンド</a>を参照）。</p>
+<h2 id="プロジェクト構成">プロジェクト構成<a href="#プロジェクト構成" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><code>databricks apps init</code> が生成する構成を維持する。</p>
+<div class="code-block" data-lang="text"><pre><code class="language-text">app.yaml               start command, environment, health check
+databricks.yml         app resource, permissions, deployment targets
+appkit.plugins.json    generated plugin manifest; commit it
+package.json
+pnpm-lock.yaml
+client/                React app
+server/                AppKit server
+config/queries/        SQL files, when the app runs queries
+</code></pre>
+</div><ul>
+<li><code>app.yaml</code>、<code>package.json</code>、ロックファイルはアプリのルートディレクトリに置く。プラットフォームは、デプロイ対象のディレクトリの外にあるファイルを読めない。</li>
+<li>他のプロジェクトと同じリポジトリに置く場合は、アプリ専用のディレクトリと専用の <code>pnpm-lock.yaml</code> を用意し、Bun の workspace には含めない。</li>
+<li><code>node_modules/</code>、<code>.env</code>、ビルド成果物は <code>.gitignore</code> に入れる。10 MB を超えるファイルが 1 つでもあると、デプロイは失敗する。</li>
+</ul>
+<p>生成直後のファイルはテンプレート付属のフォーマットチェックに通らないため、スキャフォールド後に一度 <code>pnpm run format:fix</code> を実行する。公式のエージェントスキルは <code>databricks aitools install</code> で導入する。</p>
+<h2 id="再現可能なインストール">再現可能なインストール<a href="#再現可能なインストール" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>コミットするロックファイルは 1 種類に絞る。npm と pnpm のロックファイルが共存すると、プラットフォームは pnpm を使う一方、CLI は <code>packageManager</code> の指定がない限り npm を使うため、検証時とデプロイ時で依存バージョンが食い違う恐れがある。</li>
+<li><code>packageManager</code> フィールドを残し、<code>mise.toml</code> でも同じバージョンの pnpm を固定する。</li>
+<li><code>mise.toml</code> で Node.js 22 を固定し、<code>@types/node</code> も 22 にする。ここでは Active LTS ラインに追従しない。</li>
+<li>依存関係を変更したら必ず <code>pnpm install</code> を実行する。ロックファイルが <code>package.json</code> と一致しないと、ビルドは失敗する。</li>
+<li><code>app.yaml</code> に <code>NODE_ENV=production</code> を設定しない。設定するとビルドツールを含む <code>devDependencies</code> のインストールがスキップされてしまう。実行時の <code>NODE_ENV</code> はテンプレートの <code>start</code> スクリプト側で設定される。</li>
+<li>npm を使う場合、プラットフォームが実行するのは <code>npm ci</code> ではなく <code>npm install</code> である。npm を使い続けるのは、既存の npm アプリに限る。</li>
+</ul>
+<p>AppKit 0.117.0 と pnpm 11.0.8 の組み合わせには既知の問題がある。同じ pnpm ストアから改めてクリーンインストールすると、AppKit に同梱されたパッケージが欠け、ビルドが <code>ERR_MODULE_NOT_FOUND</code> で失敗することがある。発生した場合は <code>pnpm-workspace.yaml</code> に <code>sideEffectsCache: false</code> を設定し、新しいバージョンで正常にインストールできるようになるまでオーバーライドとして記録しておく。</p>
+<h2 id="ビルドと起動">ビルドと起動<a href="#ビルドと起動" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>デプロイ時、プラットフォームは依存関係をインストールして <code>build</code> スクリプトを実行した後、<code>app.yaml</code> に指定されたコマンドでアプリを起動する。</p>
+<div class="code-block" data-lang="yaml"><pre><code class="language-yaml"><span class="hljs-attr">command:</span> [<span class="hljs-string">&quot;pnpm&quot;</span>, <span class="hljs-string">&quot;run&quot;</span>, <span class="hljs-string">&quot;start&quot;</span>]
+<span class="hljs-attr">health_check:</span>
+  <span class="hljs-attr">path:</span> <span class="hljs-string">/health</span>
+</code></pre>
+</div><ul>
+<li><code>command</code> は必ず明示する。pnpm アプリにはデフォルトの起動コマンドがなく、値はシェル文字列ではなく配列形式で記述する必要がある。</li>
+<li>ヘルスチェックは外さない。未設定の場合、プロセス起動から 2 秒後にデプロイ成功と判定されてしまう。</li>
+<li><code>0.0.0.0</code> と <code>DATABRICKS_APP_PORT</code> のポートで待ち受ける。アプリ内で TLS を扱わない。</li>
+<li><code>SIGTERM</code> を受けてから 15 秒以内に終了する。</li>
+<li>ローカルのファイルシステムに状態を保持しない。デプロイのたびに消去されるため、永続化には Lakebase、Unity Catalog の volume、またはテーブルを使う。</li>
+<li>ログは stdout と stderr に出力する。</li>
+<li>重い処理は SQL warehouse、Lakeflow Jobs、Model Serving に任せる。</li>
+</ul>
+<h2 id="ローカル開発">ローカル開発<a href="#ローカル開発" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol>
+<li>OAuth を使う <code>databricks auth login</code> でサインインする。個人用アクセストークンは使わない。</li>
+<li>ローカル用の値は <code>.env</code> に書き、コミットするのは <code>.env.example</code> だけにする。</li>
+<li><code>pnpm run dev</code> を実行する。</li>
+<li>プラットフォームが付与するヘッダーにアプリが依存する場合は、<code>databricks apps run-local</code> を使う。</li>
+</ol>
+<p>ローカルでは、アプリは service principal ではなく開発者自身の権限で動く。権限の確認は、デプロイ済みの開発用アプリで行う。</p>
+<h2 id="チェック">チェック<a href="#チェック" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Databricks CLI はパッケージスクリプトを名前で呼び出すため、<code>package.json</code> に <code>typegen</code>、<code>lint:ast-grep</code>、<code>typecheck</code>、<code>build</code>、<code>test</code> を残す。mise タスクからこれらのスクリプトを呼び出す。</p>
+<div class="code-block" data-lang="toml"><pre><code class="language-toml"><span class="hljs-section">[tasks.check]</span>
+<span class="hljs-attr">run</span> = [
+  <span class="hljs-string">&quot;pnpm run lint&quot;</span>,
+  <span class="hljs-string">&quot;pnpm run format&quot;</span>,
+  <span class="hljs-string">&quot;databricks apps validate&quot;</span>,
+]
+</code></pre>
+</div><ul>
+<li><code>databricks apps validate</code> は、型の生成、AST チェック、型チェック、ビルド、テストを実行する。ヘルプにはリントの記載があるが、<code>lint</code> と <code>format</code> のスクリプトは実行しない。</li>
+<li><code>databricks apps deploy</code> は同じ検証を行うが、デフォルトではテストを省略する。先に <code>mise run check</code> を実行する。</li>
+<li>生成されたクエリの型定義ファイルはコミットしておく。SQL warehouse に接続できない環境でも、コミット済みの型定義へフォールバックしてビルドを通せる。</li>
+</ul>
+<h2 id="認可とリソース">認可とリソース<a href="#認可とリソース" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>デフォルトではアプリ専用の service principal を使う。認証情報は自動で注入され、AppKit と Databricks SDK は設定なしで読み取る。</li>
+<li>ユーザー認可は、結果に各ユーザーの権限を反映しなければならない場合にだけ使う。<code>user_api_scopes</code> で要求する scope は最小限にし、転送されたトークンを決してログに残さない。</li>
+<li>すべてのリソースを <code>databricks.yml</code> で宣言し、<code>app.yaml</code> から <code>valueFrom</code> を使って名前で参照する。ID をハードコードしない。</li>
+<li>シークレットは secret scope に保存し、<code>value</code> ではなく必ず <code>valueFrom</code> で渡す。</li>
+<li>利用者には <code>CAN USE</code> を付与し、<code>CAN MANAGE</code> は保守担当者に限る。</li>
+</ul>
+<h2 id="デプロイと-ci">デプロイと CI<a href="#デプロイと-ci" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>Declarative Automation Bundles を使い、アプリとデプロイ先を <code>databricks.yml</code> に記述する。開発と本番では別の workspace を使う。</li>
+<li>開発中は、プロジェクトのディレクトリで <code>databricks apps deploy</code> を実行する。</li>
+<li>本番は <code>git_repository</code> と <code>git_source</code> で Git からデプロイし、すべてのバージョンをコミットに対応させる。ロールバックでは以前のコミットかタグを再デプロイする。</li>
+<li>GitHub Actions では、シークレットを保存せず、workload identity federation（<code>DATABRICKS_AUTH_TYPE: github-oidc</code>）で service principal として認証する。</li>
+<li><code>databricks bundle deploy</code> の後は必ず <code>databricks bundle run &lt;app&gt;</code> を実行し、状態が <code>RUNNING</code> になるまで <code>databricks apps get</code> で確認を繰り返す。deploy コマンドだけでは、古いコードが動き続けることがある。</li>
+<li>デプロイ前のテストや承認が不要なら、ワークフローの代わりにプラットフォームの Git 自動デプロイを使ってよい。</li>
+</ul>
+<h2 id="検証した範囲">検証した範囲<a href="#検証した範囲" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>2026-12 に Databricks CLI 1.33.0、AppKit 0.117.0、Node.js 22、pnpm 11.0.8 を用い、スキャフォールド、依存関係のインストール、ビルド、検証、および複数ロックファイル時の CLI の選択挙動をローカルで確認した。実 workspace へのデプロイは未実施のため、アプリの起動、認可、CI ワークフローの記述は公式ドキュメントのみに基づいている。最初の正式リリース前に試験デプロイで一連の動作を確認すること。</p>
+<h2 id="参照元">参照元<a href="#参照元" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>2026-12-23 時点の参照資料：</p>
+<ul>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/dependencies">依存関係の管理</a>、<a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/system-env">実行環境</a>、<a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/deploy">デプロイ</a></li>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/best-practices">ベストプラクティス</a>、<a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/app-runtime">app.yaml</a>、<a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/auth">認可</a></li>
+<li><a href="https://docs.databricks.com/aws/en/dev-tools/databricks-apps/cicd-github-actions">GitHub Actions による CI/CD</a></li>
+<li><a href="https://developers.databricks.com/docs/apps/development">アプリ開発</a>、<a href="https://developers.databricks.com/docs/appkit/v0">AppKit</a></li>
+<li><a href="https://github.com/databricks/appkit">AppKit のソースとテンプレート</a>、<a href="https://github.com/databricks/cli">Databricks CLI のソース</a></li>
+</ul>
+<h2 id="連携">連携<a href="#連携" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><a href="databricks.html">Databricks</a></li>
+<li><a href="typescript.html">TypeScript ツールチェーン</a></li>
+<li><a href="../libraries/typescript-backend.html">TypeScript バックエンド</a></li>
+<li><a href="quality-gates.html">品質ゲート</a></li>
+<li><a href="github-actions.html">GitHub Actions</a></li>
+</ul>
+
+</article>
+<section class="related-section" aria-label="関連ガイドライン">
+<h2>関連ガイドライン</h2>
+<div class="related-grid">
+<div class="related-group">
+<h3>この文書が参照しているガイドライン</h3>
+<ul class="related-list">
+<li><a class="related-link" href="databricks.html"><span class="related-cat">ツールチェーン</span><span class="related-title">Databricks</span></a></li>
+<li><a class="related-link" href="../libraries/python-api-stack.html"><span class="related-cat">ライブラリ</span><span class="related-title">Python API スタック</span></a></li>
+<li><a class="related-link" href="../libraries/typescript-backend.html"><span class="related-cat">ライブラリ</span><span class="related-title">TypeScript バックエンド</span></a></li>
+<li><a class="related-link" href="typescript.html"><span class="related-cat">ツールチェーン</span><span class="related-title">TypeScript ツールチェーン</span></a></li>
+<li><a class="related-link" href="quality-gates.html"><span class="related-cat">ツールチェーン</span><span class="related-title">品質ゲート</span></a></li>
+<li><a class="related-link" href="github-actions.html"><span class="related-cat">ツールチェーン</span><span class="related-title">GitHub Actions</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3>この文書を参照しているガイドライン</h3>
+<ul class="related-list">
+<li><a class="related-link" href="../practices/agent-protocol.html"><span class="related-cat">プラクティス</span><span class="related-title">エージェント運用プロトコル</span></a></li>
+<li><a class="related-link" href="bun-migration.html"><span class="related-cat">ツールチェーン</span><span class="related-title">Bun への移行</span></a></li>
+<li><a class="related-link" href="databricks.html"><span class="related-cat">ツールチェーン</span><span class="related-title">Databricks</span></a></li>
+<li><a class="related-link" href="typescript-checks.html"><span class="related-cat">ツールチェーン</span><span class="related-title">TypeScript のチェック</span></a></li>
+<li><a class="related-link" href="typescript.html"><span class="related-cat">ツールチェーン</span><span class="related-title">TypeScript ツールチェーン</span></a></li>
+<li><a class="related-link" href="../libraries/typescript-backend.html"><span class="related-cat">ライブラリ</span><span class="related-title">TypeScript バックエンド</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+<nav class="page-nav" aria-label="前へ / 次へ">
+<a class="page-nav-prev" href="bun-migration.html"><span>前へ · ツールチェーン</span><strong>Bun への移行</strong></a>
+<a class="page-nav-next" href="databricks.html"><span>次へ · ツールチェーン</span><strong>Databricks</strong></a>
+</nav>
+</main>
+<aside class="page-toc" aria-label="このページの目次">
+<div class="toc-inner">
+<h2><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg>このページの目次</h2>
+<ul>
+<li><a class="toc-link" href="#適用義務">適用義務</a></li>
+<li><a class="toc-link" href="#ツールチェーン">ツールチェーン</a></li>
+<li><a class="toc-link" href="#プロジェクト構成">プロジェクト構成</a></li>
+<li><a class="toc-link" href="#再現可能なインストール">再現可能なインストール</a></li>
+<li><a class="toc-link" href="#ビルドと起動">ビルドと起動</a></li>
+<li><a class="toc-link" href="#ローカル開発">ローカル開発</a></li>
+<li><a class="toc-link" href="#チェック">チェック</a></li>
+<li><a class="toc-link" href="#認可とリソース">認可とリソース</a></li>
+<li><a class="toc-link" href="#デプロイと-ci">デプロイと CI</a></li>
+<li><a class="toc-link" href="#検証した範囲">検証した範囲</a></li>
+<li><a class="toc-link" href="#参照元">参照元</a></li>
+<li><a class="toc-link" href="#連携">連携</a></li>
+</ul>
+</div>
+</aside>
+</div>
+</body>
+</html>

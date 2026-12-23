@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf1c7">
+<title>Bun への移行 · AI コーディングガイドライン</title>
+<meta name="description" content="本文書では、既存プロジェクトを pnpm、oxlint、oxfmt、tsc から Bun へ移行する手順を定める。移行は 1 プロジェクトずつ段階的に進める。未移行のプロジェクトは既存の規約に従えばよく、違反にはならない。">
+<link rel="canonical" href="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/bun-migration.html">
+<link rel="alternate" hreflang="en" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/bun-migration.html">
+<link rel="alternate" hreflang="zh" href="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/bun-migration.html">
+<link rel="alternate" hreflang="ja" href="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/bun-migration.html">
+<link rel="alternate" hreflang="x-default" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/bun-migration.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI コーディングガイドライン">
+<meta property="og:title" content="Bun への移行 · AI コーディングガイドライン">
+<meta property="og:description" content="本文書では、既存プロジェクトを pnpm、oxlint、oxfmt、tsc から Bun へ移行する手順を定める。移行は 1 プロジェクトずつ段階的に進める。未移行のプロジェクトは既存の規約に従えばよく、違反にはならない。">
+<meta property="og:url" content="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/bun-migration.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cpath%20fill-rule%3D'evenodd'%20fill%3D'%233a8b8f'%20d%3D'M14%207h36v50L32%2044%2014%2057V7Zm10%2013h16v4H24v-4Zm0%2010h10v4H24v-4Z'%2F%3E%3C%2Fsvg%3E">
+<script src="../../site.js?v=769ad59e"></script>
+<link rel="stylesheet" href="../../style.css?v=769ad59e">
+</head>
+<body>
+<div class="page-scroll" aria-hidden="true" hidden><div class="page-scroll-thumb"></div></div>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="ナビゲーションを開閉">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+<label class="nav-toggle-label" for="nav-toggle" aria-label="ナビゲーションを開閉"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />   <path d="M4 12h16" />   <path d="M4 19h16" /></svg></label>
+<a class="site-title" href="../index.html" aria-label="AI コーディングガイドライン"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M7 3.5h18v25l-9-6.5-9 6.5v-25Zm5 6.5h8v2h-8v-2Zm0 5h5v2h-5v-2Z"/></svg><span class="site-title-text">AI コーディングガイドライン</span></a>
+<div class="header-actions">
+<button class="toc-toggle" type="button" aria-label="このページの目次" title="このページの目次" aria-haspopup="dialog" aria-controls="mobile-toc" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg></button>
+<div class="lang-switch">
+<button class="lang-toggle" type="button" aria-label="言語" title="言語" aria-expanded="false" aria-controls="language-options"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><ellipse cx="12" cy="12" rx="4" ry="10" /></svg></button>
+<nav class="lang-nav" id="language-options" aria-label="言語"><a lang="en" hreflang="en" href="../../en/toolchain/bun-migration.html">English</a><a lang="zh" hreflang="zh" href="../../zh/toolchain/bun-migration.html">中文</a><a lang="ja" hreflang="ja" href="bun-migration.html" aria-current="true" class="current">日本語</a></nav>
+</div>
+<button class="theme-toggle" type="button" data-mode="auto" aria-label="テーマ: システムに合わせる" title="テーマ: システムに合わせる" data-label-theme="テーマ" data-label-auto="システムに合わせる" data-label-light="ライト" data-label-dark="ダーク"><svg class="theme-icon theme-icon-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" />   <line x1="8" x2="16" y1="21" y2="21" />   <line x1="12" x2="12" y1="17" y2="21" /></svg><svg class="theme-icon theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />   <path d="M12 2v2" />   <path d="M12 20v2" />   <path d="m4.93 4.93 1.41 1.41" />   <path d="m17.66 17.66 1.41 1.41" />   <path d="M2 12h2" />   <path d="M20 12h2" />   <path d="m6.34 17.66-1.41 1.41" />   <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="theme-icon theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button>
+<a class="repo-link" href="https://github.com/fang2hou/ai-coding-guidelines" rel="noopener" aria-label="GitHub リポジトリ" title="GitHub リポジトリ"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />   <path d="M9 18c-4.51 2-5-2-7-2" /></svg></a>
+</div>
+</header>
+<dialog class="toc-dialog" id="mobile-toc" aria-labelledby="mobile-toc-title">
+<div class="toc-dialog-header"><h2 id="mobile-toc-title">このページの目次</h2><button class="toc-dismiss" type="button" aria-label="メニューを閉じる"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></button></div>
+<nav class="toc-dialog-links" aria-labelledby="mobile-toc-title"></nav>
+</dialog>
+<label class="nav-overlay" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout has-toc">
+<div class="sidebar-shell">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="ガイドライン一覧">
+<div class="side-top">
+<label class="side-close" for="nav-toggle" title="メニューを閉じる" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></label>
+<a class="side-home" href="../index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />   <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="side-label">概要</span></a>
+<a class="side-home" href="../index.html#usage-heading"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" />   <path d="m4 17 6-6-6-6" /></svg><span class="side-label">プロジェクトで使う</span></a>
+<a class="side-home" href="../glossary.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />   <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg><span class="side-label">用語集</span></a>
+</div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />   <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg><span class="side-label">原則</span></h3><ul>
+<li><a href="../principles/core-principles.html"><span class="side-link-text">中核となるエンジニアリング原則</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3" />   <path d="M12 19H3" />   <path d="M14 3v4" />   <path d="M16 17v4" />   <path d="M21 12h-9" />   <path d="M21 19h-5" />   <path d="M21 5h-7" />   <path d="M8 10v4" />   <path d="M8 12H3" /></svg><span class="side-label">プラクティス</span></h3><ul>
+<li><a href="../practices/agent-protocol.html"><span class="side-link-text">エージェント運用プロトコル</span></a></li>
+<li><a href="../practices/agents-file.html"><span class="side-link-text">AGENTS.md の執筆</span></a></li>
+<li><a href="../practices/architecture-governance.html"><span class="side-link-text">アーキテクチャガバナンス</span></a></li>
+<li><a href="../practices/change-discipline.html"><span class="side-link-text">変更の規律</span></a></li>
+<li><a href="../practices/coding-standards.html"><span class="side-link-text">コーディング規約</span></a></li>
+<li><a href="../practices/corner-radius.html"><span class="side-link-text">角丸</span></a></li>
+<li><a href="../practices/dependencies.html"><span class="side-link-text">依存関係の管理方針</span></a></li>
+<li><a href="../practices/language-policy.html"><span class="side-link-text">言語ポリシー</span></a></li>
+<li><a href="../practices/pipeline.html"><span class="side-link-text">パイプライン</span></a></li>
+<li><a href="../practices/project-documentation.html"><span class="side-link-text">必須のプロジェクトドキュメント</span></a></li>
+<li><a href="../practices/security.html"><span class="side-link-text">セキュリティ</span></a></li>
+<li><a href="../practices/testing.html"><span class="side-link-text">テスト戦略</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><span class="side-label">ツールチェーン</span></h3><ul>
+<li><a href="bun-migration.html" aria-current="page"><span class="side-link-text">Bun への移行</span></a></li>
+<li><a href="databricks-apps.html"><span class="side-link-text">TypeScript による Databricks Apps 開発</span></a></li>
+<li><a href="databricks.html"><span class="side-link-text">Databricks</span></a></li>
+<li><a href="git.html"><span class="side-link-text">Git ワークフロー</span></a></li>
+<li><a href="github-actions.html"><span class="side-link-text">GitHub Actions</span></a></li>
+<li><a href="go.html"><span class="side-link-text">Go ツールチェーン</span></a></li>
+<li><a href="mise.html"><span class="side-link-text">mise</span></a></li>
+<li><a href="python.html"><span class="side-link-text">Python ツールチェーン</span></a></li>
+<li><a href="quality-gates.html"><span class="side-link-text">品質ゲート</span></a></li>
+<li><a href="rust.html"><span class="side-link-text">Rust ツールチェーン</span></a></li>
+<li><a href="typescript-checks.html"><span class="side-link-text">TypeScript のチェック</span></a></li>
+<li><a href="typescript.html"><span class="side-link-text">TypeScript ツールチェーン</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />   <rect x="14" y="2" width="8" height="8" rx="1" /></svg><span class="side-label">ライブラリ</span></h3><ul>
+<li><a href="../libraries/agentation.html"><span class="side-link-text">Agentation</span></a></li>
+<li><a href="../libraries/frontend-framework.html"><span class="side-link-text">フロントエンドフレームワーク：Vite vs Next.js</span></a></li>
+<li><a href="../libraries/go-api-stack.html"><span class="side-link-text">Go API スタック</span></a></li>
+<li><a href="../libraries/python-api-stack.html"><span class="side-link-text">Python API スタック</span></a></li>
+<li><a href="../libraries/svelte.html"><span class="side-link-text">Svelte（Svelte 5 + SvelteKit）</span></a></li>
+<li><a href="../libraries/tailwindcss.html"><span class="side-link-text">Tailwind CSS</span></a></li>
+<li><a href="../libraries/typescript-backend.html"><span class="side-link-text">TypeScript バックエンド</span></a></li>
+<li><a href="../libraries/vercel-ai-sdk.html"><span class="side-link-text">Vercel AI SDK</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M3 9h18" />   <path d="M9 21V9" /></svg><span class="side-label">プラットフォーム</span></h3><ul>
+<li><a href="../platforms/liquid-glass-api.html"><span class="side-link-text">Liquid Glass API リファレンス</span></a></li>
+<li><a href="../platforms/liquid-glass-design.html"><span class="side-link-text">Liquid Glass の設計（Apple プラットフォーム）</span></a></li>
+<li><a href="../platforms/liquid-glass-patterns.html"><span class="side-link-text">Liquid Glass 実装パターン</span></a></li>
+</ul></div>
+</nav>
+</aside>
+<div class="sidebar-fade sidebar-fade-top" aria-hidden="true"></div>
+<div class="sidebar-fade sidebar-fade-bottom" aria-hidden="true"></div>
+</div>
+<main class="main" id="main">
+<details class="page-toc-inline">
+<summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg><span>このページの目次</span><svg class="icon toc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<ul>
+<li><a class="toc-link" href="#適用範囲">適用範囲</a></li>
+<li><a class="toc-link" href="#原則">原則</a></li>
+<li><a class="toc-link" href="#手順">手順</a></li>
+<li><a class="toc-link" href="#コマンドの対応">コマンドの対応</a></li>
+<li><a class="toc-link" href="#注意点">注意点</a></li>
+<li><a class="toc-link" href="#停止して報告する">停止して報告する</a></li>
+<li><a class="toc-link" href="#複数のプロジェクト">複数のプロジェクト</a></li>
+<li><a class="toc-link" href="#連携">連携</a></li>
+</ul>
+</details>
+<article class="doc">
+<div class="doc-meta">
+<a class="meta-cat" href="../index.html#cat-toolchain">ツールチェーン</a>
+
+</div>
+<h1 id="bun-への移行">Bun への移行<a href="#bun-への移行" class="anchor" aria-hidden="true" tabindex="-1">#</a></h1>
+<h2 id="適用範囲">適用範囲<a href="#適用範囲" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>本文書では、既存プロジェクトを pnpm、oxlint、oxfmt、<code>tsc</code> から Bun へ移行する手順を定める。移行は 1 プロジェクトずつ段階的に進める。未移行のプロジェクトは既存の規約に従えばよく、違反にはならない。</p>
+<p>AI エージェントは、対象プロジェクトごとにユーザーの明示的な確認を得てから移行を始めること。関連 skill の呼び出しやプロンプトでの言及など、Bun を使いたい意向が見られた場合でもまず確認を取り、意向が示されていなければ既存ツールをそのまま使い続ける。</p>
+<p>Databricks にデプロイするアプリは移行せず、<a href="databricks-apps.html">TypeScript による Databricks Apps 開発</a>に従う。</p>
+<p>着手前に <a href="typescript.html">Bun だけでは足りない場合</a>を確認する。<code>tsc</code> やフレームワーク付属の型チェッカーを残しつつ、残りのツールチェーンだけを移行してもよい。</p>
+<h2 id="原則">原則<a href="#原則" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>先にツールを切り替え、設定の変更は後に回す。Bun は既存の oxlint と oxfmt の設定をそのまま読み込めるため、ルールを変える前に結果を比較できる。</p>
+<p>パッケージマネージャーを替えても、ランタイムは変わらない。実行環境を Node.js から Bun へ切り替えるかどうかは別の判断とし、個別にテストする。</p>
+<h2 id="手順">手順<a href="#手順" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>各手順の完了ごとにコミットし、段階的にロールバックできるようにしておく。<code>@types/bun</code> を除き、移行が完了するまで依存関係の追加や更新は行わない。途中で変更すると <code>pnpm-lock.yaml</code> が実態と乖離し、切り戻せなくなるためである。</p>
+<ol>
+<li><strong>ベースラインを作る。</strong> 既存のチェックとテストがすべて通るクリーンな状態から始め、比較用に現在の本番ビルド成果物を退避しておく。</li>
+<li><strong>Bun のバージョンを固定する。</strong> <code>mise.toml</code> にバージョンを記載する。<code>pnpm-lock.yaml</code> はそのまま残し、<code>bun.lock</code> がまだ存在しないことを確認する。</li>
+<li><strong>依存関係をインストールする。</strong> <code>bun pm migrate --dry-run</code> で事前確認したうえで <code>bun install</code> を実行し、ロックファイルの変換とルート <code>package.json</code> への workspace 設定の移行を行う。生成された diff とコマンド出力を確認し、<code>bunfig.toml</code> に <code>minimumReleaseAge</code> を手動で設定する。</li>
+<li><strong>インストール構造を確認する。</strong> <code>bun.lock</code> に <code>&quot;configVersion&quot;: 1</code> が含まれていることを確認する（workspace が分離インストールになる）。あわせてルートに <code>@types/bun</code> を追加する。</li>
+<li><strong>チェックコマンドを 1 つずつ切り替える。</strong> 既存の設定ファイルを残したまま、<code>bun lint</code>、<code>bun fmt</code>、<code>bun check</code> の順に移行し、その都度 mise タスク、CI、フックを更新する。フォーマット差分は単独でコミットする。</li>
+<li><strong>デフォルト設定へ移行する。</strong> <a href="typescript-checks.html">TypeScript のチェック</a>の判断手順を満たしたオーバーライドだけを引き継ぎ、旧設定ファイルを削除する。ここから Bun のデフォルトルールが有効になるため、新たな指摘が出ることがある。</li>
+<li><strong>設定を簡素化する。</strong> パッケージ単位の <code>tsconfig</code> を実行環境単位に統合し、重複スクリプトを削除して、共通の依存バージョンをルートの <code>catalog</code> に集約する。</li>
+<li><strong>旧環境をクリーンアップする。</strong> <code>pnpm-lock.yaml</code>、<code>pnpm-workspace.yaml</code>、<code>package.json</code> の <code>packageManager</code> および <code>pnpm</code> フィールド、旧ツール群を削除し、プロジェクトドキュメントを更新する。</li>
+<li><strong>品質ゲートの動作を検証する。</strong> 本番ビルドの成果物を手順 1 のベースラインと比較する。続いて、型エラー、未 <code>await</code> の Promise、フォーマット崩れ、禁止されたインポートを 1 つずつ試し、それぞれ検査で失敗することを確認する。</li>
+</ol>
+<p>手順 7 までであれば、移行コミットを取り消すだけで pnpm 環境に復旧できる。手順 8 のコミット後は、先にクリーンアップのコミットを取り消すこと。</p>
+<h2 id="コマンドの対応">コマンドの対応<a href="#コマンドの対応" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>移行前</th>
+<th>移行後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pnpm install --frozen-lockfile</code></td>
+<td><code>bun install --frozen-lockfile</code></td>
+</tr>
+<tr>
+<td><code>pnpm add -D &lt;package&gt;</code></td>
+<td><code>bun add -d &lt;package&gt;</code></td>
+</tr>
+<tr>
+<td><code>pnpm dlx &lt;package&gt;</code></td>
+<td><code>bunx &lt;package&gt;</code></td>
+</tr>
+<tr>
+<td><code>pnpm --filter &lt;name&gt; &lt;script&gt;</code></td>
+<td><code>bun --filter &lt;name&gt; &lt;script&gt;</code></td>
+</tr>
+<tr>
+<td><code>pnpm-workspace.yaml</code> のパッケージと catalog</td>
+<td>ルートの <code>package.json</code> の <code>workspaces</code>（インストール時に移動）</td>
+</tr>
+<tr>
+<td><code>onlyBuiltDependencies</code></td>
+<td><code>trustedDependencies</code>（インストール時に移動）</td>
+</tr>
+<tr>
+<td>分単位の <code>minimumReleaseAge</code></td>
+<td><code>bunfig.toml</code> の <code>install.minimumReleaseAge</code>（手動で設定）</td>
+</tr>
+<tr>
+<td><code>oxlint</code>、<code>.oxlintrc.json</code></td>
+<td><code>bun lint</code>、<code>bunfig.toml</code> の <code>[lint]</code></td>
+</tr>
+<tr>
+<td><code>oxlint-tsgolint</code></td>
+<td><code>[lint]</code> の <code>typeAware = true</code></td>
+</tr>
+<tr>
+<td><code>oxfmt</code>、<code>.oxfmtrc.json</code></td>
+<td><code>bun fmt</code>、<code>bunfig.toml</code> の <code>[fmt]</code></td>
+</tr>
+<tr>
+<td><code>tsc --noEmit</code></td>
+<td><code>bun check</code></td>
+</tr>
+<tr>
+<td><code>tsc -b</code></td>
+<td><code>bun check -b</code>。ルートが references だけなら <code>bun check</code></td>
+</tr>
+<tr>
+<td><code>lint-staged</code></td>
+<td><code>bun lint --staged --fix</code> と <code>bun fmt --staged</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="注意点">注意点<a href="#注意点" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li>ロックファイルの変換に失敗すると、<code>bun install</code> は理由を表示して <code>package.json</code> から再解決するため、固定していたバージョンが変わることがある。</li>
+<li>初回インストール後も <code>packageManager</code> フィールドと <code>pnpm-workspace.yaml</code> は残るため、クリーンアップ手順で削除する。</li>
+<li><code>package.json</code> に <code>lint</code>、<code>fmt</code>、<code>check</code> という名前のスクリプトが残っていると、Bun の内蔵ツールではなくそのスクリプトが呼ばれ、旧ツールが動き続けてしまう。スクリプト名を変更するか、<code>--no-script</code> を指定する。</li>
+<li><code>.oxlintrc.json</code> がないプロジェクトでは、<code>package.json</code> に <code>oxlint</code> が残っている間だけ oxlint のデフォルトルールが適用され、パッケージを削除した時点で有効なルールセットが切り替わる。</li>
+<li>デフォルトの折り返し幅は oxfmt が 100 桁、<code>bun fmt</code> が 80 桁である。旧設定を削除すると、大半のファイルが再フォーマットされる。</li>
+<li><code>trustedDependencies</code> を定義すると、インストールスクリプトの実行を許可する Bun のデフォルトリストが上書きされる。<code>esbuild</code> などのパッケージが漏れていないか確認する。</li>
+<li><code>bun check</code> は TypeScript 7.1 相当の動作となるため、古い <code>tsc</code> では出なかったエラーが報告されることがあり、<code>baseUrl</code> など廃止されたオプションも受け付けない。</li>
+</ul>
+<h2 id="停止して報告する">停止して報告する<a href="#停止して報告する" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>次の場合は、回避策で進めず作業を止めてユーザーに確認する。</p>
+<ul>
+<li>移行開始前の時点で既存のチェックが通らない</li>
+<li>ロックファイルの変換に失敗した、または固定していたバージョンが変わった</li>
+<li>ルールの無効化、<code>tsconfig.json</code> の緩和、テストのスキップをしなければチェックが通らない</li>
+<li>本番ビルドに説明できない差分がある</li>
+<li>事前に想定していなかった <a href="typescript.html">Bun だけでは足りない場合</a>のケースに該当することが判明した</li>
+</ul>
+<h2 id="複数のプロジェクト">複数のプロジェクト<a href="#複数のプロジェクト" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>まず小さなプロジェクトを 1 つ移行し、そこで得た知見を踏まえて次に進む。確認が取れたプロジェクトごとに、ブランチとプルリクエストを分ける。手順 1〜5 は機械的な作業なので AI エージェントに向いているが、手順 6 で残すオーバーライドとランタイムの切り替えは人間がレビューする。</p>
+<h2 id="連携">連携<a href="#連携" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><a href="typescript.html">TypeScript ツールチェーン</a></li>
+<li><a href="typescript-checks.html">TypeScript のチェック</a></li>
+<li><a href="mise.html">mise</a></li>
+<li><a href="../practices/change-discipline.html">変更の規律</a></li>
+</ul>
+
+</article>
+<section class="related-section" aria-label="関連ガイドライン">
+<h2>関連ガイドライン</h2>
+<div class="related-grid">
+<div class="related-group">
+<h3>この文書が参照しているガイドライン</h3>
+<ul class="related-list">
+<li><a class="related-link" href="databricks-apps.html"><span class="related-cat">ツールチェーン</span><span class="related-title">TypeScript による Databricks Apps 開発</span></a></li>
+<li><a class="related-link" href="typescript.html"><span class="related-cat">ツールチェーン</span><span class="related-title">TypeScript ツールチェーン</span></a></li>
+<li><a class="related-link" href="typescript-checks.html"><span class="related-cat">ツールチェーン</span><span class="related-title">TypeScript のチェック</span></a></li>
+<li><a class="related-link" href="mise.html"><span class="related-cat">ツールチェーン</span><span class="related-title">mise</span></a></li>
+<li><a class="related-link" href="../practices/change-discipline.html"><span class="related-cat">プラクティス</span><span class="related-title">変更の規律</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3>この文書を参照しているガイドライン</h3>
+<ul class="related-list">
+<li><a class="related-link" href="../practices/agent-protocol.html"><span class="related-cat">プラクティス</span><span class="related-title">エージェント運用プロトコル</span></a></li>
+<li><a class="related-link" href="typescript-checks.html"><span class="related-cat">ツールチェーン</span><span class="related-title">TypeScript のチェック</span></a></li>
+<li><a class="related-link" href="typescript.html"><span class="related-cat">ツールチェーン</span><span class="related-title">TypeScript ツールチェーン</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+<nav class="page-nav" aria-label="前へ / 次へ">
+<a class="page-nav-prev" href="../practices/testing.html"><span>前へ · プラクティス</span><strong>テスト戦略</strong></a>
+<a class="page-nav-next" href="databricks-apps.html"><span>次へ · ツールチェーン</span><strong>TypeScript による Databricks Apps 開発</strong></a>
+</nav>
+</main>
+<aside class="page-toc" aria-label="このページの目次">
+<div class="toc-inner">
+<h2><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg>このページの目次</h2>
+<ul>
+<li><a class="toc-link" href="#適用範囲">適用範囲</a></li>
+<li><a class="toc-link" href="#原則">原則</a></li>
+<li><a class="toc-link" href="#手順">手順</a></li>
+<li><a class="toc-link" href="#コマンドの対応">コマンドの対応</a></li>
+<li><a class="toc-link" href="#注意点">注意点</a></li>
+<li><a class="toc-link" href="#停止して報告する">停止して報告する</a></li>
+<li><a class="toc-link" href="#複数のプロジェクト">複数のプロジェクト</a></li>
+<li><a class="toc-link" href="#連携">連携</a></li>
+</ul>
+</div>
+</aside>
+</div>
+</body>
+</html>

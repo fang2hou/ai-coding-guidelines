@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf1c7">
+<title>TypeScript 检查 · AI 编码指南</title>
+<meta name="description" content="新建的 JavaScript 和 TypeScript 项目统一使用 Bun 内置工具执行 Lint、格式化和类型检查。尚未迁移到 Bun 的项目保留既有检查方案（见 TypeScript 工具链）；部署到 Databricks 的应用则…">
+<link rel="canonical" href="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/typescript-checks.html">
+<link rel="alternate" hreflang="en" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/typescript-checks.html">
+<link rel="alternate" hreflang="zh" href="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/typescript-checks.html">
+<link rel="alternate" hreflang="ja" href="https://fang2hou.github.io/ai-coding-guidelines/ja/toolchain/typescript-checks.html">
+<link rel="alternate" hreflang="x-default" href="https://fang2hou.github.io/ai-coding-guidelines/en/toolchain/typescript-checks.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 编码指南">
+<meta property="og:title" content="TypeScript 检查 · AI 编码指南">
+<meta property="og:description" content="新建的 JavaScript 和 TypeScript 项目统一使用 Bun 内置工具执行 Lint、格式化和类型检查。尚未迁移到 Bun 的项目保留既有检查方案（见 TypeScript 工具链）；部署到 Databricks 的应用则…">
+<meta property="og:url" content="https://fang2hou.github.io/ai-coding-guidelines/zh/toolchain/typescript-checks.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Cpath%20fill-rule%3D'evenodd'%20fill%3D'%233a8b8f'%20d%3D'M14%207h36v50L32%2044%2014%2057V7Zm10%2013h16v4H24v-4Zm0%2010h10v4H24v-4Z'%2F%3E%3C%2Fsvg%3E">
+<script src="../../site.js?v=769ad59e"></script>
+<link rel="stylesheet" href="../../style.css?v=769ad59e">
+</head>
+<body>
+<div class="page-scroll" aria-hidden="true" hidden><div class="page-scroll-thumb"></div></div>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="展开导航菜单">
+<a class="skip-link" href="#main">跳至正文</a>
+<header class="site-header">
+<label class="nav-toggle-label" for="nav-toggle" aria-label="展开导航菜单"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />   <path d="M4 12h16" />   <path d="M4 19h16" /></svg></label>
+<a class="site-title" href="../index.html" aria-label="AI 编码指南"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M7 3.5h18v25l-9-6.5-9 6.5v-25Zm5 6.5h8v2h-8v-2Zm0 5h5v2h-5v-2Z"/></svg><span class="site-title-text">AI 编码指南</span></a>
+<div class="header-actions">
+<button class="toc-toggle" type="button" aria-label="本页目录" title="本页目录" aria-haspopup="dialog" aria-controls="mobile-toc" hidden><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg></button>
+<div class="lang-switch">
+<button class="lang-toggle" type="button" aria-label="语言" title="语言" aria-expanded="false" aria-controls="language-options"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><ellipse cx="12" cy="12" rx="4" ry="10" /></svg></button>
+<nav class="lang-nav" id="language-options" aria-label="语言"><a lang="en" hreflang="en" href="../../en/toolchain/typescript-checks.html">English</a><a lang="zh" hreflang="zh" href="typescript-checks.html" aria-current="true" class="current">中文</a><a lang="ja" hreflang="ja" href="../../ja/toolchain/typescript-checks.html">日本語</a></nav>
+</div>
+<button class="theme-toggle" type="button" data-mode="auto" aria-label="主题: 跟随系统" title="主题: 跟随系统" data-label-theme="主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色"><svg class="theme-icon theme-icon-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" />   <line x1="8" x2="16" y1="21" y2="21" />   <line x1="12" x2="12" y1="17" y2="21" /></svg><svg class="theme-icon theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />   <path d="M12 2v2" />   <path d="M12 20v2" />   <path d="m4.93 4.93 1.41 1.41" />   <path d="m17.66 17.66 1.41 1.41" />   <path d="M2 12h2" />   <path d="M20 12h2" />   <path d="m6.34 17.66-1.41 1.41" />   <path d="m19.07 4.93-1.41 1.41" /></svg><svg class="theme-icon theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></button>
+<a class="repo-link" href="https://github.com/fang2hou/ai-coding-guidelines" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />   <path d="M9 18c-4.51 2-5-2-7-2" /></svg></a>
+</div>
+</header>
+<dialog class="toc-dialog" id="mobile-toc" aria-labelledby="mobile-toc-title">
+<div class="toc-dialog-header"><h2 id="mobile-toc-title">本页目录</h2><button class="toc-dismiss" type="button" aria-label="关闭菜单"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></button></div>
+<nav class="toc-dialog-links" aria-labelledby="mobile-toc-title"></nav>
+</dialog>
+<label class="nav-overlay" for="nav-toggle" aria-hidden="true"></label>
+<div class="layout has-toc">
+<div class="sidebar-shell">
+<aside class="sidebar">
+<nav class="side-nav" aria-label="指南目录">
+<div class="side-top">
+<label class="side-close" for="nav-toggle" title="关闭菜单" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />   <path d="m6 6 12 12" /></svg></label>
+<a class="side-home" href="../index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />   <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span class="side-label">总览</span></a>
+<a class="side-home" href="../index.html#usage-heading"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" />   <path d="m4 17 6-6-6-6" /></svg><span class="side-label">在项目中使用</span></a>
+<a class="side-home" href="../glossary.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />   <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg><span class="side-label">术语表</span></a>
+</div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />   <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg><span class="side-label">核心原则</span></h3><ul>
+<li><a href="../principles/core-principles.html"><span class="side-link-text">核心工程原则</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3" />   <path d="M12 19H3" />   <path d="M14 3v4" />   <path d="M16 17v4" />   <path d="M21 12h-9" />   <path d="M21 19h-5" />   <path d="M21 5h-7" />   <path d="M8 10v4" />   <path d="M8 12H3" /></svg><span class="side-label">工程实践</span></h3><ul>
+<li><a href="../practices/agent-protocol.html"><span class="side-link-text">Agent 操作协议</span></a></li>
+<li><a href="../practices/agents-file.html"><span class="side-link-text">编写 AGENTS.md</span></a></li>
+<li><a href="../practices/architecture-governance.html"><span class="side-link-text">架构治理</span></a></li>
+<li><a href="../practices/change-discipline.html"><span class="side-link-text">变更纪律</span></a></li>
+<li><a href="../practices/coding-standards.html"><span class="side-link-text">编码标准</span></a></li>
+<li><a href="../practices/corner-radius.html"><span class="side-link-text">圆角</span></a></li>
+<li><a href="../practices/dependencies.html"><span class="side-link-text">依赖管理规范</span></a></li>
+<li><a href="../practices/language-policy.html"><span class="side-link-text">语言政策</span></a></li>
+<li><a href="../practices/pipeline.html"><span class="side-link-text">流水线</span></a></li>
+<li><a href="../practices/project-documentation.html"><span class="side-link-text">必备项目文档</span></a></li>
+<li><a href="../practices/security.html"><span class="side-link-text">安全</span></a></li>
+<li><a href="../practices/testing.html"><span class="side-link-text">测试策略</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><span class="side-label">工具链</span></h3><ul>
+<li><a href="bun-migration.html"><span class="side-link-text">迁移到 Bun</span></a></li>
+<li><a href="databricks-apps.html"><span class="side-link-text">使用 TypeScript 开发 Databricks Apps</span></a></li>
+<li><a href="databricks.html"><span class="side-link-text">Databricks</span></a></li>
+<li><a href="git.html"><span class="side-link-text">Git 工作流</span></a></li>
+<li><a href="github-actions.html"><span class="side-link-text">GitHub Actions</span></a></li>
+<li><a href="go.html"><span class="side-link-text">Go 工具链</span></a></li>
+<li><a href="mise.html"><span class="side-link-text">mise</span></a></li>
+<li><a href="python.html"><span class="side-link-text">Python 工具链</span></a></li>
+<li><a href="quality-gates.html"><span class="side-link-text">质量门禁</span></a></li>
+<li><a href="rust.html"><span class="side-link-text">Rust 工具链</span></a></li>
+<li><a href="typescript-checks.html" aria-current="page"><span class="side-link-text">TypeScript 检查</span></a></li>
+<li><a href="typescript.html"><span class="side-link-text">TypeScript 工具链</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />   <rect x="14" y="2" width="8" height="8" rx="1" /></svg><span class="side-label">库与框架</span></h3><ul>
+<li><a href="../libraries/agentation.html"><span class="side-link-text">Agentation</span></a></li>
+<li><a href="../libraries/frontend-framework.html"><span class="side-link-text">前端框架：Vite 与 Next.js</span></a></li>
+<li><a href="../libraries/go-api-stack.html"><span class="side-link-text">Go API 技术栈</span></a></li>
+<li><a href="../libraries/python-api-stack.html"><span class="side-link-text">Python API 技术栈</span></a></li>
+<li><a href="../libraries/svelte.html"><span class="side-link-text">Svelte（Svelte 5 + SvelteKit）</span></a></li>
+<li><a href="../libraries/tailwindcss.html"><span class="side-link-text">Tailwind CSS</span></a></li>
+<li><a href="../libraries/typescript-backend.html"><span class="side-link-text">TypeScript 后端技术栈</span></a></li>
+<li><a href="../libraries/vercel-ai-sdk.html"><span class="side-link-text">Vercel AI SDK</span></a></li>
+</ul></div>
+<div class="side-group">
+<h3><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M3 9h18" />   <path d="M9 21V9" /></svg><span class="side-label">平台规范</span></h3><ul>
+<li><a href="../platforms/liquid-glass-api.html"><span class="side-link-text">Liquid Glass API 参考</span></a></li>
+<li><a href="../platforms/liquid-glass-design.html"><span class="side-link-text">Liquid Glass 设计（Apple 平台）</span></a></li>
+<li><a href="../platforms/liquid-glass-patterns.html"><span class="side-link-text">Liquid Glass 实现模式</span></a></li>
+</ul></div>
+</nav>
+</aside>
+<div class="sidebar-fade sidebar-fade-top" aria-hidden="true"></div>
+<div class="sidebar-fade sidebar-fade-bottom" aria-hidden="true"></div>
+</div>
+<main class="main" id="main">
+<details class="page-toc-inline">
+<summary><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg><span>本页目录</span><svg class="icon toc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<ul>
+<li><a class="toc-link" href="#强制要求">强制要求</a></li>
+<li><a class="toc-link" href="#配置原则">配置原则</a></li>
+<li><a class="toc-link" href="#标准配置">标准配置</a></li>
+<li><a class="toc-link" href="#决定是否保留-override">决定是否保留 override</a></li>
+<li><a class="toc-link" href="#记录-override">记录 override</a></li>
+<li><a class="toc-link" href="#框架补充配置">框架补充配置</a></li>
+<li><a class="toc-link" href="#monorepo-边界">Monorepo 边界</a></li>
+<li><a class="toc-link" href="#运行检查">运行检查</a></li>
+<li><a class="toc-link" href="#联动">联动</a></li>
+</ul>
+</details>
+<article class="doc">
+<div class="doc-meta">
+<a class="meta-cat" href="../index.html#cat-toolchain">工具链</a>
+
+</div>
+<h1 id="typescript-检查">TypeScript 检查<a href="#typescript-检查" class="anchor" aria-hidden="true" tabindex="-1">#</a></h1>
+<h2 id="强制要求">强制要求<a href="#强制要求" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>新建的 JavaScript 和 TypeScript 项目统一使用 Bun 内置工具执行 Lint、格式化和类型检查。尚未迁移到 Bun 的项目保留既有检查方案（见 <a href="typescript.html">TypeScript 工具链</a>）；部署到 Databricks 的应用则遵循<a href="databricks-apps.html">使用 TypeScript 开发 Databricks Apps</a>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>命令</th>
+<th>修复</th>
+<th>何时失败</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lint</td>
+<td><code>bun lint</code></td>
+<td><code>bun lint --fix</code></td>
+<td>默认仅在报错时失败；设置 <code>maxWarnings = 0</code> 后警告也算失败</td>
+</tr>
+<tr>
+<td>格式</td>
+<td><code>bun fmt --check</code></td>
+<td><code>bun fmt</code></td>
+<td>存在格式不一致的文件</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>bun check</code></td>
+<td>无</td>
+<td>根 <code>tsconfig.json</code> 覆盖的项目中存在类型错误</td>
+</tr>
+</tbody>
+</table>
+</div><p>按<a href="quality-gates.html">质量门禁</a>的要求，将这些检查封装为 mise 任务。</p>
+<h2 id="配置原则">配置原则<a href="#配置原则" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>默认配置就是标准。任何偏离默认值的设置都是 override，每条 override 都必须能用一句话说清理由。</p>
+<ul>
+<li>起步时不额外添加规则、插件或规则分类。Bun 默认已启用 ESLint 与 typescript-eslint 的推荐规则；项目依赖包含 <code>react</code> 时，还会自动启用 React Hooks 规则。</li>
+<li>起步时不修改任何格式化选项。代码风格偏好不能作为添加 override 的理由。</li>
+<li>不要显式写出与默认值相同的配置项。</li>
+<li>不要从旧项目或模板照搬配置。</li>
+</ul>
+<h2 id="标准配置">标准配置<a href="#标准配置" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>每个新项目的 <code>bunfig.toml</code>：</p>
+<div class="code-block" data-lang="toml"><pre><code class="language-toml"><span class="hljs-section">[install]</span>
+<span class="hljs-attr">minimumReleaseAge</span> = <span class="hljs-string">&quot;1d&quot;</span>
+
+<span class="hljs-section">[lint]</span>
+<span class="hljs-attr">typeAware</span> = <span class="hljs-literal">true</span>
+<span class="hljs-attr">maxWarnings</span> = <span class="hljs-number">0</span>
+</code></pre>
+</div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设置</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>minimumReleaseAge</code></td>
+<td>避开刚发布不久的新版本包</td>
+</tr>
+<tr>
+<td><code>typeAware</code></td>
+<td>必须借助类型信息才能检出未 <code>await</code> 的 Promise</td>
+</tr>
+<tr>
+<td><code>maxWarnings = 0</code></td>
+<td>让未使用变量等警告同样触发检查失败</td>
+</tr>
+</tbody>
+</table>
+</div><p><code>require-await</code> 属于类型感知规则，连仅为契合返回 Promise 的接口而声明为 <code>async</code> 的方法也会报错；项目中这类方法较多时，可单独关闭该规则。</p>
+<h2 id="决定是否保留-override">决定是否保留 override<a href="#决定是否保留-override" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>无论是现有的还是新提议的 override，都按以下步骤评估：</p>
+<ol>
+<li>删除该项配置，运行全部检查。</li>
+<li>不能只看检查变绿。部分配置影响的是构建产物或编辑器诊断，因此还需比对修改前后的生产构建产物，并用标准 <code>tsc</code> 运行一次。</li>
+<li>故意引入一处该配置原本防范的错误，确认仍有检查能够拦截。</li>
+<li>如果删掉后报错，但只需小幅修改代码且不影响代码质量即可解决，应修改代码而非保留配置。</li>
+<li>确需保留时，将作用范围收窄到最少的文件，并记录理由。</li>
+</ol>
+<p>精简配置时须守住两条底线：</p>
+<ul>
+<li>比默认规则更严格的选项，即使当前代码不报错也要保留；删掉只省一行配置，却少了一道检查。</li>
+<li>绝不为了缩短配置文件而添加大范围忽略、降低严格程度或整类关闭规则。</li>
+</ul>
+<p><code>&quot;type&quot;: &quot;module&quot;</code> 和 <code>noEmit</code> 说明了为什么单看命令行检查还不够：不比对生产构建产物或编辑器报错，这两项看上去都像多余配置。</p>
+<h2 id="记录-override">记录 override<a href="#记录-override" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>在 <code>DEVELOPMENT.md</code> 中列出每条 override，写明三项内容：配置项、保留理由、何时可以移除。配置文件本身保持零注释。按上述步骤评估后仍写不出理由的 override，直接删除。</p>
+<p>“标准配置”中的设置已在本文说明，项目里无需重复记录。</p>
+<h2 id="框架补充配置">框架补充配置<a href="#框架补充配置" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>只有项目用到对应框架时才添加。</p>
+<h3 id="tailwind-css">Tailwind CSS<a href="#tailwind-css" class="anchor" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>类名排序由 <code>bun fmt</code> 负责，不要再为此添加 Lint 插件。排序默认关闭。开启时要指向声明了项目 <code>@theme</code> 令牌的 CSS 文件，否则基于自定义令牌的类名会被当作未知类名排序：</p>
+<div class="code-block" data-lang="toml"><pre><code class="language-toml"><span class="hljs-section">[fmt.sortTailwindcss]</span>
+<span class="hljs-attr">stylesheet</span> = <span class="hljs-string">&quot;./src/styles.css&quot;</span>
+</code></pre>
+</div><h3 id="playwright">Playwright<a href="#playwright" class="anchor" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>只对 E2E 文件加载 <code>eslint-plugin-playwright</code>。等待网络空闲或固定时长是测试偶发失败的常见原因，而 Bun 没有对应的内置规则：</p>
+<div class="code-block" data-lang="toml"><pre><code class="language-toml"><span class="hljs-section">[lint]</span>
+<span class="hljs-attr">typeAware</span> = <span class="hljs-literal">true</span>
+<span class="hljs-attr">maxWarnings</span> = <span class="hljs-number">0</span>
+<span class="hljs-attr">plugins</span> = [<span class="hljs-string">&quot;eslint-plugin-playwright&quot;</span>]
+
+<span class="hljs-section">[[lint.overrides]]</span>
+<span class="hljs-attr">files</span> = [<span class="hljs-string">&quot;e2e/**&quot;</span>]
+<span class="hljs-attr">rules</span> = { <span class="hljs-string">&quot;playwright/no-networkidle&quot;</span> = <span class="hljs-string">&quot;error&quot;</span>, <span class="hljs-string">&quot;playwright/no-wait-for-timeout&quot;</span> = <span class="hljs-string">&quot;error&quot;</span> }
+</code></pre>
+</div><p>该插件的规则以 JavaScript 运行，比内置规则慢。以上配置已用 2.12.3 版验证；使用其他 npm 插件前先自行测试。</p>
+<h3 id="vue-svelte-与-astro">Vue、Svelte 与 Astro<a href="#vue-svelte-与-astro" class="anchor" aria-hidden="true" tabindex="-1">#</a></h3>
+<p><code>bun fmt</code> 可以格式化 <code>.vue</code> 和 <code>.svelte</code> 文件，但 <code>bun lint</code> 只检查 JavaScript 和 TypeScript 文件。类型检查保留框架自带的工具（例如 <code>svelte-check</code>），在 <code>typecheck</code> 任务中与 <code>bun check</code> 一起运行。</p>
+<h2 id="monorepo-边界">Monorepo 边界<a href="#monorepo-边界" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>隔离安装已经能阻止包导入自己没有声明的依赖。再加两条规则补上剩余的漏洞：</p>
+<div class="code-block" data-lang="toml"><pre><code class="language-toml"><span class="hljs-section">[lint.rules]</span>
+<span class="hljs-attr">&quot;import/no-relative-packages&quot;</span> = <span class="hljs-string">&quot;error&quot;</span>
+
+<span class="hljs-section">[[lint.overrides]]</span>
+<span class="hljs-attr">files</span> = [<span class="hljs-string">&quot;packages/**&quot;</span>]
+<span class="hljs-attr">rules</span> = { <span class="hljs-string">&quot;no-restricted-imports&quot;</span> = [<span class="hljs-string">&quot;error&quot;</span>, { paths = [<span class="hljs-string">&quot;bun&quot;</span>], patterns = [<span class="hljs-string">&quot;bun:*&quot;</span>] }] }
+</code></pre>
+</div><ul>
+<li><code>import/no-relative-packages</code> 禁止跨子包使用相对路径导入，防止绕过隔离安装的依赖边界。</li>
+<li><code>no-restricted-imports</code> 禁止在与宿主无关的通用代码中导入 <code>&quot;bun&quot;</code> 和 <code>&quot;bun:*&quot;</code> 模块（注意：该规则无法拦截动态 <code>import()</code> 和 <code>require()</code>）。</li>
+<li>Bun 没有限制子包间依赖方向的内置选项；如需约束依赖流向，可编写简短脚本检查各包的 <code>package.json</code>。</li>
+</ul>
+<h2 id="运行检查">运行检查<a href="#运行检查" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><code>package.json</code> 中的脚本绝不命名为 <code>lint</code>、<code>fmt</code> 或 <code>check</code>，否则 <code>bun lint</code>、<code>bun fmt</code> 和 <code>bun check</code> 会执行同名脚本，而非内置工具。</li>
+<li>已经存在同名脚本时，传入 <code>--no-script</code> 调用内置工具。</li>
+<li>只要不影响代码生成工具，生成的文件也应纳入格式化而非忽略，以便用一条命令覆盖整个仓库。</li>
+<li>在代码中只能针对单行关闭规则，并写明理由：<code>// eslint-disable-next-line &lt;rule&gt; -- &lt;reason&gt;</code>。</li>
+<li>Bun 不提供 Lint 与格式化的 language server，编辑器仍调用标准 TypeScript，因此 <code>tsconfig.json</code> 必须兼容标准 TypeScript。</li>
+</ul>
+<h3 id="不采用的替代方案">不采用的替代方案<a href="#不采用的替代方案" class="anchor" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>新项目禁止使用：</p>
+<ul>
+<li>ESLint 或 oxlint；使用 <code>bun lint</code></li>
+<li>Prettier 或 oxfmt；使用 <code>bun fmt</code></li>
+<li>Biome</li>
+</ul>
+<p>不要仅因模板生成了它们就保留。</p>
+<h2 id="联动">联动<a href="#联动" class="anchor" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul>
+<li><a href="typescript.html">TypeScript 工具链</a></li>
+<li><a href="bun-migration.html">迁移到 Bun</a></li>
+<li><a href="quality-gates.html">质量门禁</a></li>
+<li><a href="../practices/testing.html">测试策略</a></li>
+</ul>
+
+</article>
+<section class="related-section" aria-label="关联指南">
+<h2>关联指南</h2>
+<div class="related-grid">
+<div class="related-group">
+<h3>本文引用的指南</h3>
+<ul class="related-list">
+<li><a class="related-link" href="typescript.html"><span class="related-cat">工具链</span><span class="related-title">TypeScript 工具链</span></a></li>
+<li><a class="related-link" href="databricks-apps.html"><span class="related-cat">工具链</span><span class="related-title">使用 TypeScript 开发 Databricks Apps</span></a></li>
+<li><a class="related-link" href="quality-gates.html"><span class="related-cat">工具链</span><span class="related-title">质量门禁</span></a></li>
+<li><a class="related-link" href="bun-migration.html"><span class="related-cat">工具链</span><span class="related-title">迁移到 Bun</span></a></li>
+<li><a class="related-link" href="../practices/testing.html"><span class="related-cat">工程实践</span><span class="related-title">测试策略</span></a></li>
+</ul>
+</div>
+<div class="related-group">
+<h3>引用本文的指南</h3>
+<ul class="related-list">
+<li><a class="related-link" href="../practices/agent-protocol.html"><span class="related-cat">工程实践</span><span class="related-title">Agent 操作协议</span></a></li>
+<li><a class="related-link" href="../practices/testing.html"><span class="related-cat">工程实践</span><span class="related-title">测试策略</span></a></li>
+<li><a class="related-link" href="bun-migration.html"><span class="related-cat">工具链</span><span class="related-title">迁移到 Bun</span></a></li>
+<li><a class="related-link" href="quality-gates.html"><span class="related-cat">工具链</span><span class="related-title">质量门禁</span></a></li>
+<li><a class="related-link" href="typescript.html"><span class="related-cat">工具链</span><span class="related-title">TypeScript 工具链</span></a></li>
+<li><a class="related-link" href="../libraries/tailwindcss.html"><span class="related-cat">库与框架</span><span class="related-title">Tailwind CSS</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+<nav class="page-nav" aria-label="上一篇 / 下一篇">
+<a class="page-nav-prev" href="rust.html"><span>上一篇 · 工具链</span><strong>Rust 工具链</strong></a>
+<a class="page-nav-next" href="typescript.html"><span>下一篇 · 工具链</span><strong>TypeScript 工具链</strong></a>
+</nav>
+</main>
+<aside class="page-toc" aria-label="本页目录">
+<div class="toc-inner">
+<h2><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01" />   <path d="M3 12h.01" />   <path d="M3 19h.01" />   <path d="M8 5h13" />   <path d="M8 12h13" />   <path d="M8 19h13" /></svg>本页目录</h2>
+<ul>
+<li><a class="toc-link" href="#强制要求">强制要求</a></li>
+<li><a class="toc-link" href="#配置原则">配置原则</a></li>
+<li><a class="toc-link" href="#标准配置">标准配置</a></li>
+<li><a class="toc-link" href="#决定是否保留-override">决定是否保留 override</a></li>
+<li><a class="toc-link" href="#记录-override">记录 override</a></li>
+<li><a class="toc-link" href="#框架补充配置">框架补充配置</a></li>
+<li><a class="toc-link" href="#monorepo-边界">Monorepo 边界</a></li>
+<li><a class="toc-link" href="#运行检查">运行检查</a></li>
+<li><a class="toc-link" href="#联动">联动</a></li>
+</ul>
+</div>
+</aside>
+</div>
+</body>
+</html>
