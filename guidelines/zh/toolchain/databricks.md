@@ -1,10 +1,10 @@
 ---
 id: toolchain/databricks
 lang: zh
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: 90d061d2
+digest: 67ba8d09
 ---
 
 # Databricks
@@ -25,24 +25,15 @@ digest: 90d061d2
 
 ## 部署文件
 
-Databricks 部署 YAML 和相关部署配置统一放在：
+- `databricks.yml` 放在 bundle 的根目录，`app.yaml` 放在应用的根目录。Databricks CLI 和平台都在这些位置查找它们。
+- 用 Declarative Automation Bundles 描述 Jobs、Apps 及其部署目标，不要在 workspace 中手动配置。
 
-```text
-/deploy
-```
+## Apps
 
-部署配置应匹配当前支持的 Databricks Apps 部署模型，并与项目的环境要求保持一致。
+Databricks 项目遵循平台自己的工具链和最佳实践，即使它们与本指南的其他部分不同。
 
-## TypeScript 应用
-
-Databricks 上的 TypeScript 应用与其他项目一样使用 Bun：包管理、运行时和检查都是如此。遵循 [TypeScript 工具链](../toolchain/typescript.md)。
-
-- 在部署用的 `package.json` 中把 `bun` 列入 `dependencies`，版本与 `mise.toml` 保持一致。平台列出的预装工具中没有 Bun。
-- 让 `build` 和 `start` 脚本调用 `bun`。平台在部署时运行 `build`；`app.yaml` 没有设置 `command` 时运行 `start`。
-- 这两个脚本需要的包都放在 `dependencies` 中。设置了 `NODE_ENV=production` 时，平台会跳过 `devDependencies`。
-- 部署用的 `package.json` 要固定精确版本，不要使用 `catalog:` 或 `workspace:`。平台的安装步骤不读取 `bun.lock`，间接依赖的版本在两次部署之间仍可能变化。
-
-Databricks Apps 的文档（2026-12）没有提到 Bun，以上做法只在本地验证过。首次正式发布前，先部署一个试验应用，确认安装、构建和启动都正常。如果某个环节无法使用 Bun，应停下来询问用户，不要自行换用其他工具。
+- TypeScript 应用：遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md)，使用 Node.js 22 和 pnpm，不使用 Bun。
+- Python 应用：提交 `pyproject.toml` 和 `uv.lock`，不要添加 `requirements.txt`，否则它会优先生效。声明全部依赖；平台预装的库已弃用。
 
 ## 权限
 

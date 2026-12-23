@@ -1,10 +1,10 @@
 ---
 id: toolchain/typescript
 lang: en
-version: 9
+version: 10
 source-lang: en
 status: active
-digest: 6e7e44fd
+digest: 7273a4a5
 ---
 
 # TypeScript Toolchain
@@ -46,6 +46,7 @@ Keep something next to Bun, or choose another toolchain, in these cases:
 | Type checking `.vue`, `.svelte`, or `.astro` files         | Keep the framework's own checker; `bun check` needs content mappers and `--runExternalCode` for them |
 | A web app that relies on a bundler's dev server or plugins | Keep the bundler and run it with `bun --bun <tool>`; verified with Vite 8                            |
 | Yarn Plug'n'Play                                           | Not supported by `bun check`                                                                         |
+| Apps deployed to Databricks                                | Do not use Bun; follow [Databricks Apps with TypeScript](../toolchain/databricks-apps.md)            |
 | Tool versions, commit message checks, secret scans, hooks  | Keep mise, Cocogitto, gitleaks, and prek                                                             |
 
 The setup in this document was verified with Bun 1.5.0 on macOS arm64 and in a Linux arm64 container (2026-12). Windows, Linux x64, private registries, publishing to npm, hosted CI, `bun compile`, and repositories with more than a few hundred source files were not tested. Try them in the project before relying on them.

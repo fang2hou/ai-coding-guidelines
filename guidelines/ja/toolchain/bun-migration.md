@@ -1,10 +1,10 @@
 ---
 id: toolchain/bun-migration
 lang: ja
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: 715f3acf
+digest: af7333ef
 ---
 
 # Bun への移行
@@ -14,6 +14,8 @@ digest: 715f3acf
 この文書は、既存プロジェクトを pnpm、oxlint、oxfmt、`tsc` から Bun へ移行する手順を示す。移行は 1 プロジェクトずつ段階的に進める。未移行のプロジェクトは独自の規約に従い、違反とはみなさない。
 
 AI エージェントは、対象プロジェクトの移行についてユーザーの確認を得てから作業を始める。ユーザーが Bun を使いたい意向を示した場合（関連する skill の呼び出しや、プロンプトでの言及など）は、まず確認する。そうした意向がなければ、プロジェクトの既存ツールを使い続ける。
+
+Databricks にデプロイするアプリは移行せず、[TypeScript による Databricks Apps 開発](../toolchain/databricks-apps.md)に従う。
 
 始める前に [Bun だけでは足りない場合](../toolchain/typescript.md)を確認する。`tsc` やフレームワーク付属のチェッカーを残したまま、それ以外を移行してもよい。
 

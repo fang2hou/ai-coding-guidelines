@@ -1,10 +1,10 @@
 ---
 id: libraries/typescript-backend
 lang: ja
-version: 4
+version: 5
 source-lang: en
 status: active
-digest: 19b959f8
+digest: a3073acd
 ---
 
 # TypeScript バックエンド
@@ -65,8 +65,8 @@ digest: 19b959f8
 ### デプロイ先の既定値
 
 - 個人プロジェクトのデプロイ先は Cloudflare Workers とする。Hono は Workers に標準で対応しており、コアを Web 標準 API に保てば、同じサービスをローカルの Bun でも動かせる。
-- 仕事のプロジェクトのデプロイ先は Databricks Apps とし、そこでも Bun で動かす。[Databricks](../toolchain/databricks.md) に従う。
-- Databricks のドキュメントが Express を挙げていても、Express を採用しない方針は変わらない。
+- 仕事のプロジェクトのデプロイ先は Databricks Apps とし、[TypeScript による Databricks Apps 開発](../toolchain/databricks-apps.md)に従って Node.js 22 上で AppKit を使う。AppKit は Express を基盤としているため、Express を採用しない方針は AppKit アプリには適用しない。
+- このプラットフォームで AppKit を必要としない API では、Node.js 22 上で `@hono/node-server` 経由で Hono を使う。
 - データと AI を中心とする Databricks のワークロードは、[Python API スタック](../libraries/python-api-stack.md)に従い、引き続き Python で扱う。TypeScript サービスは、明確に導入価値がある場合に限って追加する。
 
 ## 連携

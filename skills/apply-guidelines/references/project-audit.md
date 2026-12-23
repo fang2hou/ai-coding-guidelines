@@ -15,7 +15,7 @@ Collect, without modifying anything:
 1. Runtimes and tools: `mise.toml` / `.mise.toml` (or absence), `.tool-versions`.
 2. Package managers: `bun.lock`, `pnpm-lock.yaml`, `uv.lock`, `package-lock.json`, `yarn.lock`, `requirements.txt`, `Pipfile`, `poetry.lock`.
 3. Lint/format configs: `bunfig.toml` (`[lint]`, `[fmt]`), every override in it and its recorded reason, `.oxlintrc.json`, oxfmt config, `pyproject.toml` `[tool.ruff]`, `.golangci.yml`, `rustfmt.toml`, and any banned-tool configs (`.eslintrc*`, `biome.json`, `.prettierrc*`).
-4. Stack markers: framework dependencies in `package.json` / `pyproject.toml`, `components/ui` presence, `app.yaml` (Databricks), `wrangler.toml` (Workers).
+4. Stack markers: framework dependencies in `package.json` / `pyproject.toml`, `components/ui` presence, `app.yaml` or `databricks.yml` (Databricks), `wrangler.toml` (Workers).
 5. Gates: `prek.toml` or `.pre-commit-config.yaml`, CI jobs, mise tasks.
 6. CI/CD: every workflow file under `.github/workflows/` (or the project's CI config): triggers, action pins (`uses:` lines), workflow/job/step names, `permissions`, `timeout-minutes`, `concurrency`, and any `${{ }}` interpolation of untrusted input into `run:` scripts.
 7. Frontend structure: where kit or copy-in components and custom components live.
@@ -27,17 +27,18 @@ Every inventory area maps to governing documents. Read every mapped document
 before classifying that area; an area classified without its documents read is
 an unrun audit.
 
-| Inventory area                                    | Governing documents                                                                      |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Runtimes and tools                                | toolchain/mise + the toolchain document per language                                     |
-| Package managers                                  | toolchain/typescript, toolchain/bun-migration (existing pnpm projects), toolchain/python |
-| Lint/format configs                               | toolchain document per language, toolchain/typescript-checks, toolchain/quality-gates    |
-| Gates (hooks, CI jobs, mise tasks)                | toolchain/quality-gates                                                                  |
-| CI/CD                                             | practices/pipeline, toolchain/github-actions, toolchain/quality-gates, toolchain/git     |
-| Stack markers                                     | the libraries/ document for each detected stack                                          |
-| Frontend structure                                | libraries/tailwindcss (when present)                                                     |
-| Code quality sample                               | practices/coding-standards, practices/language-policy                                    |
-| Project docs (README, CONTRIBUTING, ARCHITECTURE) | practices/project-documentation                                                          |
+| Inventory area                                    | Governing documents                                                                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Runtimes and tools                                | toolchain/mise + the toolchain document per language                                                                                 |
+| Package managers                                  | toolchain/typescript, toolchain/bun-migration (existing pnpm projects), toolchain/python                                             |
+| Lint/format configs                               | toolchain document per language, toolchain/typescript-checks, toolchain/quality-gates                                                |
+| Gates (hooks, CI jobs, mise tasks)                | toolchain/quality-gates                                                                                                              |
+| CI/CD                                             | practices/pipeline, toolchain/github-actions, toolchain/quality-gates, toolchain/git                                                 |
+| Stack markers                                     | the libraries/ document for each detected stack                                                                                      |
+| Databricks projects                               | toolchain/databricks, and toolchain/databricks-apps for TypeScript apps; these replace toolchain/typescript-checks and the Bun rules |
+| Frontend structure                                | libraries/tailwindcss (when present)                                                                                                 |
+| Code quality sample                               | practices/coding-standards, practices/language-policy                                                                                |
+| Project docs (README, CONTRIBUTING, ARCHITECTURE) | practices/project-documentation                                                                                                      |
 
 For each mapped document, decide per finding:
 

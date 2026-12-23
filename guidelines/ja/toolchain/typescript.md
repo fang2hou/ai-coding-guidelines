@@ -1,10 +1,10 @@
 ---
 id: toolchain/typescript
 lang: ja
-version: 9
+version: 10
 source-lang: en
 status: active
-digest: 3cac1d94
+digest: 6b5cac31
 ---
 
 # TypeScript ツールチェーン
@@ -46,6 +46,7 @@ TypeScript と Python は、ライブラリと AI エージェントのエコシ
 | `.vue`、`.svelte`、`.astro` ファイルの型チェック                             | フレームワーク付属のチェッカーを残す。`bun check` で検査するには content mapper と `--runExternalCode` が要る |
 | バンドラーの開発サーバーやプラグインに依存する Web アプリ                    | バンドラーを残し、`bun --bun <tool>` で実行する。Vite 8 で確認済み                                            |
 | Yarn Plug'n'Play                                                             | `bun check` は対応していない                                                                                  |
+| Databricks にデプロイするアプリ                                              | Bun を使わず、[TypeScript による Databricks Apps 開発](../toolchain/databricks-apps.md)に従う                 |
 | ツールのバージョン、コミットメッセージ検証、シークレットスキャニング、フック | mise、Cocogitto、gitleaks、prek を使い続ける                                                                  |
 
 この文書の構成は、Bun 1.5.0 を使って macOS arm64 と Linux arm64 コンテナで確認した（2026-12）。Windows、Linux x64、プライベートレジストリ、npm への公開、ホスト型 CI、`bun compile`、ソースファイルが数百を超えるリポジトリは未検証である。採用する前にプロジェクト内で試すこと。

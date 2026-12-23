@@ -1,17 +1,17 @@
 ---
 id: toolchain/typescript-checks
 lang: en
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: 45b72c9e
+digest: 9f7c1028
 ---
 
 # TypeScript Checks
 
 ## Mandate
 
-New JavaScript and TypeScript projects lint, format, and type check with the tools built into Bun. A project that has not moved to Bun keeps its own checks; see [TypeScript Toolchain](../toolchain/typescript.md).
+New JavaScript and TypeScript projects lint, format, and type check with the tools built into Bun. A project that has not moved to Bun keeps its own checks; see [TypeScript Toolchain](../toolchain/typescript.md). An app deployed to Databricks uses the checks in [Databricks Apps with TypeScript](../toolchain/databricks-apps.md).
 
 | Check  | Command           | Fix              | Fails on                                                      |
 | ------ | ----------------- | ---------------- | ------------------------------------------------------------- |

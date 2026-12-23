@@ -1,17 +1,17 @@
 ---
 id: toolchain/typescript-checks
 lang: zh
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: cfa2df7a
+digest: 7d2e101e
 ---
 
 # TypeScript 检查
 
 ## 强制要求
 
-新的 JavaScript 和 TypeScript 项目使用 Bun 内置的工具做 Lint、格式化和类型检查。尚未迁移到 Bun 的项目保留自己的检查方式，见 [TypeScript 工具链](../toolchain/typescript.md)。
+新的 JavaScript 和 TypeScript 项目使用 Bun 内置的工具做 Lint、格式化和类型检查。尚未迁移到 Bun 的项目保留自己的检查方式，见 [TypeScript 工具链](../toolchain/typescript.md)。部署到 Databricks 的应用使用[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md) 中的检查。
 
 | 检查 | 命令              | 修复             | 何时失败                                           |
 | ---- | ----------------- | ---------------- | -------------------------------------------------- |

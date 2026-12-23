@@ -1,10 +1,10 @@
 ---
 id: toolchain/bun-migration
 lang: en
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: ebe92b54
+digest: 945ffc60
 ---
 
 # Migrating to Bun
@@ -14,6 +14,8 @@ digest: ebe92b54
 This document moves an existing project from pnpm, oxlint, oxfmt, and `tsc` to Bun. Projects migrate gradually, one at a time. An unmigrated project follows its own conventions and is not a violation.
 
 An agent starts a migration only after the user confirms it for that project. When the user signals interest in Bun, for example by invoking a related skill or mentioning it in a prompt, ask first. Without such a signal, keep using the project's current tools.
+
+Do not migrate an app deployed to Databricks; it follows [Databricks Apps with TypeScript](../toolchain/databricks-apps.md).
 
 Check [When Bun is not enough](../toolchain/typescript.md) before starting. A project may keep `tsc` or a framework checker and still move everything else.
 

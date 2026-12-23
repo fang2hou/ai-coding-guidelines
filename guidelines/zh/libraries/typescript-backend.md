@@ -1,10 +1,10 @@
 ---
 id: libraries/typescript-backend
 lang: zh
-version: 4
+version: 5
 source-lang: en
 status: active
-digest: 53e2ffd6
+digest: 70da3c4a
 ---
 
 # TypeScript 后端技术栈
@@ -65,8 +65,8 @@ digest: 53e2ffd6
 ### 部署默认值
 
 - 个人项目部署到 Cloudflare Workers：Hono 对 Workers 提供一流支持，核心层只使用 Web 标准 API，因此同一服务也能在本地 Bun 上运行。
-- 工作项目部署到 Databricks Apps，同样使用 Bun 运行，遵循 [Databricks](../toolchain/databricks.md)。
-- 即使 Databricks 的平台文档列出了 Express，也不改变不采用 Express 的结论。
+- 工作项目部署到 Databricks Apps，遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md)，在 Node.js 22 上使用 AppKit。AppKit 基于 Express 构建，因此不采用 Express 的结论不适用于 AppKit 应用。
+- 该平台上不需要 AppKit 的 API，在 Node.js 22 上通过 `@hono/node-server` 使用 Hono。
 - 数据和 AI 密集型 Databricks 工作负载仍属于 [Python API 技术栈](../libraries/python-api-stack.md) 的适用范围；只有在 TypeScript 服务确实有明确价值时，才在这类工作负载中增加。
 
 ## 联动

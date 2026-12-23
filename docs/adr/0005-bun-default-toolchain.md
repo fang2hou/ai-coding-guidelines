@@ -19,7 +19,8 @@ that needs approval. This decision is that approval.
 - New JavaScript and TypeScript projects use Bun as runtime, package manager,
   linter, formatter, and type checker. mise still pins versions and owns the
   repository commands.
-- Databricks projects use Bun too, with no Node.js or pnpm exception.
+- Apps deployed to Databricks are not covered; see
+  [ADR-0006](./0006-databricks-platform-toolchain.md).
 - Existing pnpm projects migrate gradually. An unmigrated project is not a
   violation. An agent migrates a project only after the user confirms it.
 - Tool defaults are the standard configuration. Every override needs a recorded
@@ -45,11 +46,8 @@ that needs approval. This decision is that approval.
 - The lint, format, and type check commands are recent. Agents must read the
   current help or documentation instead of relying on memory.
 - Declaration output and framework file types still need their own tools.
-- The Databricks Apps documentation does not mention Bun, and the setup has not
-  been tested there. A trial deployment is needed before the first release.
 
 ## Review Triggers
 
-- A trial deployment shows that a Databricks Apps stage cannot work with Bun.
 - A Bun release breaks the published configuration or drops a built-in check.
 - This repository is ready to migrate its own toolchain.

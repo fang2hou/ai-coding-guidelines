@@ -1,10 +1,10 @@
 ---
 id: toolchain/typescript
 lang: zh
-version: 9
+version: 10
 source-lang: en
 status: active
-digest: 4675488f
+digest: 9925dd9e
 ---
 
 # TypeScript 工具链
@@ -40,13 +40,14 @@ TypeScript 和 Python 是 AI 辅助开发的默认语言，因为它们的库生
 
 遇到以下情况时，在 Bun 之外保留其他工具，或改用别的工具链：
 
-| 需求                                          | 做法                                                                                   |
-| --------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 发布 `.d.ts` 文件                             | `bun check` 只做检查；保留 `tsc` 生成声明文件                                          |
-| 检查 `.vue`、`.svelte` 或 `.astro` 文件的类型 | 保留框架自带的检查工具；`bun check` 需要配置 content mapper 并传入 `--runExternalCode` |
-| Web 应用依赖打包器的开发服务器或插件          | 保留打包器，用 `bun --bun <tool>` 运行；已用 Vite 8 验证                               |
-| Yarn Plug'n'Play                              | `bun check` 不支持                                                                     |
-| 工具版本、提交信息校验、凭据扫描、钩子管理    | 继续使用 mise、Cocogitto、gitleaks 和 prek                                             |
+| 需求                                          | 做法                                                                                    |
+| --------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 发布 `.d.ts` 文件                             | `bun check` 只做检查；保留 `tsc` 生成声明文件                                           |
+| 检查 `.vue`、`.svelte` 或 `.astro` 文件的类型 | 保留框架自带的检查工具；`bun check` 需要配置 content mapper 并传入 `--runExternalCode`  |
+| Web 应用依赖打包器的开发服务器或插件          | 保留打包器，用 `bun --bun <tool>` 运行；已用 Vite 8 验证                                |
+| Yarn Plug'n'Play                              | `bun check` 不支持                                                                      |
+| 部署到 Databricks 的应用                      | 不使用 Bun；遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md) |
+| 工具版本、提交信息校验、凭据扫描、钩子管理    | 继续使用 mise、Cocogitto、gitleaks 和 prek                                              |
 
 本文的配置已用 Bun 1.5.0 在 macOS arm64 和 Linux arm64 容器中验证（2026-12）。Windows、Linux x64、私有 registry、发布到 npm、托管 CI、`bun compile`，以及源文件超过几百个的仓库都没有测试过，采用前先在项目里试一遍。
 
