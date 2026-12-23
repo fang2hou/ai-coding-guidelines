@@ -4,7 +4,7 @@ lang: ja
 version: 3
 source-lang: en
 status: active
-digest: 28e71b70
+digest: df05fca5
 ---
 
 # Databricks
@@ -30,7 +30,7 @@ digest: 28e71b70
 
 ## Apps
 
-Databricks のプロジェクトは、本ガイドラインの他の部分と異なる場合でも、プラットフォーム標準のツールチェーンとベストプラクティスに従う。
+Databricks のプロジェクトは、本ガイドラインの他の規約と異なる点があっても、プラットフォーム標準のツールチェーンとベストプラクティスに従う。
 
 - TypeScript アプリ：[TypeScript による Databricks Apps 開発](../toolchain/databricks-apps.md)に従う。Bun ではなく Node.js 22 と pnpm を使う。
 - Python アプリ：`pyproject.toml` と `uv.lock` をコミットし、優先して使われてしまう `requirements.txt` は追加しない。依存関係はすべて宣言する。プリインストール済みのライブラリは非推奨である。

@@ -4,7 +4,7 @@ lang: ja
 version: 7
 source-lang: en
 status: active
-digest: 6f52a847
+digest: 888fe91d
 ---
 
 # 品質ゲート
@@ -52,7 +52,7 @@ format check -> bun fmt --check / ruff format --check
 typecheck    -> bun check
 ```
 
-これらは新規プロジェクトのデフォルトである。TypeScript のチェックとその設定は [TypeScript のチェック](../toolchain/typescript-checks.md)に定める。Bun に移行していない既存プロジェクトでは、同じタスクを独自のツールに対応させる。
+以上は新規プロジェクトのデフォルト構成であり、TypeScript のチェックと設定の詳細は [TypeScript のチェック](../toolchain/typescript-checks.md)に定める。Bun 未移行の既存プロジェクトでは、同じタスク名を現在使っているツールに割り当てる。
 
 ## チェックを高速に保つ
 

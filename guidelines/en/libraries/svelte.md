@@ -4,7 +4,7 @@ lang: en
 version: 4
 source-lang: en
 status: active
-digest: 52168fa9
+digest: 159a6840
 ---
 
 # Svelte (Svelte 5 + SvelteKit)
@@ -61,7 +61,7 @@ default: production frontends stay on the React stacks selected in
   the official AGENTS.md instructions for the Svelte MCP tools into the
   project.
 - Register the official MCP server (`bunx @sveltejs/mcp`). When unsure of syntax, call `list-sections` and `get-documentation` instead of guessing from memory. Run `svelte-autofixer` on every component you write or edit until it reports no issues.
-- Type check with `svelte-check` next to `bun check`: `bun check` does not read `.svelte` files without extra setup. The scaffold names its `svelte-check` script `check`, so rename it (for example `check:svelte`), or `bun check` runs that script instead.
+- Run `svelte-check` alongside `bun check` for type checking, because `bun check` does not inspect `.svelte` files out of the box. Rename the scaffold's `check` script (for example, to `check:svelte`); otherwise `bun check` runs that script instead of Bun's type checker.
 - Runes mode only; never emit legacy syntax. In particular:
   - `$derived` (or `$derived.by`) for computed values — never a `$effect`
     that assigns state; effects are an escape hatch for true side effects.

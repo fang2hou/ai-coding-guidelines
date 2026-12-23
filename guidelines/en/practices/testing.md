@@ -4,7 +4,7 @@ lang: en
 version: 3
 source-lang: en
 status: active
-digest: bd566672
+digest: a14a9b18
 ---
 
 # Testing Strategy
@@ -39,7 +39,7 @@ Use realistic test data. When production-like data helps, anonymize or sanitize 
 
 Keep E2E suites fast. Add tests only when the confidence they provide justifies the extra time spent running [Quality Gates](../toolchain/quality-gates.md).
 
-For projects using Playwright, lint the E2E files for unreliable waits; the setup is in [TypeScript Checks](../toolchain/typescript-checks.md).
+For projects using Playwright, lint E2E files for unreliable waits; see [TypeScript Checks](../toolchain/typescript-checks.md) for the setup.
 
 ## Frontend unit tests
 

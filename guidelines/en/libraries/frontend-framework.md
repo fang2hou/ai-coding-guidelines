@@ -4,7 +4,7 @@ lang: en
 version: 2
 source-lang: en
 status: active
-digest: abe3a735
+digest: 9dd339c9
 ---
 
 # Frontend Framework: Vite vs Next.js
@@ -88,4 +88,4 @@ Decision rule:
 
 ## Works with
 
-- [TypeScript Toolchain](../toolchain/typescript.md) — pairs-with: the Bun toolchain applies to projects built with either framework; the bundler stays and runs through `bun --bun`.
+- [TypeScript Toolchain](../toolchain/typescript.md) — pairs-with: the Bun toolchain applies to projects built with either framework; keep the framework bundler and run it with `bun --bun`.

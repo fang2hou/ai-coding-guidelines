@@ -4,7 +4,7 @@ lang: zh
 version: 3
 source-lang: en
 status: active
-digest: fa1a33ca
+digest: 67d072b0
 ---
 
 # 依赖管理规范
@@ -25,7 +25,7 @@ digest: fa1a33ca
 2. 平台：TypeScript 类型仅在编译期生效；请求体和环境变量在运行时没有类型信息。
 3. 需求：外部输入会跨越运行时边界，使用前必须校验。
 4. 维护：这是一个用途单一、API 范围较小的库，只需跟踪一个依赖。
-5. 工具链：`zod` 是纯运行时库；用 Bun 安装，与它的 Lint、格式化和类型检查不冲突。
+5. 工具链：`zod` 是纯运行时库；用 Bun 安装，与 Bun 的 Lint、格式化和类型检查均无冲突。
 
 决定：添加 `zod`。
 

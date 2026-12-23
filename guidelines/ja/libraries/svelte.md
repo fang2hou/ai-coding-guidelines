@@ -4,7 +4,7 @@ lang: ja
 version: 4
 source-lang: en
 status: active
-digest: 134d6eed
+digest: 228e5a81
 ---
 
 # Svelte（Svelte 5 + SvelteKit）
@@ -46,7 +46,7 @@ digest: 134d6eed
 
 - `bunx sv create` でスキャフォールドし、続けて `bunx sv add ai-tools` を実行する — Svelte MCP ツール向けの公式 AGENTS.md インストラクションをプロジェクトに書き込むコマンドである。
 - 公式 MCP サーバー（`bunx @sveltejs/mcp`）を登録する。構文が曖昧なときは記憶に頼らず、`list-sections` に続けて `get-documentation` を呼ぶ。作成・編集したすべてのコンポーネントに `svelte-autofixer` を実行し、指摘がゼロになるまで修正する。
-- 型チェックでは `bun check` に加えて `svelte-check` も実行する。追加の設定がなければ、`bun check` は `.svelte` ファイルを読まない。スキャフォールドは `svelte-check` のスクリプトを `check` と名付けるため、`check:svelte` などに変更する。変更しないと、`bun check` がそのスクリプトを実行する。
+- 型チェックでは `bun check` と併せて `svelte-check` も実行する（デフォルト設定の `bun check` は `.svelte` ファイルを検査しない）。スキャフォールドが生成する `svelte-check` 用の `check` スクリプトは `check:svelte` などに改名すること。そのまま残すと、`bun check` 実行時に内蔵チェッカーではなくそのスクリプトが呼ばれてしまう。
 - runes モードのみを使い、レガシー構文は決して出力しない。特に：
   - 算出値には `$derived`（または `$derived.by`）を使う — 状態への代入を `$effect` で行ってはならない。`$effect` は実際に副作用が必要な場合の例外的な手段とする。
   - `$state` はリアクティブにすべき値に限定する。API レスポンスのような、丸ごと再代入される大きなオブジェクトには `$state.raw` を使う。

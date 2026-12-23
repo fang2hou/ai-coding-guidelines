@@ -52,16 +52,16 @@ CI checks SHA-256 body digests, shared glossary terminology, punctuation rules, 
 
 ### `4` Standardized Stack
 
-| Area                    | Standard                                                          |
-| ----------------------- | ----------------------------------------------------------------- |
-| JavaScript / TypeScript | Bun for runtime, packages, lint, format, and type check           |
-| Databricks Apps         | AppKit on Node.js 22 with pnpm, following the platform            |
-| Python                  | uv + ruff on Python 3.12                                          |
-| Go / Rust               | Only with a recorded reason; golangci-lint + gofumpt, clippy      |
-| TypeScript backend      | Hono on Bun (never Express)                                       |
-| Go backend              | Echo with a framework-independent core                            |
-| Frontend                | Vite or Next.js; native CSS by default (Tailwind CSS when needed) |
-| Validation              | Same checks locally, in pre-commit hooks, and in CI               |
+| Area                    | Standard                                                                    |
+| ----------------------- | --------------------------------------------------------------------------- |
+| JavaScript / TypeScript | Bun for runtime, package management, linting, formatting, and type checking |
+| Databricks Apps         | AppKit on Node.js 22 with pnpm (platform toolchain)                         |
+| Python                  | uv + ruff on Python 3.12                                                    |
+| Go / Rust               | Only with a recorded reason; golangci-lint + gofumpt, clippy                |
+| TypeScript backend      | Hono on Bun (never Express)                                                 |
+| Go backend              | Echo with a framework-independent core                                      |
+| Frontend                | Vite or Next.js; native CSS by default (Tailwind CSS when needed)           |
+| Validation              | Same checks locally, in pre-commit hooks, and in CI                         |
 
 ## 🛠️ Development
 

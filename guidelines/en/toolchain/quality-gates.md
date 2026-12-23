@@ -4,7 +4,7 @@ lang: en
 version: 7
 source-lang: en
 status: active
-digest: 070a1407
+digest: 66f81088
 ---
 
 # Quality Gates
@@ -52,7 +52,7 @@ format check -> bun fmt --check / ruff format --check
 typecheck    -> bun check
 ```
 
-These are the defaults for new projects; the TypeScript checks and their configuration are defined in [TypeScript Checks](../toolchain/typescript-checks.md). An existing project that has not moved to Bun maps the same tasks to its own tools.
+These are the defaults for new projects; see [TypeScript Checks](../toolchain/typescript-checks.md) for the TypeScript commands and configuration. Existing projects that have not migrated to Bun map the same tasks to their current tools.
 
 ## Keep Checks Fast
 

@@ -4,7 +4,7 @@ lang: zh
 version: 8
 source-lang: en
 status: active
-digest: f2d3b118
+digest: 42bb5e06
 ---
 
 # Agent 操作协议
@@ -82,4 +82,4 @@ digest: f2d3b118
 25. 用解释性注释掩盖混乱的流程、临时补丁或不清晰的代码，而非修正逻辑、命名或函数拆分。([coding-standards](../practices/coding-standards.md))
 26. 在部署到 Databricks 的应用中使用 Bun。([databricks-apps](../toolchain/databricks-apps.md))
 27. 未经用户确认，就把现有 pnpm 项目迁移到 Bun。([bun-migration](../toolchain/bun-migration.md))
-28. 添加或保留没有记录理由的配置 override。([typescript-checks](../toolchain/typescript-checks.md))
+28. 添加或保留未记录理由的配置 override。([typescript-checks](../toolchain/typescript-checks.md))

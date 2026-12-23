@@ -4,7 +4,7 @@ lang: zh
 version: 7
 source-lang: en
 status: active
-digest: 8d7e4a39
+digest: 1b5d4a7d
 ---
 
 # 质量门禁
@@ -52,7 +52,7 @@ format check -> bun fmt --check / ruff format --check
 typecheck    -> bun check
 ```
 
-以上是新项目的默认值；TypeScript 检查及其配置见 [TypeScript 检查](../toolchain/typescript-checks.md)。尚未迁移到 Bun 的现有项目，把同样的任务对应到自己的工具即可。
+以上为新项目的默认配置；TypeScript 各项检查的具体配置见 [TypeScript 检查](../toolchain/typescript-checks.md)。尚未迁移到 Bun 的现有项目，将上述任务映射到既有工具即可。
 
 ## 检查应保持快速
 

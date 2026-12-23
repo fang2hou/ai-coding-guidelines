@@ -4,7 +4,7 @@ lang: zh
 version: 5
 source-lang: en
 status: active
-digest: 467ba10f
+digest: f6e3baad
 ---
 
 # Tailwind CSS
@@ -47,7 +47,7 @@ digest: 467ba10f
 
 ### 类名 Lint 与排序工具互操作
 
-- `bun fmt` 按 Tailwind 官方顺序排序类名。启用该功能，并指向声明了 `@theme` 的 CSS 文件，写法见 [TypeScript 检查](../toolchain/typescript-checks.md)。
+- `bun fmt` 支持按 Tailwind 官方顺序排列类名；启用该选项并将其指向声明 `@theme` 的 CSS 文件，写法见 [TypeScript 检查](../toolchain/typescript-checks.md)。
 - 不要再添加检查同一顺序的 Lint 插件。
 - 尚未迁移到 Bun 的项目保留现有的类名排序配置。
 

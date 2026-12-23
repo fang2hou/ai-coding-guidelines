@@ -4,7 +4,7 @@ lang: zh
 version: 4
 source-lang: en
 status: active
-digest: 721337ab
+digest: be3969c9
 ---
 
 # Svelte（Svelte 5 + SvelteKit）
@@ -46,7 +46,7 @@ digest: 721337ab
 
 - 用 `bunx sv create` 搭建项目，然后运行 `bunx sv add ai-tools`——它会把 Svelte MCP 工具的官方 AGENTS.md 指令写入项目。
 - 注册官方 MCP 服务器（`bunx @sveltejs/mcp`）。拿不准语法时，先调 `list-sections` 再调 `get-documentation`，绝不凭记忆猜测。每编写或修改一个组件，都要运行 `svelte-autofixer`，直到不再报错。
-- 类型检查同时运行 `svelte-check` 和 `bun check`：没有额外配置时，`bun check` 不读取 `.svelte` 文件。脚手架把 `svelte-check` 的脚本命名为 `check`，需要改名（例如 `check:svelte`），否则 `bun check` 会运行该脚本。
+- 类型检查需同时运行 `svelte-check` 和 `bun check`，因为默认配置下 `bun check` 不会检查 `.svelte` 文件。脚手架生成的 `svelte-check` 脚本默认名为 `check`，必须改名（例如改为 `check:svelte`），否则运行 `bun check` 时会执行该脚本而非 Bun 内置的类型检查器。
 - 只用 runes 模式；绝不输出旧语法。具体要求：
   - 计算值用 `$derived`（或 `$derived.by`）——绝不用给状态赋值的 `$effect`；`$effect` 只作为处理真正副作用的兜底。
   - `$state` 只用于必须响应式的值；频繁整体重赋值的大对象（如 API 响应）用 `$state.raw`。

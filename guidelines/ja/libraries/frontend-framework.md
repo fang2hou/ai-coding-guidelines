@@ -4,7 +4,7 @@ lang: ja
 version: 2
 source-lang: en
 status: active
-digest: a306526d
+digest: 9438ab1f
 ---
 
 # フロントエンドフレームワーク：Vite vs Next.js
@@ -88,4 +88,4 @@ digest: a306526d
 
 ## 連携
 
-- [TypeScript ツールチェーン](../toolchain/typescript.md) — 併用：Bun のツールチェーンは、どちらのフレームワークで構築したプロジェクトにも適用される。バンドラーは残し、`bun --bun` で実行する。
+- [TypeScript ツールチェーン](../toolchain/typescript.md) — 併用：どちらのフレームワークを採用したプロジェクトでも Bun ツールチェーンを適用し、フレームワークのバンドラーは残して `bun --bun` で実行する。

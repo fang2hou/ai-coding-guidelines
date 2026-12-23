@@ -11,9 +11,9 @@ All tools are managed by mise.
 mise install
 ```
 
-| Tool    | Purpose                                            | Managed via |
-| ------- | -------------------------------------------------- | ----------- |
-| {{bun}} | Runtime, package manager, lint, format, type check | `mise.toml` |
+| Tool    | Purpose                                                   | Managed via |
+| ------- | --------------------------------------------------------- | ----------- |
+| {{bun}} | Runtime, package manager, linter, formatter, type checker | `mise.toml` |
 
 Do not substitute tools without explicit approval (see the guidelines repository's toolchain standards).
 
@@ -48,7 +48,7 @@ Follow the guidelines repository's coding standards. Project-specific rules:
 
 ### Configuration overrides
 
-Every setting that differs from a tool's default or from the shared standard is listed here. Remove the override when its condition is met.
+List every setting that differs from tool defaults or the shared standard, and remove each override once its removal condition is met.
 
 | Setting              | Reason           | Remove when   |
 | -------------------- | ---------------- | ------------- |

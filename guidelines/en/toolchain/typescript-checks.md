@@ -4,20 +4,20 @@ lang: en
 version: 2
 source-lang: en
 status: active
-digest: 9f7c1028
+digest: 6482bd03
 ---
 
 # TypeScript Checks
 
 ## Mandate
 
-New JavaScript and TypeScript projects lint, format, and type check with the tools built into Bun. A project that has not moved to Bun keeps its own checks; see [TypeScript Toolchain](../toolchain/typescript.md). An app deployed to Databricks uses the checks in [Databricks Apps with TypeScript](../toolchain/databricks-apps.md).
+New JavaScript and TypeScript projects use Bun's built-in linter, formatter, and type checker. Projects that have not migrated to Bun keep their existing checks ([TypeScript Toolchain](../toolchain/typescript.md)), and apps deployed to Databricks follow [Databricks Apps with TypeScript](../toolchain/databricks-apps.md).
 
-| Check  | Command           | Fix              | Fails on                                                      |
-| ------ | ----------------- | ---------------- | ------------------------------------------------------------- |
-| Lint   | `bun lint`        | `bun lint --fix` | Errors by default; warnings too with `maxWarnings = 0`        |
-| Format | `bun fmt --check` | `bun fmt`        | Any file whose formatting differs                             |
-| Types  | `bun check`       | None             | Any type error in the projects the root `tsconfig.json` names |
+| Check  | Command           | Fix              | Fails on                                                       |
+| ------ | ----------------- | ---------------- | -------------------------------------------------------------- |
+| Lint   | `bun lint`        | `bun lint --fix` | Errors by default; warnings too with `maxWarnings = 0`         |
+| Format | `bun fmt --check` | `bun fmt`        | Any file whose formatting differs                              |
+| Types  | `bun check`       | None             | Any type error in projects covered by the root `tsconfig.json` |
 
 Expose them as mise tasks, as described in [Quality Gates](../toolchain/quality-gates.md).
 
@@ -25,10 +25,10 @@ Expose them as mise tasks, as described in [Quality Gates](../toolchain/quality-
 
 The defaults are the standard. Every setting that differs from them is an override, and every override needs a reason that fits in one sentence.
 
-- Start with no rules, plugins, or categories. The defaults already include the ESLint and typescript-eslint recommended rules, and the React hooks rules when `react` is a dependency.
-- Start with no format options. Style preferences are not a reason for an override.
+- Start without custom rules, plugins, or rule categories. Bun's defaults already cover the recommended ESLint and typescript-eslint rules, plus React Hooks rules when `react` is installed.
+- Start without custom formatter options. Style preferences do not justify an override.
 - Do not set an option to its default value.
-- Do not copy configuration from an old project or a template.
+- Do not copy configs over from older projects or starter templates.
 
 ## Standard Configuration
 
@@ -43,34 +43,34 @@ typeAware = true
 maxWarnings = 0
 ```
 
-| Setting             | Reason                                                       |
-| ------------------- | ------------------------------------------------------------ |
-| `minimumReleaseAge` | Keeps just-published package versions out                    |
-| `typeAware`         | Unawaited promises can only be found with type information   |
-| `maxWarnings = 0`   | Warnings, such as unused variables, otherwise pass the check |
+| Setting             | Reason                                               |
+| ------------------- | ---------------------------------------------------- |
+| `minimumReleaseAge` | Blocks newly published package versions              |
+| `typeAware`         | Required to detect unawaited promises                |
+| `maxWarnings = 0`   | Fails the check on warnings such as unused variables |
 
-`require-await` belongs to the type-aware set and reports `async` methods that exist only to satisfy a Promise-returning interface. Turning off that one rule is reasonable when a project has many of them.
+`require-await` is part of the type-aware rule set and flags `async` functions without `await`, including methods that are `async` only to satisfy a Promise-returning interface. Disabling that single rule is reasonable when a project has many such methods.
 
 ## Deciding on an Override
 
 Follow these steps for every existing or proposed override:
 
 1. Delete it and run every check.
-2. Do not stop at green checks. Some settings act elsewhere, so compare the production build with the previous one and run stock `tsc` once for the editor.
-3. Add a deliberate mistake that the setting should catch, and confirm that a check still fails.
-4. If something breaks, fix the code when the fix is small and makes the code no worse.
-5. Otherwise keep the override, for the fewest files possible, and record its reason.
+2. Do not stop at green checks. Because some settings affect builds or editor diagnostics rather than CLI checks, compare the production build against the baseline and run stock `tsc` once.
+3. Introduce a deliberate error the setting is meant to catch and confirm that a check still fails.
+4. If removing the setting causes failures that have a small, clean code fix, fix the code instead of keeping the setting.
+5. Otherwise keep the override, scope it to the fewest files possible, and record the reason.
 
-Two rules limit the removal:
+Two guardrails apply when pruning overrides:
 
 - Keep an option that is stricter than the default even when nothing fails today. Removing it saves a line and loses a check.
 - Never add a broad ignore, lower strictness, or turn off a rule category to make the configuration shorter.
 
-`"type": "module"` and `noEmit` show why green checks are not enough: both look unused until the production build or the editor is compared.
+`"type": "module"` and `noEmit` illustrate why green CLI checks are not enough: both look redundant until you inspect the production build or editor diagnostics.
 
 ## Recording Overrides
 
-List every override in `DEVELOPMENT.md` with three facts: the setting, its reason, and the condition under which it can be removed. Keep the configuration files themselves comment-free. Delete an override that has no recorded reason after the steps above.
+List every override in `DEVELOPMENT.md` with three facts: the setting, its reason, and the condition under which it can be removed. Keep configuration files themselves comment-free. Delete any override that still lacks a clear reason after the steps above.
 
 The settings under Standard Configuration are documented here and need no entry in the project.
 
@@ -106,7 +106,7 @@ The plugin's rules run in JavaScript and are slower than built-in ones. This set
 
 ### Vue, Svelte, and Astro
 
-`bun fmt` formats `.vue` and `.svelte` files, but `bun lint` covers only JavaScript and TypeScript files. Keep the framework's own checker for types, for example `svelte-check`, and run it in the `typecheck` task next to `bun check`.
+`bun fmt` formats `.vue` and `.svelte` files, but `bun lint` covers only JavaScript and TypeScript files. Keep the framework's own type checker (such as `svelte-check`) and run it alongside `bun check` in the `typecheck` task.
 
 ## Monorepo Boundaries
 
@@ -121,15 +121,15 @@ files = ["packages/**"]
 rules = { "no-restricted-imports" = ["error", "bun"] }
 ```
 
-- `import/no-relative-packages` refuses a relative path into another package, which bypasses the install layout.
-- `no-restricted-imports` refuses `import "bun"` in code that must not know its host. It does not see `import()` or `require()`.
-- To restrict which packages may depend on which, check the `package.json` files with a short script. No built-in setting was found for it.
+- `import/no-relative-packages` blocks relative imports across workspace packages, which would otherwise bypass isolated installs.
+- `no-restricted-imports` blocks `import "bun"` in runtime-agnostic packages (note that it does not catch dynamic `import()` or `require()`).
+- Bun has no built-in setting for package dependency direction; enforce cross-package dependency rules by checking `package.json` manifests with a short script.
 
 ## Running the Checks
 
-- Never name a `package.json` script `lint`, `fmt`, or `check`. `bun lint`, `bun fmt`, and `bun check` run a script of that name instead of the tool.
-- Where a script of that name already exists, pass `--no-script` to reach the tool.
-- Format generated files instead of ignoring them when the generator tolerates it, so one command covers the repository.
+- Never name a `package.json` script `lint`, `fmt`, or `check`. `bun lint`, `bun fmt`, and `bun check` run a script of that name instead of the built-in tool.
+- Where a script of that name already exists, pass `--no-script` to invoke the built-in tool.
+- Format generated files whenever the generator tolerates it, so a single command covers the whole repository.
 - Disable a rule in code only for a single line, with the reason: `// eslint-disable-next-line <rule> -- <reason>`.
 - Bun has no language server for linting or formatting. The editor uses its own TypeScript, so keep `tsconfig.json` valid for stock TypeScript.
 

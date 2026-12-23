@@ -4,7 +4,7 @@ lang: zh
 version: 3
 source-lang: en
 status: active
-digest: f568bfd6
+digest: 2b3a7254
 ---
 
 # 核心工程原则
@@ -76,9 +76,9 @@ AI Agent 依据训练数据生成代码，而不是查阅实时文档。
 
 因此，默认选择主流、经过充分验证的方案：
 
-- 运行时使用 LTS 或成熟版本：JavaScript 和 TypeScript 用当前稳定版 Bun，仍需 Node.js 的地方用 Active LTS，机器学习用 Python 3.12。
+- 运行时使用 LTS 或成熟版本：JavaScript 和 TypeScript 用当前稳定版 Bun，仍需使用 Node.js 的场景用 Active LTS，机器学习用 Python 3.12。
 - 库优先选主流、文档完善的方案，不选刚发布或冷门的替代品。
-- 刚发布的主版本、小众框架和小众运行时须经用户明确批准，并记录理由。Bun 已获批准，是新项目的默认选择，见 [TypeScript 工具链](../toolchain/typescript.md)。
+- 刚发布的主版本、小众框架和小众运行时须经用户明确批准并记录理由。Bun 已获准作为新项目的默认选择，见 [TypeScript 工具链](../toolchain/typescript.md)。
 - 默认选型时，兼容性和稳定性优先于微小的性能提升。
 
 选型时，把模型对该技术的熟悉程度与基准测试、功能列表一并纳入考量。
