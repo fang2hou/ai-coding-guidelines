@@ -1,10 +1,10 @@
 ---
 id: toolchain/typescript-checks
 lang: ja
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: faa2f47f
+digest: acb4e39e
 ---
 
 # TypeScript のチェック
@@ -118,11 +118,11 @@ rules = { "playwright/no-networkidle" = "error", "playwright/no-wait-for-timeout
 
 [[lint.overrides]]
 files = ["packages/**"]
-rules = { "no-restricted-imports" = ["error", "bun"] }
+rules = { "no-restricted-imports" = ["error", { paths = ["bun"], patterns = ["bun:*"] }] }
 ```
 
 - `import/no-relative-packages` は、別パッケージのファイルを相対パスで直接インポートすることを禁止する。相対パスによる参照は分離インストールの境界をすり抜けてしまう。
-- `no-restricted-imports` は、実行環境に依存しない汎用コードでの `import "bun"` を禁止する（動的な `import()` と `require()` は検出対象外）。
+- `no-restricted-imports` は、実行環境に依存しない汎用コードでの `"bun"` および `"bun:*"` のインポートを禁止する（動的な `import()` と `require()` は検出対象外）。
 - パッケージ間の依存方向を制限する組み込み設定はないため、短いスクリプトで各 `package.json` を検査する。
 
 ## チェックの実行
