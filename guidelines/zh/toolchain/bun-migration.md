@@ -1,10 +1,10 @@
 ---
 id: toolchain/bun-migration
 lang: zh
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: 60a59005
+digest: 841c27bf
 ---
 
 # 迁移到 Bun
@@ -14,6 +14,8 @@ digest: 60a59005
 本文说明如何把现有项目从 pnpm、oxlint、oxfmt 和 `tsc` 迁移到 Bun。项目逐步迁移，一次一个。尚未迁移的项目遵循自己的约定，不算违规。
 
 AI Agent 只有在用户针对该项目确认之后才能开始迁移。用户透露出想用 Bun 的意思时（例如调用了相关 skill，或在提示中提到），先向用户确认；没有这种表示就沿用项目现有工具。
+
+部署到 Databricks 的应用不迁移，遵循[使用 TypeScript 开发 Databricks Apps](../toolchain/databricks-apps.md)。
 
 开始前先对照 [Bun 不够用的情况](../toolchain/typescript.md)。项目可以保留 `tsc` 或框架自带的检查工具，其余部分照常迁移。
 

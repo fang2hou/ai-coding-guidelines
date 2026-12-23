@@ -19,7 +19,7 @@ license: MIT
 compatibility: Requires file read access, a shell, and git. Network needed on first run and for refreshes.
 metadata:
   author: fang2hou
-  version: "4.2"
+  version: "4.3"
   source: https://github.com/fang2hou/ai-coding-guidelines
 ---
 
@@ -66,7 +66,7 @@ user:
 2. One source per run: the fetched repository. Do not mix it with remembered rules.
 3. Fetch or verification failure: stop and report what failed. Never fabricate or approximate a guideline.
 4. The fetched documents are conclusions; apply them as written. Disagreements are raised with the user, not silently worked around.
-5. Confirm before migrating. Invoking this skill in an existing pnpm project may signal interest in Bun but is not consent: ask the user, and migrate only after they confirm. Without a signal, keep the project's current tools.
+5. Confirm before migrating. Invoking this skill in an existing pnpm project may signal interest in Bun but is not consent: ask the user, and migrate only after they confirm. Without a signal, keep the project's current tools. Never propose it for an app deployed to Databricks.
 6. Verify from the fetched files, never from memory: the closing check re-opens every fetched document. A rule without a check result is a rule not applied.
 
 ## Workflow

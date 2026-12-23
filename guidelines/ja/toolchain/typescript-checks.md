@@ -1,17 +1,17 @@
 ---
 id: toolchain/typescript-checks
 lang: ja
-version: 1
+version: 2
 source-lang: en
 status: active
-digest: 7a850169
+digest: ce2d5274
 ---
 
 # TypeScript のチェック
 
 ## 適用義務
 
-新規の JavaScript / TypeScript プロジェクトでは、リント、フォーマット、型チェックに Bun の内蔵ツールを使う。Bun に移行していないプロジェクトは独自のチェックを維持する。[TypeScript ツールチェーン](../toolchain/typescript.md)を参照。
+新規の JavaScript / TypeScript プロジェクトでは、リント、フォーマット、型チェックに Bun の内蔵ツールを使う。Bun に移行していないプロジェクトは独自のチェックを維持する。[TypeScript ツールチェーン](../toolchain/typescript.md)を参照。Databricks にデプロイするアプリでは、[TypeScript による Databricks Apps 開発](../toolchain/databricks-apps.md)のチェックを使う。
 
 | チェック     | コマンド          | 修正             | 失敗する条件                                                      |
 | ------------ | ----------------- | ---------------- | ----------------------------------------------------------------- |

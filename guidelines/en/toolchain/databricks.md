@@ -1,10 +1,10 @@
 ---
 id: toolchain/databricks
 lang: en
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: 324f09a6
+digest: 5cfdc957
 ---
 
 # Databricks
@@ -25,24 +25,15 @@ unless the project has another explicit requirement.
 
 ## Deployment Files
 
-Keep Databricks deployment YAML and related deployment configuration under:
+- Keep `databricks.yml` at the root of the bundle and `app.yaml` at the root of the app. The Databricks CLI and the platform look for them there.
+- Describe jobs, apps, and their targets with Declarative Automation Bundles instead of configuring them by hand in the workspace.
 
-```text
-/deploy
-```
+## Apps
 
-Keep deployment configuration aligned with the current Databricks Apps deployment model and the project's environment requirements.
+Databricks projects follow the platform's own toolchain and best practices, even where they differ from the rest of these guidelines.
 
-## TypeScript Apps
-
-TypeScript apps on Databricks use Bun like any other project: package manager, runtime, and checks. Follow the [TypeScript Toolchain](../toolchain/typescript.md).
-
-- List `bun` in the `dependencies` of the deployed `package.json`, pinned to the version in `mise.toml`. The platform does not list Bun among its preinstalled tools.
-- Let the `build` and `start` scripts call `bun`. The platform runs `build` during deployment and runs `start` when `app.yaml` sets no `command`.
-- Keep everything those scripts need in `dependencies`. With `NODE_ENV=production` the platform skips `devDependencies`.
-- Pin exact versions in the deployed `package.json`, and do not use `catalog:` or `workspace:` there. The platform's install step does not read `bun.lock`, so transitive versions can still change between deployments.
-
-The Databricks Apps documentation (2026-12) does not mention Bun, and this setup has been verified only locally. Deploy a trial app and confirm install, build, and start before the first real release. If a stage does not work with Bun, stop and ask the user instead of switching tools.
+- TypeScript apps: follow [Databricks Apps with TypeScript](../toolchain/databricks-apps.md). They use Node.js 22 and pnpm, not Bun.
+- Python apps: commit `pyproject.toml` with `uv.lock`, and do not add a `requirements.txt`, which would take precedence. Declare every dependency; the pre-installed libraries are deprecated.
 
 ## Permissions
 

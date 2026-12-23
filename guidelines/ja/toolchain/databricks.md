@@ -1,10 +1,10 @@
 ---
 id: toolchain/databricks
 lang: ja
-version: 2
+version: 3
 source-lang: en
 status: active
-digest: 9f9efdbb
+digest: 28e71b70
 ---
 
 # Databricks
@@ -25,24 +25,15 @@ digest: 9f9efdbb
 
 ## デプロイファイル
 
-Databricks のデプロイ YAML と関連するデプロイ設定は、次のディレクトリ以下に置く。
+- `databricks.yml` は bundle のルートに、`app.yaml` はアプリのルートに置く。Databricks CLI とプラットフォームは、この場所にあるファイルを読み込む。
+- Jobs、Apps とそのデプロイ先は、workspace で手動設定せず、Declarative Automation Bundles で記述する。
 
-```text
-/deploy
-```
+## Apps
 
-デプロイ設定は、現行の Databricks Apps デプロイモデルとプロジェクトの環境要件に合わせて保つこと。
+Databricks のプロジェクトは、本ガイドラインの他の部分と異なる場合でも、プラットフォーム標準のツールチェーンとベストプラクティスに従う。
 
-## TypeScript アプリ
-
-Databricks 上の TypeScript アプリでも、他のプロジェクトと同じく、パッケージ管理、ランタイム、チェックのすべてに Bun を使う。[TypeScript ツールチェーン](../toolchain/typescript.md)に従う。
-
-- デプロイする `package.json` の `dependencies` に `bun` を加え、`mise.toml` と同じバージョンに固定する。プラットフォームが挙げるプリインストール済みツールに Bun は含まれていない。
-- `build` と `start` のスクリプトから `bun` を呼び出す。プラットフォームはデプロイ時に `build` を実行し、`app.yaml` に `command` がなければ `start` を実行する。
-- これらのスクリプトに必要なパッケージは、すべて `dependencies` に入れる。`NODE_ENV=production` を設定すると、プラットフォームは `devDependencies` を省略する。
-- デプロイする `package.json` では正確なバージョンを固定し、`catalog:` と `workspace:` を使わない。プラットフォームのインストール処理は `bun.lock` を読まないため、間接的な依存関係のバージョンはデプロイごとに変わりうる。
-
-Databricks Apps のドキュメント（2026-12）に Bun への言及はなく、この構成はローカルでしか検証していない。最初の正式リリースの前に試験用アプリをデプロイし、インストール、ビルド、起動を確認する。Bun で動かない段階があれば、別のツールに切り替えず、作業を止めてユーザーに確認する。
+- TypeScript アプリ：[TypeScript による Databricks Apps 開発](../toolchain/databricks-apps.md)に従う。Bun ではなく Node.js 22 と pnpm を使う。
+- Python アプリ：`pyproject.toml` と `uv.lock` をコミットし、優先して使われてしまう `requirements.txt` は追加しない。依存関係はすべて宣言する。プリインストール済みのライブラリは非推奨である。
 
 ## 権限
 
